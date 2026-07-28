@@ -1,0 +1,25 @@
+{
+  "n_generated": 64,
+  "n_predict": 64,
+  "name": "p2-medium",
+  "prompt_tokens": 106,
+  "request_params": {
+    "cache_prompt": false,
+    "ignore_eos": true,
+    "n_probs": 5,
+    "post_sampling_probs": false,
+    "return_tokens": true,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "run_tag": "A",
+  "stop_reason": "limit",
+  "timings_ms": {
+    "client_wall_ms": 2985.2,
+    "predicted_ms": 2297.516,
+    "prompt_ms": 657.698
+  },
+  "tokens_sha256": "28829320e0a4d30a0597f8c85d59887d8cb4570cd6bd5a3b548cb82f2dde7208"
+}

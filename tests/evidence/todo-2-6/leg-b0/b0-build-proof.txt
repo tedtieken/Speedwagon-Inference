@@ -1,0 +1,26 @@
+# V-b0a build proof — the-reference-workstation CUDA flag-on build (todo-2-6 leg b, b-0)
+# date: 2026-07-12T22:15:27Z
+## pin proof
+64bf7a99d98be85b769e4bd50106649011357c3b
+152d337fadb93c2a099653c4072d5512c92c5bfd
+## configure (from build log)
++ cmake -S repo/cpp/ff_llama.cpp -B build-cuda -G Ninja -DCMAKE_MAKE_PROGRAM=/home/user/ffseam-2-6/tools/bin/ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_OPENSSL=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DLLAMA_FRANKENFENCE=ON -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=86 -DCMAKE_CUDA_COMPILER=/home/user/ffseam-2-6/cuda/bin/nvcc -DFETCHCONTENT_SOURCE_DIR_LIBZMQ=/home/user/ffseam-2-6/deps/libzmq-src -DFETCHCONTENT_SOURCE_DIR_CPPZMQ=/home/user/ffseam-2-6/deps/cppzmq-src '-DCMAKE_EXE_LINKER_FLAGS=-L/home/user/ffseam-2-6/cuda/lib64 -Wl,-rpath,/home/user/ffseam-2-6/cuda/lib64 -Wl,-rpath-link,/home/user/ffseam-2-6/cuda/lib64' '-DCMAKE_SHARED_LINKER_FLAGS=-L/home/user/ffseam-2-6/cuda/lib64 -Wl,-rpath,/home/user/ffseam-2-6/cuda/lib64 -Wl,-rpath-link,/home/user/ffseam-2-6/cuda/lib64'
+-- Using CMAKE_CUDA_ARCHITECTURES=86 CMAKE_CUDA_ARCHITECTURES_NATIVE=86-real
+## nvcc
+Cuda compilation tools, release 13.2, V13.2.78
+Build cuda_13.2.r13.2/compiler.37668154_0
+## host gcc
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+## ldd ff-dev-probe (CUDA libs resolve from the the-reference-workstation-LOCAL toolkit copy per the OQ-1 ruling)
+	libggml.so.0 => /home/user/ffseam-2-6/build-cuda/bin/libggml.so.0 (0x000070a69f463000)
+	libggml-cpu.so.0 => /home/user/ffseam-2-6/build-cuda/bin/libggml-cpu.so.0 (0x000070a69f29e000)
+	libggml-base.so.0 => /home/user/ffseam-2-6/build-cuda/bin/libggml-base.so.0 (0x000070a69f1ca000)
+	libggml-cuda.so.0 => /home/user/ffseam-2-6/build-cuda/bin/libggml-cuda.so.0 (0x000070a69b000000)
+	libcudart.so.13 => /home/user/ffseam-2-6/cuda/lib64/libcudart.so.13 (0x000070a69ac00000)
+	libcublas.so.13 => /home/user/ffseam-2-6/cuda/lib64/libcublas.so.13 (0x000070a697600000)
+	libcuda.so.1 => /usr/lib/x86_64-linux-gnu/libcuda.so.1 (0x000070a691e00000)
+	libcublasLt.so.13 => /home/user/ffseam-2-6/cuda/lib64/libcublasLt.so.13 (0x000070a66d800000)
+## libffkggml new ABI
+0000000000006e30 T ffkggml_ctx_new_dev
+0000000000006ec0 T ffkggml_device
+00000000000072b0 T ffkggml_load_dev

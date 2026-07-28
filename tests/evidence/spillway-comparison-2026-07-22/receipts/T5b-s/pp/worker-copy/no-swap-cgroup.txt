@@ -1,0 +1,7 @@
+unit=t5b-rpc-pp.service
+cgroup_path=/user.slice/user-1000.slice/user@1000.service/app.slice/t5b-rpc-pp.service
+memory.swap.max=0
+memory.swap.current=0
+MainPID=222400
+MemoryCurrent=1667072
+MemorySwapCurrent=0

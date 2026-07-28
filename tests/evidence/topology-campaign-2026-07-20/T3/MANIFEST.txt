@@ -1,0 +1,107 @@
+T3 INTELLIGENT STATIC HOT-POOL + SYSTEM-RAM WARM-POOL EVIDENCE
+Date: 2026-07-20
+Status: PRELIMINARY/WIP; no high-bound claim
+Remote: user@expert-box.example (a-second-box)
+Branch: sahltt-dev
+Parent evidence commit: bef3a8559e1b4e930d543aa54872f26831626957
+Fork checkout: clean ff/v0 at fc0f0e3f2be708702153020a8bbe62317e655310
+Stock reference: build db4c3fb0e (9868), pp512 10.41 +/- 0.80 tok/s, tg32 4.96 +/- 0.12 tok/s
+
+DESIGN AND PHYSICS
+T3 uses two same-box single-lane Receiver processes because v0 rejects one heterogeneous worker:
+- a-second-box-gpu / lane-gpu: ggml_cuda, device_id=1, 28 fitted expert IDs per layer.
+- a-second-box-cpu / lane-cpu: ggml_cpu, 16 threads, explicit complement of 484 experts per layer.
+- Head: physical GPU0, --n-gpu-layers 99, n_cpu_moe=0; all 60 expert FFNs are intercepted.
+
+The fitted set is selected offline from the first corrected T2 tg32 trace: per layer, expert frequency descending with expert-ID ascending tie break. This is an in-sample deterministic fit, not an independent generalization result; every retained T2 tg32 repetition follows the same route.
+
+Exact allocation:
+- GPU: 1,680 layer-expert shards; 12,801,116,160 artifact bytes; 12,799,180,800 expected and observed resident tensor bytes.
+- CPU: 29,040 layer-expert shards; 221,242,982,400 observed eligible/prefaulted tensor bytes.
+- Total Builder footprint: 234,042,163,200 bytes = 221,242,982,400 host-domain + 12,799,180,800 device-domain.
+- Measured GPU1 free before load: 16,140 MiB.
+- Conservative design allowance: 1,024 MiB above artifact bytes; planned remaining: 2,907.9 MiB.
+- Observed post-run GPU1 free: 3,578 MiB.
+
+Alternatives rejected in D-284: kcache roster (different mechanism that can move miss weights), K=32 (insufficient first-run margin), K=25 (safe but leaves useful coverage/VRAM idle), three full layers, global IDs, contiguous IDs, and an invalid mixed-lane worker.
+
+HEAD/CONFIG BINDING
+swarm-a-second-box-t3.yaml SHA-256: 357160e5740fa51c07e9e27e73ee6f76379f4e1e38c52ff0b854ca9f25c25357
+A fresh /mnt/storage/head-t3.gguf_ff inode was copied from head-run and its baked swarm_yaml_sha256 changed from a0fe584e129191af4af41df8b85b48d7cd3aab98217c1c722de3a78e4522b458 to the T3 hash.
+Restamped head SHA-256: 1b28aaeb24d6425757b7dfc8839eeedb2d60ee5ce1e44a44db8b04ddcdb7a66d
+
+SMOKE
+rc=0; tokens 846,198,3710,369; 240/240 successful wire events; drops=0; session complete.
+Both Receivers were genuinely used: 229 nonempty GPU requests and 229 nonempty CPU requests, containing 1,119 GPU-owned and 1,281 CPU-owned assignments. CPU worker reached approximately 1,433% CPU. GPU1 held 12,516 MiB before compute and 12,558 MiB afterward.
+Smoke timing: 527.886 ms prefill for one token; 735.700 ms for four decoded tokens = 5.437 tok/s.
+
+TIMED RESULTS
+Cell                         Rates (tok/s)                     Mean +/- sample SD
+pp512, n_ubatch=1            3.1483, 3.1705, 3.2503           3.1897 +/- 0.0536
+tg32 initial                 4.1762, 5.1834, 5.1477           4.8358 +/- 0.5715
+tg32 declared post-warm      4.9638, 4.8924, 5.0029           4.9530 +/- 0.0560
+
+Comparisons:
+- Post-warm T3 tg32 vs stock 4.96: -0.14% (effectively matched in this preliminary cell).
+- Post-warm T3 tg32 vs T2 3.0070: +64.72%.
+- Post-warm T3 tg32 vs T1 approximately 0.42: approximately 11.8x.
+- Constrained T3 pp512 vs stock 10.41: -69.36%.
+- Constrained T3 pp512 vs T2 13.7891: -76.87%.
+
+Every successful cell independently has rc=0, non-empty expected tokens, exact event count, mode=wire, and drops=0. All tg32 repetitions have the same coherent token prefix as T2: 846,198,3710,369,279,6463,1881,264. All pp512 repetitions output token 220.
+
+ROUTING COVERAGE
+- tg32: 68,346/115,200 assignments (59.328%) went to the fitted GPU pool.
+- pp512 n_ubatch=1: 115,494/921,600 assignments (12.532%) went to the GPU pool.
+The pre-run pp telemetry exposed only unique expert presence, not assignment frequency; the n_ubatch=1 run provides the exact assignment count.
+
+STATIC RESIDENCY / NO EXPERT-WEIGHT STREAMING PROOF
+GPU lane:
+- No FF_KCACHE environment variables and no --kcache flags.
+- Log says ggml_cuda load_cfg device=CUDA1 and never says cache ON.
+- Whole-set load witness: weights resident on device=CUDA1 nbytes_resident=12799180800.
+- Process VRAM is 12,516 MiB immediately after load and 12,558 MiB after all smoke/prefill/decode cells: 42 MiB lazy compute-buffer growth, not weight-set turnover.
+- Final GPU dispatch_witness mirror_count=77374, exactly equal to the sum of all successful nonempty GPU-owned requests derived from raw events.
+
+CPU lane:
+- CUDA_VISIBLE_DEVICES was empty for the process.
+- Residency witness: requested=prefault, effective=prefault, eligible_bytes=221242982400, prefaulted_bytes=221242982400.
+- Final VmRSS=216,579,312 kB and VmSwap=0 kB.
+- Final CPU dispatch_witness mirror_count=103387, exactly equal to the sum of all successful nonempty CPU-owned requests.
+
+Static GPU residency does not mean zero PCIe traffic: activations, expert IDs/router weights, and outputs cross per request. The claim is specifically zero per-token expert-weight streaming. The whole-set backend has no compute-path expert-weight tensor_set, and the runtime witnesses show one fixed allocation.
+
+BATCHED PREFILL DEFECT / SI-048
+The native pp512 attempt with n_ubatch=512 failed honestly at layer 0:
+- rc=1, no token output, one telemetry event.
+- CPU partition: 4,095 assignments / 512 tokens; FF-Q4 rejected non-uniform per-token assignment count.
+- GPU partition: 1,025 assignments / 512 tokens; same rejection.
+
+Expert-level fanout produces a ragged number of assignments per token for each Receiver, but FF-Q4 currently assumes n_assignments is a multiple of n_tokens. The only source-free workaround is n_ubatch=1. The successful pp timing is therefore constrained and not stock-comparable. This contradiction is recorded as SI-048 in _sahltt/SPEC_ISSUES.md; no cpp/fork source was edited.
+
+MISMATCHES / LIMITATIONS
+- The hot set is fitted and evaluated on one deterministic routing trace; this does not prove out-of-sample hotness.
+- pp512 uses n_ubatch=1 due SI-048; stock/T2 use batch 512.
+- Stock uses llama-bench/full GGUF in one process; T3 uses ff run, ghost head, two Receiver processes, split shards, and REOP IPC.
+- Mixed CPU/CUDA arithmetic is not claimed byte-identical to all-CPU stock, though observed output tokens match T2 for these cells.
+- All claims remain preliminary/WIP.
+
+T4 GATE
+Stopped before T4 exactly as directed. No worker-box staging or T4 run occurred.
+
+EVIDENCE MAP
+results.tsv                         Reproducible timing/routing/mirror table.
+summarize.py                       Derivation and mirror reconciliation from raw evidence.
+design_hot_pool.py                 Deterministic fitted-set and swarm generator.
+hotset.json                        Exact per-layer 28-ID roster and fit facts.
+coverage.tsv                       Pre-run calibration/unique-presence coverage.
+swarm-a-second-box-t3.yaml                 Exact two-worker placement and endpoints.
+run-t3.sh                          Strict durable rerun harness using the SI-048 workaround.
+ff_worker_stats.py                 Byte-identical worker stats wrapper used remotely.
+restamp.log                        Head hash patch and final artifact hash.
+run/smoke/                         Correctness/fanout/residency smoke.
+run/pp512-b512-failure/            Preserved native batched prefill failure.
+run/pp512-ub1-r1..r3/              Constrained successful prefill evidence.
+run/tg32-r1..r6/                   Initial and post-warm decode evidence.
+run/gpu.log, run/cpu.log           Backend load, residency, failure, and final dispatch witnesses.
+run/final-residency-before-shutdown.txt Final process/VRAM/RAM snapshot.

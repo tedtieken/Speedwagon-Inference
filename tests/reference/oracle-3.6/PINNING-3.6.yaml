@@ -1,0 +1,120 @@
+{
+  "build": {
+    "binary": "/mnt/storage/ffseam-oracle/build/bin/llama-server",
+    "cache_flags": {
+      "CMAKE_BUILD_TYPE": "Release",
+      "CMAKE_CXX_COMPILER": "/usr/bin/c++",
+      "CMAKE_CXX_FLAGS": "",
+      "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+      "GGML_CCACHE": "OFF",
+      "GGML_CUDA": "OFF",
+      "GGML_NATIVE": "ON",
+      "GGML_VULKAN": "OFF",
+      "LLAMA_BUILD_SERVER": "ON",
+      "LLAMA_OPENSSL": "OFF"
+    },
+    "note": "reused the already-built STOCK b9867 binary (todo-25 day-task; no rebuild). Build flags read live from the read-only CMakeCache."
+  },
+  "generated_at": "2026-07-07T13:28:10Z",
+  "llama_cpp": {
+    "commit": "152d337fadb93c2a099653c4072d5512c92c5bfd",
+    "head_rev_parse": "152d337fadb93c2a099653c4072d5512c92c5bfd",
+    "merge_base_check": "152d337fadb93c2a099653c4072d5512c92c5bfd",
+    "repo": "https://github.com/ggml-org/llama.cpp.git",
+    "tag": "b9867",
+    "version_string_reported": "version: 9867 (152d337fa) built with GNU 15.2.0 for Linux x86_64",
+    "worktree_porcelain": "0"
+  },
+  "machine": {
+    "cores_per_socket": 16,
+    "cpu_model": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+    "hostname": "the-reference-workstation",
+    "kernel": "7.0.0-27-generic",
+    "mem_gb": 61,
+    "nproc": 32,
+    "os_release": "Ubuntu 26.04 LTS\"\n",
+    "sockets": 1,
+    "threads_per_core": 2
+  },
+  "model": {
+    "arch": "qwen35moe",
+    "blocks": 41,
+    "bytes": 22663387424,
+    "gguf_magic": "GGUF",
+    "gguf_magic_ok": true,
+    "mtp_head_block": 40,
+    "nextn_predict_layers": 1,
+    "path": "/mnt/storage/ffseam-t24/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "quant": "Q4_K/Q5_K (UD-Q4_K_M; Q4_K gate/up, Q5_K down)",
+    "resolved_path": "/mnt/storage/ffseam-t24/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+    "sha256": "0b21525e972670ed59e1812e170b27c26355381f0656ecc4e25617ece7dac58b"
+  },
+  "model_family": "Qwen3.6-35B-A3B",
+  "notes": [
+    "STOCK @ b9867 ONLY (v0_test_plan sec.1.2): this greedy oracle is the sec.1 ground truth AND the ADR-008 Reference-A top-5 canary source. Never ff-patches-off.",
+    "mtp/ holds the stock --spec-type draft-mtp accepted stream: the NEAR-TIE-FLIP reference (inc-2 B-3 stock comparator), NOT a top-5 source -- the server returns EMPTY completion_probabilities for draft-accepted tokens, so only the greedy oracle sources the ADR-008 top-5 canary.",
+    "top-N values are logprobs (n_probs, post_sampling_probs=false); label 'logprob'.",
+    "ignore_eos=true pins full n_predict length; token-hash = sha256 over tokens.txt (ASCII decimal ids, one per line, newline-terminated).",
+    "pin proven structurally: head_rev_parse==commit and merge_base_check==commit, worktree_porcelain==0.",
+    "V-3 greedy determinism PASS (run A == run B, fresh processes); see determinism.yaml.",
+    "p8 BOS token id 248044 resolved via props_bos_token_tokenized (props.bos_token='<|endoftext|>') on the LIVE 3.6 server (re-derived, not the 3.5 token-11)."
+  ],
+  "prompt_set": {
+    "files": {
+      "p1-basic": "d4ce151f21817ceadce6c7b047a09322b363f15de394f3e451a7f2a9a26029d4",
+      "p2-medium": "c49f77718539f4b9ae376005fdef1418a02e9967402145d0a055ce13b8e4145a",
+      "p3-longprefill": "9c27aca02e8bcdf0797264ac2fc03d0d177381ca8a2ee4a6c31a4db0c2ed6c33",
+      "p4-longdecode": "f2e11a8a03ee332148774e861cd63de40f65d8954c4bb12e33e2b48a454f3973",
+      "p5-code": "ac5c96c0775ad9278ebb40f17e1bf56075f04987e767697fac220c70493b301f",
+      "p6-multilingual": "b1b6abc5a57f897bc27f25b7905902143c6d87f76216cab6b45a2eee05f49382",
+      "p7-repeat": "89e24d44aa46740342566f219cacf179ac93322d1db710145b2a228156344aa4"
+    },
+    "note": "prompt TEXT bytes are the frozen ffseam-prompts-v1 (reused unchanged); prompt_tokens RE-MEASURED on the 3.6 tokenizer (NOT copied from 3.5); p8-bos re-derived live on 3.6.",
+    "p8_bos": {
+      "id": 248044,
+      "props_bos_token": "<|endoftext|>",
+      "source": "props_bos_token_tokenized"
+    },
+    "prompt_tokens_measured_36": {
+      "p1-basic": 8,
+      "p2-medium": 106,
+      "p3-longprefill": 505,
+      "p4-longdecode": 17,
+      "p5-code": 185,
+      "p6-multilingual": 82,
+      "p7-repeat": 24,
+      "p8-bos": 1
+    },
+    "version": "ffseam-prompts-v1"
+  },
+  "runtime": {
+    "affinity": "none (single socket APU; determinism gate is the proof)",
+    "request_params": {
+      "cache_prompt": false,
+      "ignore_eos": true,
+      "n_probs": 5,
+      "post_sampling_probs": false,
+      "return_tokens": true,
+      "seed": 42,
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0
+    },
+    "server_argv": "/mnt/storage/ffseam-oracle/build/bin/llama-server -m /mnt/storage/ffseam-t24/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf --host 127.0.0.1 --port 8091 --threads 16 --threads-batch 16 --ctx-size 4096 --batch-size 2048 --ubatch-size 512 --parallel 1 --flash-attn off --no-webui",
+    "server_argv_mtp": "/mnt/storage/ffseam-oracle/build/bin/llama-server -m /mnt/storage/ffseam-t24/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf --host 127.0.0.1 --port 8091 --threads 16 --threads-batch 16 --ctx-size 4096 --batch-size 2048 --ubatch-size 512 --parallel 1 --flash-attn off --no-webui --spec-type draft-mtp",
+    "threads": 16
+  },
+  "toolchain": {
+    "cmake": "cmake version 4.3.4",
+    "curl": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+    "gcc": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "git": "git version 2.53.0",
+    "gxx": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "python3": "Python 3.14.4"
+  },
+  "v4_disposition": {
+    "detail": "stock --spec-type draft-mtp accepted stream == greedy stream on 5/8; p2/p4/p5 diverge by a single near-tie argmax flip (mtp = greedy's exact top-2, top1-top2 gap 0.006-0.054, all < 0.30 envelope; absent-from-top5 backstop never fires) => DIVERGENT-IN-ENVELOPE, report-only. Drafter-invariant (pure greedy flips cross-toolchain too) => the 5th-source numerics are inherent/ff-exonerated (SI-013 corroborates SI-012). See v4-target-invariance.yaml.",
+    "ruling": "human 2026-07-07 'accept the fuzzing'",
+    "verdict": "PASS-in-envelope (ADR-008 near-tie tolerance); strict exact-sha SUPERSEDED"
+  }
+}

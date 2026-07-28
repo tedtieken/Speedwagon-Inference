@@ -1,0 +1,50 @@
+[
+  {
+    "tag": "warmup",
+    "rate": 29.322508593299037,
+    "wall_s": 17.462951183319092,
+    "prompt_n": 512,
+    "predicted_n": 1,
+    "tokens_sha": "36790ecd55c2030d"
+  },
+  {
+    "tag": "r1",
+    "rate": 34.9851828867518,
+    "wall_s": 14.636632919311523,
+    "prompt_n": 512,
+    "predicted_n": 1,
+    "tokens_sha": "36790ecd55c2030d"
+  },
+  {
+    "tag": "r2",
+    "rate": 34.835112214646344,
+    "wall_s": 14.699511289596558,
+    "prompt_n": 512,
+    "predicted_n": 1,
+    "tokens_sha": "36790ecd55c2030d"
+  },
+  {
+    "tag": "r3",
+    "rate": 34.99969956312582,
+    "wall_s": 14.630299806594849,
+    "prompt_n": 512,
+    "predicted_n": 1,
+    "tokens_sha": "36790ecd55c2030d"
+  },
+  {
+    "tag": "r4",
+    "rate": 34.90182498370794,
+    "wall_s": 14.671321392059326,
+    "prompt_n": 512,
+    "predicted_n": 1,
+    "tokens_sha": "36790ecd55c2030d"
+  },
+  {
+    "tag": "r5",
+    "rate": 34.93575641917231,
+    "wall_s": 14.65710711479187,
+    "prompt_n": 512,
+    "predicted_n": 1,
+    "tokens_sha": "36790ecd55c2030d"
+  }
+]

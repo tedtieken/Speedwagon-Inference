@@ -1,0 +1,99 @@
+# =============================================================================
+# Speedwagon swarm template: TWO-BOX / tcp://
+# =============================================================================
+# The Head Box and one Expert Box are DIFFERENT machines on a LAN. The routed
+# experts live on the Expert Box; the hot path stays on the Head Box. The two
+# talk REOP over tcp://.
+#
+# Derived from the project's proven two-box configuration (the Era-2 GPU-worker
+# evidence, tests/evidence/todo-2-6/), simplified to a CPU (ggml_cpu) worker lane
+# so it runs without a GPU.
+#
+#   * REOP (the hot path) supports ipc:// AND tcp:// — tcp:// is used here.
+#   * The control-plane "ff seam" (plan-sync / telemetry between the Control
+#     Plane and the head) is ipc:// only and is provisioned automatically on the
+#     Head Box; it does NOT appear in this file. The three sockets below are the
+#     WORKER's sockets and are the ones that cross the network.
+#
+# NETWORKING: each socket takes a `bind` (what the worker listens on, on the
+# Expert Box) and a `connect` (what the head dials, i.e. the Expert Box's LAN IP).
+# Open those three TCP ports on the Expert Box firewall. v0 has no on-wire
+# checksum, so run this on a TRUSTED LAN, not the open internet.
+# =============================================================================
+
+swarm_version: 1
+schema_version: 0
+
+model:
+  identity: mymodel@q4_k_m/two-box
+  full_model_path: /abs/path/to/model.gguf     # optional source provenance.
+  head_path: /abs/path/to/canonical-model/head.gguf_ff
+  shard_root: /abs/path/to/canonical-model     # complete bank + manifest.
+  metadata:
+    # Cross-checked against the source GGUF, fatal on mismatch. Don't guess: run
+    # `ff model inspect <your.gguf>` and paste the block it prints; the cross-check stays
+    # your safety net.
+    hidden_size: 2048
+    ffn_intermediate_size: 1408
+    activation_fn: silu
+    activation_dtype: fp32
+    weight_dtype_or_quant: q4_k_m
+    n_layers: 27
+    n_routed_experts_per_layer: 64
+    router_top_k: 6
+    n_shared_experts_per_layer: 2       # shared experts stay head-local (not remoted in v0).
+    moe_layers: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26]
+
+boxes:
+  - name: head-box
+    nodes:
+      - name: dev-head
+        role: head
+
+  - name: expert-box
+    nodes:
+      - name: remote-worker
+        role: worker
+        transport:
+          # bind = the address the worker listens on (0.0.0.0 = all interfaces on
+          #        the Expert Box). connect = the address the head dials — put the
+          #        Expert Box's LAN IP here. Ports are yours to choose; open them.
+          management:
+            bind:    tcp://0.0.0.0:5755
+            connect: tcp://expert-box.example:5755
+          reop:
+            bind:    tcp://0.0.0.0:5756
+            connect: tcp://expert-box.example:5756
+          preload:
+            bind:    tcp://0.0.0.0:5757
+            connect: tcp://expert-box.example:5757
+        lanes:
+          - name: lane-remote
+            backend: ggml_cpu
+            num_threads: 16    # no co-residency cap here: the worker is on its OWN
+                               # box, so use the box's cores freely.
+        # Replicate the canonical bank and manifest to this safe worker path.
+        shard_root: /abs/path/on/expert-box/canonical-model
+
+placement:
+  rules:
+    - layer: 0
+      mode: dense                    # a non-MoE first layer (DeepSeek-V2-Lite shape).
+    - layer_range: [1, 26]
+      mode: intercept
+      experts:
+        - expert_range: [0, 63]
+          lane: lane-remote
+
+operational:
+  prefill_local: false
+# =============================================================================
+# Bring-up order (see docs/lifecycle.md):
+#   1. Canonical-split + verify on the Head Box, then build the deployment package.
+#   2. Replicate the canonical bank + manifest to the per-node shard_root.
+#      Start the worker there; run `ff wip doctor` from the Head Box before inference.
+#   3. On the EXPERT BOX:  ff-worker --from-swarm swarm.yaml --as remote-worker
+#   4. On the HEAD BOX:    ff run cli --config swarm.yaml
+# A cold remote worker loading many shards can exceed the default 10 s plan-ack
+# window — raise it with `ff run --ack-timeout-ms 120000` (see docs/troubleshooting.md).
+# =============================================================================

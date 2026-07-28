@@ -1,0 +1,121 @@
+{
+  "placement_sha256": "f85600e41737cdf614e76971899a942b0000b67e59c23fc4139daf2f2652d1b2",
+  "ownership_sha256": "3279dbfeb447173db8a7142cdfbffd39a3aace77fd73ed2f22554aa10cf8c845",
+  "objective": {
+    "abs_error_sum": 2163474432,
+    "max_abs_error": 815136768,
+    "ordered_abs_errors": [
+      487587840,
+      266600448,
+      594149376,
+      815136768
+    ]
+  },
+  "targets": {
+    "gpu0_hbm2": 7313817600,
+    "gpu1_hbm2": 12799180800,
+    "r720_cpu_ram": 106964582400,
+    "dl380p_cpu_ram": 106964582400
+  },
+  "achieved": {
+    "gpu0_hbm2": 7801405440,
+    "gpu1_hbm2": 12532580352,
+    "r720_cpu_ram": 107558731776,
+    "dl380p_cpu_ram": 106149445632
+  },
+  "signed_delta": {
+    "gpu0_hbm2": 487587840,
+    "gpu1_hbm2": -266600448,
+    "r720_cpu_ram": 594149376,
+    "dl380p_cpu_ram": -815136768
+  },
+  "owners": {
+    "gpu0_layers": [
+      3,
+      41
+    ],
+    "gpu1_layers": [
+      24,
+      27,
+      36
+    ],
+    "local_layers": [
+      2,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      40,
+      42,
+      45,
+      46,
+      49,
+      50,
+      52,
+      55,
+      56,
+      57
+    ],
+    "remote_layers": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      43,
+      44,
+      47,
+      48,
+      51,
+      53,
+      54,
+      58,
+      59
+    ]
+  },
+  "coverage": {
+    "expected": 180,
+    "observed": 180,
+    "unique": 180,
+    "gaps": 0,
+    "overlaps": 0
+  },
+  "contiguous_remainder": {
+    "filtered_owner_codes": "1111111111111111111111111111000000000000000000000000000",
+    "local_prefix_count": 28,
+    "remote_suffix_count": 27,
+    "valid": true
+  },
+  "bounds": {
+    "candidate_abs_error_sum": 2163474432,
+    "any_gpu0_ge_5_min_gpu0_error": 10805575680,
+    "any_gpu1_ge_6_min_gpu1_error": 8944091136,
+    "globally_safe": true
+  }
+}

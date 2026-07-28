@@ -1,0 +1,13 @@
+{
+  "binaries": {
+    "/path/to/speedwagon/cpp/ff_llama.cpp/build-ff-on/bin/ff-head": "807bb5effec85d63526f1d1b996a26f14888dd3bf8cf9ee973189f108439abe4"
+  },
+  "git_dirty_count": 7,
+  "git_rev_parse_HEAD": "02c7b918093d0dc366bfbba613c40cdf34987091",
+  "host": {
+    "cpu_model": "Intel(R) Core(TM) Ultra 7 265K",
+    "hostname": "0e5092ba88db",
+    "uname": "Linux 5.15.167.4-microsoft-standard-WSL2 x86_64"
+  },
+  "utc": "2026-07-12T23:59:08Z"
+}

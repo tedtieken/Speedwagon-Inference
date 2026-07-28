@@ -1,0 +1,6 @@
+# V-b0b registry (todo-2-6 b-0) — 2026-07-12T22:15:27Z
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24126 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
+ggml device registry: 2 device(s)
+  [0] name=CUDA0 type=1 desc="NVIDIA GeForce RTX 3090" mem free/total = 23847 / 24126 MiB
+  [1] name=CPU type=0 desc="AMD RYZEN AI MAX+ 395 w/ Radeon 8060S" mem free/total = 62901 / 62901 MiB

@@ -1,0 +1,4 @@
+Available devices:
+  CUDA0: Tesla V100-PCIE-16GB (16144 MiB, 15827 MiB free)
+  CUDA1: Tesla V100-PCIE-16GB (16144 MiB, 15827 MiB free)
+  RPC0: expert-box.example:50052 (253535 MiB, 253535 MiB free)

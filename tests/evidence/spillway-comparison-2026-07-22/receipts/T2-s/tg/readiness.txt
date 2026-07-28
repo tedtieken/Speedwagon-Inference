@@ -1,0 +1,1 @@
+ready_iteration=15 ready_seconds=30

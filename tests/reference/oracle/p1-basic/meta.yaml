@@ -1,0 +1,25 @@
+{
+  "n_generated": 32,
+  "n_predict": 32,
+  "name": "p1-basic",
+  "prompt_tokens": 8,
+  "request_params": {
+    "cache_prompt": false,
+    "ignore_eos": true,
+    "n_probs": 5,
+    "post_sampling_probs": false,
+    "return_tokens": true,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "run_tag": "A",
+  "stop_reason": "limit",
+  "timings_ms": {
+    "client_wall_ms": 1194.1,
+    "predicted_ms": 1065.495,
+    "prompt_ms": 121.737
+  },
+  "tokens_sha256": "982f67fb48a70175a4a09c85b65d146fdcb619a9f31cbf23c8401fe71da98b63"
+}

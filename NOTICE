@@ -1,0 +1,19 @@
+Speedwagon
+Copyright (c) 2026 The Speedwagon authors
+
+This product bundles third-party software under separate licenses. Each bundled
+component retains its own license text alongside its source.
+
+-------------------------------------------------------------------------------
+colibri (Apache License 2.0)
+-------------------------------------------------------------------------------
+This product includes software from JustVugg/colibri
+(https://github.com/JustVugg/colibri), commit
+72d3d37231e922a6fa9afca16e08fa45842d5eb4, licensed under the Apache License,
+Version 2.0.
+
+  File used: c/uring.h  ->  cpp/ff/third_party/colibri/uring.h
+    Byte-verbatim copy; a provenance/change-note comment block was prepended
+    (Apache-2.0 §4(b)). Full license text: cpp/ff/third_party/colibri/LICENSE.
+
+The Speedwagon source itself is licensed under the MIT License (see ./LICENSE).

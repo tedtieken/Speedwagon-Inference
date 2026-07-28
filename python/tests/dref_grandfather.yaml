@@ -1,0 +1,29 @@
+# dref_grandfather.yaml - FROZEN ledger of pre-existing non-conforming decision
+# cites (bare, or title-bearing whose parenthetical is not a token-subset of the
+# _sahltt/IMPLEMENTATION_DECISIONS.md heading). Generated mechanically by todo-5 at
+# implementation time (hld section 9). It MUST ONLY EVER SHRINK: when a cite is
+# corrected to the conforming title-bearing form, delete its row (a stale row
+# fails test_dref_grandfather_list_matches_reality, so cleanups get harvested).
+# New cites are never added here - they must pass Rule 2 / Rule 3 directly.
+- file: .gitignore
+  id: D-002
+- file: .gitignore
+  id: D-003
+- file: .gitignore
+  id: D-010
+- file: cpp/ff/CMakeLists.txt
+  id: D-004
+- file: cpp/ff/CMakeLists.txt
+  id: D-005
+- file: python/ff_fixtures/__init__.py
+  id: D-010
+- file: python/tests/test_ff_fixtures.py
+  id: D-018
+- file: scripts/checkout_fork.sh
+  id: D-002
+- file: scripts/checkout_fork.sh
+  id: D-003
+- file: scripts/export_fork_patch.sh
+  id: D-002
+- file: scripts/export_fork_patch.sh
+  id: D-003

@@ -1,0 +1,16 @@
+2026-07-22T14:14:34,038928665+00:00
+a-second-box
+Linux 7.0.0-22-generic x86_64 GNU/Linux
+group=tg ctx=512 n_predict=32 repetitions=3 excluded_warmups=1
+source_commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+source_status_rows=0
+10d9f853283bd6aa4ec4ec4b1eed88ab74020baeda842cffcbdc880d4c38e200  /home/user/spillway397/b9867-cuda/bin/llama-server
+670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf  /home/user/qwen397b-run/prompts/pp1.txt
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024  4549038080  2028466176    13824000 261159993344 261291474944
+Swap:     8589930496  2846220288  5743710208
+pswpin 51083046
+pswpout 62986269
+pgmajfault 8295673
+0, Tesla V100-PCIE-16GB, 5, 16140, 0, 0
+1, Tesla V100-PCIE-16GB, 5, 16140, 0, 0

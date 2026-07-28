@@ -1,0 +1,3 @@
+{"leg":"N0","rep":1,"rc":0,"n_tok":256,"intercepts":10240,"err_frames":0,"per_token_ms":117.639}
+{"leg":"N0","rep":2,"rc":0,"n_tok":256,"intercepts":10236,"err_frames":0,"per_token_ms":140.182}
+{"leg":"N0","rep":3,"rc":0,"n_tok":256,"intercepts":10240,"err_frames":0,"per_token_ms":123.329}

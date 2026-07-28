@@ -1,0 +1,72 @@
+{
+  "capture": {
+    "model": "Qwen3.5-35B-A3B-Q4_K_M",
+    "source_sha256": "ac15eef4c742ff7700cba697238b25832087b67578f213d5ea24c9e3a6dc4457",
+    "splitter_commit": "9a6130427691f8d5e5adbb3cff98aa14dc96d0db",
+    "upstream_pin": "152d337fadb93c2a099653c4072d5512c92c5bfd"
+  },
+  "source_metadata": {
+    "general.architecture": "qwen35moe",
+    "general.base_model.0.name": "Qwen3.5 35B A3B Base",
+    "general.base_model.0.organization": "Qwen",
+    "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B-Base",
+    "general.base_model.count": 1,
+    "general.basename": "Qwen3.5",
+    "general.file_type": 15,
+    "general.license": "apache-2.0",
+    "general.license.link": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/blob/main/LICENSE",
+    "general.name": "Qwen3.5 35B A3B",
+    "general.quantization_version": 2,
+    "general.sampling.temp": 1.0,
+    "general.sampling.top_k": 20,
+    "general.sampling.top_p": 0.949999988079071,
+    "general.size_label": "35B-A3B",
+    "general.tags": ["image-text-to-text"],
+    "general.type": "model",
+    "qwen35moe.attention.head_count": 16,
+    "qwen35moe.attention.head_count_kv": 2,
+    "qwen35moe.attention.key_length": 256,
+    "qwen35moe.attention.layer_norm_rms_epsilon": 9.999999974752427e-7,
+    "qwen35moe.attention.value_length": 256,
+    "qwen35moe.block_count": 40,
+    "qwen35moe.context_length": 262144,
+    "qwen35moe.embedding_length": 2048,
+    "qwen35moe.expert_count": 256,
+    "qwen35moe.expert_feed_forward_length": 512,
+    "qwen35moe.expert_shared_feed_forward_length": 512,
+    "qwen35moe.expert_used_count": 8,
+    "qwen35moe.full_attention_interval": 4,
+    "qwen35moe.rope.dimension_count": 64,
+    "qwen35moe.rope.dimension_sections": [11, 11, 10, 0],
+    "qwen35moe.rope.freq_base": 10000000.0,
+    "qwen35moe.ssm.conv_kernel": 4,
+    "qwen35moe.ssm.group_count": 16,
+    "qwen35moe.ssm.inner_size": 4096,
+    "qwen35moe.ssm.state_size": 128,
+    "qwen35moe.ssm.time_step_rank": 32
+  },
+  "shared_contract": {
+    "applicable_layer_range": [0, 39],
+    "derived_count": 1,
+    "tensor_count": 160,
+    "ggml_type_counts": {"F32": 40, "Q8_0": 60, "Q6_K": 60},
+    "tensors_per_layer": [
+      {"component": "gate_inp", "template": "blk.{layer}.ffn_gate_inp_shexp.weight", "shape": [2048]},
+      {"component": "gate", "template": "blk.{layer}.ffn_gate_shexp.weight", "shape": [2048, 512]},
+      {"component": "up", "template": "blk.{layer}.ffn_up_shexp.weight", "shape": [2048, 512]},
+      {"component": "down", "template": "blk.{layer}.ffn_down_shexp.weight", "shape": [512, 2048]}
+    ]
+  },
+  "compact_projection": {
+    "n_layers": 2,
+    "hidden": 32,
+    "n_ff": 16,
+    "n_experts": 4,
+    "top_k": 2,
+    "seed": 435,
+    "source_size_bytes": 33056,
+    "aggregate_sha256": "827673b544e47f9b03563d13e5a1066c9ac95933abdca49af0b79b23d860f630",
+    "dense_head_id": "sha256:7bafe3697927f4fee3093743086a625c61792bc7ae1f5dc8ac965877697acb59",
+    "expert_bank_id": "sha256:3d18b5b96ecef0c4765a1f045c512a52ea3ec20bb67699a5f066b5adc1227884"
+  }
+}

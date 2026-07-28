@@ -1,0 +1,15 @@
+# V-b0f isolation K-sweep (no wire) — pure compute(K), gate22 shards layer 10 x64, k=8, 200 reps — 2026-07-12T22:15:28Z
+## cell CPU (the-reference-workstation, repack default, 8 threads)
+sweep device=CPU repack_available=1 nbytes_resident=130547712 reps=200 k=8
+  K=1  per-call us: p50=113.6 mean=115.9 p95=121.3 min=109.1 max=170.9
+  K=2  per-call us: p50=213.7 mean=218.3 p95=224.5 min=204.8 max=379.8
+  K=4  per-call us: p50=604.7 mean=610.8 p95=637.7 min=577.3 max=829.4
+  K=8  per-call us: p50=1406.5 mean=1406.8 p95=1420.5 min=1384.5 max=1443.8
+  K=16 per-call us: p50=2026.2 mean=2026.6 p95=2041.9 min=2006.3 max=2076.2
+## cell CUDA0 (3090, plain)
+sweep device=CUDA0 repack_available=0 nbytes_resident=130547712 reps=200 k=8
+  K=1  per-call us: p50=71.6 mean=71.6 p95=72.4 min=70.6 max=73.2
+  K=2  per-call us: p50=94.6 mean=95.6 p95=100.2 min=93.1 max=144.1
+  K=4  per-call us: p50=141.5 mean=141.6 p95=142.6 min=140.1 max=145.3
+  K=8  per-call us: p50=224.2 mean=224.9 p95=225.9 min=218.8 max=280.6
+  K=16 per-call us: p50=339.8 mean=339.6 p95=341.7 min=336.1 max=342.6

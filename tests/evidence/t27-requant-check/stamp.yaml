@@ -1,0 +1,17 @@
+{
+  "schema": "t27-requant-check-stamp/v1",
+  "utc": "2026-07-07T15:42:12Z",
+  "purpose": "quiet-box interleaved re-measure: 3.5-vs-3.6 all-40-remote seam C0 gap (real or contention artifact)",
+  "fork_commit": "64bf7a99d",
+  "ff_core_commit": "fa2fc60",
+  "ff_head_binary_sha256": "3210b13544673330ac51be9fe668bb47300a1ac869fb8b38716dda0d68f8bbe1",
+  "facts_35": "/path/to/speedwagon/tests/evidence/t23-q4worker/dev/Q4C40/facts.txt",
+  "facts_36": "/path/to/scratch/t24-inc2/facts-3.6-c40.txt",
+  "shards_35": "/mnt/storage/ffseam-t23/split40/shards",
+  "shards_36": "/mnt/storage/ffseam-t24/shards",
+  "threads": 16,
+  "ctx": 4096,
+  "n_batch": 2048,
+  "n_ubatch": 512,
+  "n_predict": 256
+}

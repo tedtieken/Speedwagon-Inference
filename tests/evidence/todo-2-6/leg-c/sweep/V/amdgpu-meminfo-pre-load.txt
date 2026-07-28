@@ -1,0 +1,1 @@
+/sys/class/drm/card2/device: gtt_used=39665664 gtt_total=32978616320 vram_used=279826432 vram_total=68719476736

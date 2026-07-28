@@ -1,0 +1,18 @@
+2026-07-21T16:36:44,981661521+00:00
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024 114173501440  2217484288    33722368 152026861568 151667011584
+Swap:     8589930496  2710106112  5879824384
+GPU-cdbd55eb-c541-753f-ed71-d14a4dd6e3c4, 2088992, 7284 MiB
+GPU-ff74c968-aafb-5716-1d59-1bc443cc2d45, 2089391, 12516 MiB
+0, 7293 MiB, 8852 MiB
+1, 12525 MiB, 3620 MiB
+expert-box.example dev eno1 src expert-box.example uid 1000 
+    cache 
+rx_bytes=808676526227
+rx_packets=540907619
+rx_dropped=116984
+rx_errors=0
+tx_bytes=10563064627
+tx_packets=43850433
+tx_dropped=0
+tx_errors=0

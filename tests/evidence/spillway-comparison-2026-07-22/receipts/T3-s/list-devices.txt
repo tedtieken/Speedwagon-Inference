@@ -1,0 +1,3 @@
+Available devices:
+  CUDA0: Tesla V100-PCIE-16GB (16144 MiB, 15827 MiB free)
+  CUDA1: Tesla V100-PCIE-16GB (16144 MiB, 15827 MiB free)

@@ -1,0 +1,3 @@
+cell	mean_tok_s	sample_stddev_tok_s	repetitions
+pp512	17.158795	1.399392	5
+tg32	3.175300	0.057890	5

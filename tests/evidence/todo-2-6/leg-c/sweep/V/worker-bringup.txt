@@ -1,0 +1,7 @@
+ggml_vulkan: Found 2 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 3090 (NVIDIA) | uma: 0 | fp16: 1 | bf16: 1 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+ggml_vulkan: 1 = Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+ff-worker-cpp: ggml loaded 1664 experts over 26 layers, hidden=2048 inter=1408 buffer=plain repack_available=false device=Vulkan1 resident~9527.4MB
+ff-kggml: NOTE num_threads=8 is a CPU-only knob; IGNORED on device 'Vulkan1' (D-b1, declared)
+ff-worker-cpp: READY mode=ggml name=ff-worker-cpp hidden=2048 mgmt=tcp://0.0.0.0:5755 reop=tcp://0.0.0.0:5756
+load_wall_s=4

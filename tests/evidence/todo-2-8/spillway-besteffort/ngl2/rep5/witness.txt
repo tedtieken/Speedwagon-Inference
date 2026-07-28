@@ -1,0 +1,38 @@
+=== spillway-besteffort witness ===
+utc=2026-07-17T10:54:12Z mode=ngl2 tag=rep5 cfg=-
+stock_commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+llama_cli_sha256=264da8676d9e995265720759dd5d896bce7cb86976be1f3bd0c2194c561393af
+rpc_server_sha256=3f949b4094374593cf9e3a82796608fcdaeae117dc043215c5cea558c8cf4bce
+model_sha256=ac15eef4c742ff7700cba697238b25832087b67578f213d5ea24c9e3a6dc4457
+rpc=127.0.0.1:50658 threads=16 n_predict=128 ctx=4096 mlock=0 loader=[]
+argv: llama-completion -m /path/to/scratch/models/Qwen_Qwen3.5-35B-A3B-Q4_K_M.gguf -no-cnv -p Once upon a time, in a quiet village beside a wide grey sea, there lived -n 128 -c 4096 -b 2048 -ub 512 --no-warmup --no-display-prompt -t 16 --seed 1 --rpc 127.0.0.1:50658 -ngl 2
+=== output ===
+0.00.002.081 I llama_completion: llama backend init
+0.00.002.088 I llama_completion: load the model and apply lora adapter, if any
+0.13.465.458 I llama_completion: llama threadpool init, n_threads = 16
+0.13.465.481 I 
+0.13.465.561 I system_info: n_threads = 16 (n_threads_batch = 16) / 20 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.13.465.563 I 
+0.13.465.746 I sampler seed: 1
+0.13.465.755 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.13.465.760 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+0.13.465.761 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 128, n_keep = 0
+0.13.465.761 I 
+ two boys named David and Peter. They were brothers. But they were not like other boys. They did not talk. They did not play with the village children. They only watched the sea.
+Every morning, they would sit on the edge of the cliff, holding hands. They watched the waves. They watched the boats. They watched the horizon. They never spoke a word. The villagers thought they were sad. Some said they were ghosts. Others said they were magic.
+One day, a woman came to the village. Her name was Anna. She was a teacher. She had long dark hair and kind eyes. She said
+0.21.477.754 I common_perf_print:    sampling time =      45.70 ms
+0.21.477.755 I common_perf_print:    samplers time =      13.45 ms /   145 tokens
+0.21.477.760 I common_perf_print:        load time =     286.96 ms
+0.21.477.761 I common_perf_print: prompt eval time =     286.60 ms /    17 tokens (   16.86 ms per token,    59.32 tokens per second)
+0.21.477.761 I common_perf_print:        eval time =    7674.54 ms /   127 runs   (   60.43 ms per token,    16.55 tokens per second)
+0.21.477.762 I common_perf_print:       total time =    8012.32 ms /   144 tokens
+0.21.477.762 I common_perf_print: unaccounted time =       5.47 ms /   0.1 %      (total - sampling - prompt eval - eval) / (total)
+0.21.477.762 I common_perf_print:    graphs reused =        126
+=== result ===
+rc=0 per_token_ms=60.43 tok_per_s=16.55 eval_runs=127 cnv=0
+(authoritative record: /path/to/speedwagon/tests/evidence/todo-2-8/spillway-besteffort/raw.jsonl)

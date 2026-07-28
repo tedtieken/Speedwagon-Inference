@@ -1,0 +1,42 @@
+netlink error: Operation not permitted
+Settings for eno1:
+	Supported ports: [ TP ]
+	Supported link modes:   10baseT/Half 10baseT/Full
+	                        100baseT/Half 100baseT/Full
+	                        1000baseT/Half 1000baseT/Full
+	Supported pause frame use: No
+	Supports auto-negotiation: Yes
+	Supported FEC modes: Not reported
+	Advertised link modes:  10baseT/Half 10baseT/Full
+	                        100baseT/Half 100baseT/Full
+	                        1000baseT/Half 1000baseT/Full
+	Advertised pause frame use: No
+	Advertised auto-negotiation: Yes
+	Advertised FEC modes: Not reported
+	Link partner advertised link modes:  10baseT/Half 10baseT/Full
+	                                     100baseT/Half 100baseT/Full
+	                                     1000baseT/Full
+	Link partner advertised pause frame use: No
+	Link partner advertised auto-negotiation: Yes
+	Link partner advertised FEC modes: Not reported
+	Speed: 1000Mb/s
+	Duplex: Full
+	Auto-negotiation: on
+	Port: Twisted Pair
+	PHYAD: 1
+	Transceiver: internal
+	MDI-X: off
+        Current message level: 0x000000ff (255)
+                               drv probe link timer ifdown ifup rx_err tx_err
+	Link detected: yes
+eno1             UP             expert-box.example/24 metric 100 fd51:7a33:3538:14fc:ae16:2dff:fe89:64f8/64 fe80::ae16:2dff:fe89:64f8/64
+expert-box.example dev eno1 src expert-box.example uid 1000
+    cache
+2: eno1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP mode DEFAULT group default qlen 1000
+    link/ether ac:16:2d:89:64:f8 brd ff:ff:ff:ff:ff:ff
+    RX:    bytes   packets errors dropped  missed   mcast
+    287398216676 204225689      0   82912     123 1058926
+    TX:    bytes   packets errors dropped carrier collsns
+    249539129466 184405961      0       0       0       0
+    altname enp3s0f0
+    altname enxac162d8964f8

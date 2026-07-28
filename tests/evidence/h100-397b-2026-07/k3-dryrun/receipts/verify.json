@@ -1,0 +1,10 @@
+{
+  "artifact_class": "CANONICAL/SOURCE-COMPLETE",
+  "checked": 1665,
+  "mismatches": [],
+  "missing": [],
+  "ok": true,
+  "skipped": [],
+  "source_complete": true,
+  "verification_level": "source-complete"
+}

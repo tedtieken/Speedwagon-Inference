@@ -1,0 +1,4 @@
+commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+subject=spec: support spec-draft-p-min in DFlash (#25246)
+commit_time=2026-07-03T15:40:06+02:00
+status_rows=0

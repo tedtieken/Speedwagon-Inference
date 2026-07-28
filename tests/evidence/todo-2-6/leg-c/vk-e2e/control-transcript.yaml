@@ -1,0 +1,2 @@
+{"gate": "ds2-gvulkan", "pass": 1, "prompts": {
+  "p4-longdecode": {"accepted_line": "ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED", "hello_seen": "True"}}}

@@ -1,0 +1,21 @@
+ed6a91aa7422c38fa3a61ea355c5ed2183093b3c5a08e2a3ae834e2f8b66ccf8  /home/user/topo-campaign/T4/build/bin/libffkggml.so
+0a35705b9dc7aafbfad6e4a8ab319ea833a6b1402d55dfaa4592a54b43306bb0  /home/user/topo-campaign/T4/build/bin/libggml.so.0.15.3
+f8c81bfe7e6b34be8beb209bcad1b278566906510d440919ffc901d3583bc187  /home/user/topo-campaign/T4/build/bin/libggml-cpu.so.0.15.3
+	linux-vdso.so.1 (0x0000774964411000)
+	libggml.so.0 => /home/user/topo-campaign/T4/build/bin/libggml.so.0 (0x0000774964358000)
+	libggml-cpu.so.0 => /home/user/topo-campaign/T4/build/bin/libggml-cpu.so.0 (0x00007749641d9000)
+	libggml-base.so.0 => /home/user/topo-campaign/T4/build/bin/libggml-base.so.0 (0x0000774964105000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000774963e00000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x0000774963cda000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007749640c1000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x0000774963a00000)
+	libgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x0000774963c7b000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000774964413000)
+CMAKE_BUILD_TYPE:STRING=Release
+GGML_AVX:BOOL=ON
+GGML_AVX2:BOOL=OFF
+GGML_BMI2:BOOL=OFF
+GGML_CUDA:BOOL=OFF
+GGML_FMA:BOOL=OFF
+GGML_NATIVE:BOOL=OFF
+LLAMA_FRANKENFENCE:BOOL=ON

@@ -1,0 +1,8 @@
+
+
+<think>
+Here's a thinking process:
+
+1.  **Understand the User Request:**
+   - The user provides a Python module with three functions: `tokenize`, `word_frequencies`, and `top_words`.
+   - They want me to add a new function that computes the ratio of unique

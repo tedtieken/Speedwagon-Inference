@@ -1,0 +1,25 @@
+{
+  "n_generated": 256,
+  "n_predict": 256,
+  "name": "p4-longdecode",
+  "prompt_tokens": 17,
+  "request_params": {
+    "cache_prompt": false,
+    "ignore_eos": true,
+    "n_probs": 5,
+    "post_sampling_probs": false,
+    "return_tokens": true,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "run_tag": "A",
+  "stop_reason": "limit",
+  "timings_ms": {
+    "client_wall_ms": 8917.5,
+    "predicted_ms": 8720.21,
+    "prompt_ms": 159.226
+  },
+  "tokens_sha256": "c17aa8074a2973f7a51b1dd9b5a0b2a85602d59e5302c2cb7c29e5d5ade770f9"
+}

@@ -1,0 +1,47 @@
+swarm_version: 1
+schema_version: 0
+model:
+  identity: qwen35moe-397b-a17b@q4_k_m/campaign
+  head_path: /mnt/storage/head-run.gguf_ff
+  shard_root: /mnt/storage/shards
+  metadata:
+    hidden_size: 4096
+    ffn_intermediate_size: 1024
+    activation_fn: silu
+    activation_dtype: fp32
+    weight_dtype_or_quant: q4_k_m
+    n_layers: 60
+    n_routed_experts_per_layer: 512
+    n_shared_experts_per_layer: 0
+    router_top_k: 10
+    moe_layers: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59]
+boxes:
+- name: a-second-box-box
+  nodes:
+  - name: a-second-box-head
+    role: head
+  - name: a-second-box-worker
+    role: worker
+    transport:
+      management:
+        bind: ipc:///tmp/ffq/m.sock
+        connect: ipc:///tmp/ffq/m.sock
+      reop:
+        bind: ipc:///tmp/ffq/r.sock
+        connect: ipc:///tmp/ffq/r.sock
+      preload:
+        bind: ipc:///tmp/ffq/p.sock
+        connect: ipc:///tmp/ffq/p.sock
+    lanes:
+    - name: lane-cpu
+      backend: ggml_cpu
+      num_threads: 16
+placement:
+  rules:
+  - layer_range: [0, 59]
+    mode: intercept
+    experts:
+    - expert_range: [0, 511]
+      lane: lane-cpu
+operational:
+  prefill_local: false

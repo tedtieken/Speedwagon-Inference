@@ -1,0 +1,16 @@
+2026-07-21T15:51:14,577840078+00:00
+               total        used        free      shared  buff/cache   available
+Mem:     265851711488 111073591296 47906799616    22335488 108475924480 154778120192
+Swap:     8589930496           0  8589930496
+    PID   RSS    VSZ NLWP STAT     ELAPSED COMMAND
+  32446 104965860 107790688 49 Sl    38:58 /home/user/overnight-campaign/venv/bin/python /home/user/topo-campaign/T5/ff_worker_witness.py /home/user/topo-campaign/T5/swarm.yaml worker-box-cpu-cold
+expert-box.example dev eno1 src expert-box.example uid 1000 
+    cache 
+rx_bytes=3525121947
+rx_packets=2508586
+rx_dropped=2741
+rx_errors=0
+tx_bytes=3340002849
+tx_packets=2618905
+tx_dropped=0
+tx_errors=0

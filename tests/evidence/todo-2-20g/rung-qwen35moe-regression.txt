@@ -1,0 +1,20 @@
+=== PROVENANCE NOTE (added todo-2-20g gap-fix-2 R7, 2026-07-16) ===
+This is the qwen35moe (incumbent-arch) reuse-vs-mirror regression rung captured during pass-1
+(ci_engine_rung_2_20f.sh, gate21-ggml split, layers 10+25). It predates the gap-fix-2 provenance
+convention, so it carries no inline script-sha / git-HEAD / per-prompt token-sha header. It is RETAINED
+as-is (honest history); its authority is the byte-exact cmp + exclusive dispatch witnesses below
+(mirror leg {mirror_count:1530,reuse_count:0}, reuse leg {mirror_count:0,reuse_count:1530}). The
+provenance-bound second-arch (deepseek2) rung is rung-ds2-second-arch-ab-v2.txt.
+=== end provenance note ===
+prompts: p1-basic,p2-medium,p3-longprefill n_predict: 256
+[engine-rung] run mirror: gate21-ggml split, layers 10+25 -> ggml_cpu worker over REOP, repack-OFF, n_predict=256
+  (run_gate mirror rc=1 — verdict advisory; the cmp + witness below are authoritative)
+[engine-rung] run reuse: gate21-ggml split, layers 10+25 -> ggml_cpu worker over REOP, repack-OFF, n_predict=256
+  (run_gate reuse rc=0 — verdict advisory; the cmp + witness below are authoritative)
+[engine-rung] p1-basic: BYTE-EXACT mirror==reuse (256 tokens)
+[engine-rung] p2-medium: BYTE-EXACT mirror==reuse (256 tokens)
+[engine-rung] p3-longprefill: BYTE-EXACT mirror==reuse (256 tokens)
+[engine-rung] mirror-run witness: dispatch_witness={"mirror_count":1530,"reuse_count":0,"last_layer":25,"last_reuse":false}
+[engine-rung] reuse-run  witness: dispatch_witness={"mirror_count":0,"reuse_count":1530,"last_layer":25,"last_reuse":true}
+[engine-rung] ENGINE RUNG PASS: 3 prompts x >=256 tok — reuse decode BYTE-EXACT vs the deployed
+[engine-rung] mirror decode; witness confirms compute_request's reuse block served run B (never silent).

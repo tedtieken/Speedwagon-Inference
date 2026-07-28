@@ -1,0 +1,8 @@
+{
+  "schema": "t21-capture/v1",
+  "n_events": 52,
+  "hello_seen": false,
+  "dropped": 0,
+  "seq_gaps": [],
+  "max_seq": 52
+}

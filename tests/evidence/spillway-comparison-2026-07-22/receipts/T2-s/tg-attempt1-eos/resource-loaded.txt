@@ -1,0 +1,21 @@
+2026-07-22T14:18:02,549117366+00:00
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024  5265522688  8398151680    45805568 254106566656 260574990336
+Swap:     8589930496  2847965184  5741965312
+pswpin 51083225
+pswpout 62986715
+pgmajfault 8324445
+    PID    PPID STAT     ELAPSED NLWP   RSS    VSZ CMD
+2712108 2712085 Sl         03:28   52 224169476 284842772 /home/user/spillway397/b9867-cuda/bin/llama-server -m /home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00001-of-00007.gguf -ngl 99 --n-cpu-moe 60 --fit off --mmap -t 16 -tb 16 -b 512 -ub 512 -c 512 -np 1 --host 127.0.0.1 --port 8097
+VmRSS:	224169476 kB
+VmSwap:	       0 kB
+Threads:	52
+Cpus_allowed_list:	0-31
+Mems_allowed_list:	0-1
+Rss:            224169476 kB
+Pss:            224164090 kB
+Pss_Anon:         243456 kB
+Pss_File:       223889382 kB
+Swap:                  0 kB
+0, Tesla V100-PCIE-16GB, 8057, 8088, 0, 0
+1, Tesla V100-PCIE-16GB, 5, 16140, 0, 0

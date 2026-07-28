@@ -1,0 +1,23 @@
+# Auto-generated hash pins for the default toy-MoE GGUF fixtures (hld D1).
+# Regenerate with:  uv run python -m ff_fixtures --write-pins
+# An intentional generator/dep change regenerates this in the SAME commit
+# with a lab-note (auditable drift). The pin test compares fresh generation
+# to these hashes, so it can fail (lesson-7 can-fail proof in lab-notes).
+# NOTE: toy_moe_pattern_a is gguf-py-level only — no per-expert load path at
+# b9867 (recorded limitation, hld §9).
+toolchain:
+  gguf_py_version: 0.19.0
+  numpy_version: 2.5.0
+fixtures:
+  toy_moe_fused:
+    seed: 0
+    sha256: d5fa97394c63701c2fa3a55b91b55d875a9d41f4bd0f83905b98ba56930b5810
+  toy_moe_pattern_a:
+    seed: 0
+    sha256: b6c69d1a2b01bcb8927f10c99ea3b86d0a7e4388c5433d62ee4bec77cadfec91
+  toy_moe_pattern_b:
+    seed: 0
+    sha256: c8048c0b30872071c325a96e32c7dc20da08001984d944d9e1b572215be3b66e
+  toy_moe_shexp:
+    seed: 0
+    sha256: b5bbe80e60b48130bb8508e9badf86f273f27cde3027dcdd4e86498835a0fe80

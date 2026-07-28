@@ -1,0 +1,79 @@
+R720 397B TOPOLOGY CAMPAIGN — T5-B CONTIGUOUS CLOSEOUT
+======================================================
+Date: 2026-07-21
+Status: PASS
+
+Exact requested placement
+-------------------------
+Per layer, rank experts by the retained T2 calibration frequency descending with expert-ID tie-break, then assign unique ranks contiguously:
+- ranks 0-15: R720 GPU0, co-resident with the dense head
+- ranks 16-43: R720 GPU1
+- ranks 44-277: warm R720 RAM
+- ranks 278-511: cold worker-box RAM
+
+This is the exact non-alternating variant. The prior `T5/` evidence remains T5-A striped and unchanged.
+
+Provenance
+----------
+- same model, prompts, source, binaries, harness, warmups, and five-repetition groups as T5-A
+- ffseam source: b438b4fc946f5eb0be793d8bed155099267df1bb
+- pinned llama.cpp base: 152d337fadb93c2a099653c4072d5512c92c5bfd
+- swarm SHA-256: 575bb3b1d18e8de4d55716cd67a85847f8571ca015fc442021c0a375d8778820
+- roster SHA-256: 2e8f44f8391fcc6d5f619b768e6fe2c9fda114079efe799fab79ba0265227e27
+- head-t5b.gguf_ff SHA-256: 2694ee037e566007c5ea9cccc91ba897d1b795539217b307e4b0c0ac20b59828
+- ff-head SHA-256: 335c917da17d3477642771a0767d9cc43a8316ad174d6eb088063516e5300caa
+- libffkggml.so SHA-256: 702e299b1023591259a77b9d860abafe927f0e928ead7dc4fae9ba272d1fbbe3
+
+Accepted matrix
+---------------
+- strict 4-token smoke
+- native pp512 warmup plus 5 measured repetitions, n_batch=n_ubatch=512
+- tg32 warmup plus 5 measured repetitions
+
+All 13 cells had rc=0, exact token/event/assignment counts, all events successful, no retries, mode=wire, telemetry drops=0, and session completion. Token streams were identical within each measured group.
+
+Results
+-------
+- pp512: 18.191 +/- 1.181 tok/s (sample standard deviation, n=5)
+  repetitions: 16.906, 18.427, 19.698, 17.097, 18.825
+- tg32: 4.782 +/- 0.074 tok/s (sample standard deviation, n=5)
+  repetitions: 4.854, 4.853, 4.677, 4.758, 4.770
+
+Exact cumulative worker assignment deltas: 1,960,800 / 1,960,800.
+- GPU0 hottest: 200,413
+- GPU1 next-hot: 249,304
+- R720 warm: 902,326
+- worker-box cold: 608,757
+- backend failures: 0 on every lane
+- cache_stats: null on every lane
+
+Group lane counts
+-----------------
+All six pp512 cells, derived as exact worker residual after exact single-token cells:
+- GPU0 147,996; GPU1 217,770; R720 warm 868,956; worker-box cold 608,478
+
+All six tg32 cells, derived exactly from the single-token event tuples:
+- GPU0 51,576; GPU1 30,930; R720 warm 32,418; worker-box cold 276
+
+The retained T2 route trace predicted zero cold tg32 assignments. The accepted T5-B generated sequence instead produced 276/115,200 cold tg32 assignments (0.24%): near-idle, not literally idle. This observed result is preserved without altering placement.
+
+Comparisons
+-----------
+Descriptive deltas only; these topologies are not pure component ablations.
+- versus T5-A striped (17.159 pp / 3.175 tg): +6.01% pp, +50.61% tg
+- versus T3 fitted (15.534 / 4.910): +17.10% pp, -2.60% tg
+- versus T4 remote all-RAM (10.957 / 2.131): +66.02% pp, +124.41% tg
+
+Interpretation
+--------------
+The contiguous cold tail leaves worker-box almost idle during decode and recovers T3-like tg32 while retaining substantial remote work during pp512. T5-B outperformed T5-A's mean in both groups, but pp512 variance overlaps and the difference is not a pure local-vs-network comparison: lane load balance, same-GPU contention, two GPU tiers, and CPU host characteristics all interact. The fitted roster remains in-sample and preliminary.
+
+Residency, network, integrity, shutdown
+--------------------------------------
+- minimum accepted-cell free VRAM: GPU0 1,898 MiB; GPU1 3,528 MiB
+- matrix network counter deltas are preserved in summary.json and pre/post receipts
+- each host's eno1 rx_dropped counter increased by 348 during the matrix; REOP cells nonetheless had exact successful events and telemetry drops=0. Preserve this as a host-link caveat, not a protocol failure.
+- R720: 30,720/30,720 shards verified post-run, zero mismatches
+- worker-box: 30,720/30,720 shards verified post-run, zero mismatches
+- common manifest SHA-256: 36137dc050f363d9f00be925df616ba3c7317f5948b8f3c7fa0d9df60dd496d7
+- all four workers shut down cleanly; both V100s returned to 5 MiB used / 16,140 MiB free

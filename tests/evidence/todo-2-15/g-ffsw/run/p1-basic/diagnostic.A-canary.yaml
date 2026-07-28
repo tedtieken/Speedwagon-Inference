@@ -1,0 +1,76 @@
+{
+  "dist_len": 32,
+  "dist_token": 39978,
+  "dist_top5": {
+    "field": "logit",
+    "note": "gap comparable to the reference gap",
+    "rec": {
+      "i": 18,
+      "tok": 39978,
+      "top": [
+        {
+          "id": 39978,
+          "logit": 18.6765
+        },
+        {
+          "id": 4936,
+          "logit": 18.5708
+        },
+        {
+          "id": 62898,
+          "logit": 18.57
+        },
+        {
+          "id": 279,
+          "logit": 18.4128
+        },
+        {
+          "id": 38896,
+          "logit": 18.0891
+        }
+      ]
+    }
+  },
+  "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+  "first_divergent_position": 18,
+  "name": "p1-basic",
+  "ref_len": 32,
+  "ref_token": 4936,
+  "ref_top1_margin": 0.083099365234375,
+  "ref_top5": {
+    "field": "logprob",
+    "note": "top1-vs-runner-up gap == logit gap",
+    "rec": {
+      "i": 18,
+      "tok": 4936,
+      "top": [
+        {
+          "id": 4936,
+          "logprob": -2.311530351638794,
+          "piece": " progress"
+        },
+        {
+          "id": 39978,
+          "logprob": -2.394629716873169,
+          "piece": " breakthrough"
+        },
+        {
+          "id": 62898,
+          "logprob": -2.4213192462921143,
+          "piece": " experimentation"
+        },
+        {
+          "id": 279,
+          "logprob": -2.651616334915161,
+          "piece": " the"
+        },
+        {
+          "id": 38896,
+          "logprob": -2.9545814990997314,
+          "piece": " curiosity"
+        }
+      ]
+    }
+  },
+  "reference": "A-canary"
+}

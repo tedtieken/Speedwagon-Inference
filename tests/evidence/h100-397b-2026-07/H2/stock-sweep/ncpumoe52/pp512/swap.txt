@@ -1,0 +1,1 @@
+pswpin 0->0 pswpout 0->0 pgmajfault 745333->756103

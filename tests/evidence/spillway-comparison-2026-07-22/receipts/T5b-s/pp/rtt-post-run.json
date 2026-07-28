@@ -1,0 +1,14 @@
+{
+  "label": "post-run",
+  "epoch_ns": 1784751225158848677,
+  "command": "ping -n -c 10 -W 1 expert-box.example",
+  "rc": 0,
+  "informational_nonblocking": true,
+  "transmitted": 10,
+  "received": 10,
+  "packet_loss_percent": 0.0,
+  "min_ms": 0.288,
+  "mean_ms": 0.311,
+  "max_ms": 0.353,
+  "mdev_ms": 0.017
+}

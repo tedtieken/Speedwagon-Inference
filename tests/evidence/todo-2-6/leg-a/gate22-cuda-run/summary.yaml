@@ -1,0 +1,77 @@
+{
+  "canary_report_only": true,
+  "envelope_margin_ceiling": 0.3,
+  "framework": "two-reference fuzzy-canary + floor-0 escalation (amendment-1 \u00a7A1, SI-009); distance-envelope + canary-report-only refinement (adjudication 2026-07-05); worker-locality halt-authority refinement (D-092, 2026-07-05); NEVER PASS on fuzz",
+  "gate": "gate22-cuda",
+  "gate_verdict": "CLEAN-GREEN",
+  "halt_note": "no halting divergence under the D-092 rule \u2014 sequence may continue (all divergences in-envelope fuzz, canary report-only, or remote-gate Reference-B distance-out report-only; no absent-from-top5)",
+  "n_prompts": 1,
+  "reference_B_halt_authority": "absent-from-top5 only (remote gate \u2014 distance-out report-only per D-092)",
+  "results": {
+    "p1-basic": {
+      "comparisons": {
+        "A-canary": {
+          "halting_reference": false,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.18920000000000314,
+              "margin_delta_mean": 0.06292500000000045,
+              "margin_delta_n": 32
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "n/a",
+            "first_div": null,
+            "flips": [],
+            "match": true,
+            "matched_prefix_len": null,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 0
+          },
+          "out_reason": null,
+          "ref_sha256": "85cb607fcc816692e51192bec893870f2d6b97c965318db5d354918c3a6444a9",
+          "verdict": "MATCH"
+        },
+        "B-samebox": {
+          "halting_reference": true,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.18561636028289996,
+              "margin_delta_mean": 0.06114397484242429,
+              "margin_delta_n": 32
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "n/a",
+            "first_div": null,
+            "flips": [],
+            "match": true,
+            "matched_prefix_len": null,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 0
+          },
+          "out_reason": null,
+          "ref_sha256": "85cb607fcc816692e51192bec893870f2d6b97c965318db5d354918c3a6444a9",
+          "verdict": "MATCH"
+        }
+      },
+      "dist_sha256": "85cb607fcc816692e51192bec893870f2d6b97c965318db5d354918c3a6444a9",
+      "latency": {
+        "decode_ms": 3505.03,
+        "per_token_ms": 109.532,
+        "prefill_ms": 840.78,
+        "telemetry_events": 62
+      },
+      "name": "p1-basic"
+    }
+  },
+  "sequence_halt_triggered": false,
+  "supplement_used": false,
+  "worker_locality": "remote"
+}

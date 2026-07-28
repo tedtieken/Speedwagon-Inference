@@ -1,0 +1,25 @@
+{
+  "n_generated": 32,
+  "n_predict": 32,
+  "name": "p7-repeat",
+  "prompt_tokens": 24,
+  "request_params": {
+    "cache_prompt": false,
+    "ignore_eos": true,
+    "n_probs": 5,
+    "post_sampling_probs": false,
+    "return_tokens": true,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "run_tag": "A",
+  "stop_reason": "limit",
+  "timings_ms": {
+    "client_wall_ms": 1275.4,
+    "predicted_ms": 1069.425,
+    "prompt_ms": 178.941
+  },
+  "tokens_sha256": "321c6cb9191e9fa36e71295f065a2b5991b48a0ba1d28d230823e5803aa5876b"
+}

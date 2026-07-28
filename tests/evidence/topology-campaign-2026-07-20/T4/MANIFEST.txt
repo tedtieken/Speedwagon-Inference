@@ -1,0 +1,74 @@
+T4 EVIDENCE MANIFEST
+====================
+
+Status: PASS as a preliminary/WIP semi-worst-case remote bound. This is not a high-bound or blanket-winner claim.
+
+Topology
+--------
+Head: a-second-box (expert-box.example), CUDA_VISIBLE_DEVICES=0, Tesla V100 GPU0, dense/attention/KV via --n-gpu-layers 99.
+Worker: worker-box (expert-box.example), 247 GiB RAM, one ggml_cpu lane with 16 threads.
+Placement: all routed experts, layers 0..59 and experts 0..511, on the remote CPU lane.
+Transport: REOP TCP over eno1. Both routes resolve directly over eno1; ethtool reports 1000Mb/s, full duplex, link detected.
+Worker P100: hidden by CUDA_VISIBLE_DEVICES='', absent from library linkage, no compute process, 5 MiB and 0% utilization throughout the measurement window.
+Cache: disabled. No FF_KCACHE variable was accepted; cache_stats is null in every snapshot.
+
+Source and artifacts
+--------------------
+Frankenfence revision: d710458f6414754988b846f39b8f595f0ea88b6a
+Upstream pin: 152d337fadb93c2a099653c4072d5512c92c5bfd (b9867)
+Fresh fork replay commit used for staging: dd358961b (local materialization; source-only rsync)
+Head binary SHA-256: 214d3772b8236409b035f5bffc8d2dc1121387572224c57b7448852705f5ceca
+Worker libffkggml.so SHA-256: ed6a91aa7422c38fa3a61ea355c5ed2183093b3c5a08e2a3ae834e2f8b66ccf8
+T4 swarm SHA-256: 38da60eeedc5a122b045a5ddee7b3416d0536908d20b50321e47c3d61fe6ded2
+T4 head SHA-256: 4c9f34d57ddcbc91c852566da39580a1e3855c17a7b0553f574886524abcf6ba
+T4 kggml.cpp SHA-256: 67cd8de756c6e04a879dbb9562aa50cd95900026cde2126f92af48dfd4522862
+Shard manifest SHA-256: 36137dc050f363d9f00be925df616ba3c7317f5948b8f3c7fa0d9df60dd496d7 (matches sidecar)
+Split ID: 0aa37bec-bc3a-4f73-89f5-0aa563a530d4
+Content ID: sha256:b1f960cb78555b5d511a168f18c8774315c45d7e70eea2686bf9da9dd2a8dc88
+Shards: 30,720 files, 234,077,552,640 artifact bytes; missing=0, size mismatches=0.
+Full pre-run and post-run SHA-256 checks: 30,720 verified, 0 mismatches.
+Runtime tensor pool: 234,042,163,200 bytes, requested/effective=prefault, prefaulted=eligible, partial=false.
+
+Build bounds
+------------
+Head: fresh source-only stage, GGML_CUDA=ON, CUDA architecture 70, FF enabled.
+Worker: fresh source-only stage and native compile on Sandy Bridge; GGML_CUDA=OFF, AVX=ON, AVX2/FMA/BMI2=OFF. libffkggml linkage contains ggml CPU/OpenMP and no CUDA library.
+No C++ or fork source was edited for T4.
+
+Cells and strict acceptance
+---------------------------
+Smoke: 4 deterministic token IDs; 240/240 successful events; 2,400 assignments; rc=0; mode=wire; drops=0.
+pp512: three native n_batch=n_ubatch=512 repetitions; each has 1 token, 60/60 successful events, 307,200 assignments, rc=0, mode=wire, drops=0.
+tg32: three separate repetitions; each has 32 tokens, 1,920/1,920 successful events, 19,200 assignments, rc=0, mode=wire, drops=0.
+Campaign total: 6,180 events, 981,600 assignments, zero worker/backend failures.
+All tg32 token streams are identical; smoke is the first four IDs of that stream.
+
+Preliminary results
+-------------------
+pp512 repetitions: 11.5185, 10.4966, 10.8562 tok/s; mean 10.9571, sample SD 0.5183.
+tg32 repetitions: 2.1244, 2.0809, 2.1878 tok/s; mean 2.1311, sample SD 0.0537.
+Reference carried from T2 stock n_cpu_moe=60: pp512 10.41 +/- 0.80, tg32 4.96 +/- 0.12 tok/s.
+Raw arithmetic versus that caveated reference: pp +5.26%; decode -57.04%.
+The comparator uses the same a-second-box head/GPU placement but local a-second-box CPU experts. T4 uses a different Sandy Bridge worker, its RAM subsystem, and 1 GbE, so the delta is not a pure network measurement.
+
+Network witnesses
+-----------------
+Measurement window: 2026-07-20T23:58:34.615183Z through 2026-07-21T00:05:47.672603Z.
+eno1 one-second peaks: RX 17,762,215.972 B/s; TX 17,731,788.706 B/s.
+Each pp512 repetition moved approximately 533 MB in each direction.
+Each tg32 repetition moved approximately 34 MB in each direction.
+Interface rx_errors/tx_errors deltas are zero. The eno1 rx_dropped counter rose slightly (12 smoke; 33-36 per pp; 19-21 per tg); TCP/REOP correctness remained exact and telemetry drops remained zero. This counter caveat is retained, not hidden.
+
+Evidence map
+------------
+summary.json and results.tsv: deterministic aggregate and cell table.
+summarize.py: independent local packet validator and summarizer.
+run/<cell>/: raw head command, stdout/stderr, token IDs, event JSONL, GPU samples, rc, validation, hashes.
+run/worker-snapshots/: before/after worker stats, RAM, process, P100, and eno1 counters per cell.
+worker/: worker load/shutdown stats, full logs, continuous P100/eno1 samples, build/source/shard provenance, and full hash transcript.
+restamp.log and restamp_head.py: fresh-head C8 restamp witness.
+swarm-a-second-box-worker-box-cpu.yaml: exact committed topology.
+run_head_cells.sh, launch_worker.sh, ff_worker_witness.py, net_sampler.py: durable apparatus.
+    [correction 2026-07-23] run_head_cells.sh is NOT shipped in the public release: it is a LAN-orchestration driver embedding raw private worker endpoints (an ssh remote-drive to a private LAN address) and is pruned by the D-228 LAN-driver exclusion rule. The other three (launch_worker.sh, ff_worker_witness.py, net_sampler.py) ship normally.
+COMMANDS.txt: reproducible command ledger.
+CAMPAIGN_SUMMARY.txt: T1-T4 synthesis and topology caveats.

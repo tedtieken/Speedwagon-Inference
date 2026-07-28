@@ -1,0 +1,362 @@
+{
+  "schema": "t3-s-whole-layer-placement-v1",
+  "objective": [
+    "min sum absolute tier byte errors",
+    "min max absolute tier byte error",
+    "min ordered absolute errors GPU1,CPU",
+    "max retained T2 top-28 captured assignment mass",
+    "max complete descending expert-frequency vectors; expert-ID ascending defines ranks",
+    "lexicographically smallest layer IDs"
+  ],
+  "method": "enumerate counts of the two exact layer-byte classes; for each count choose deterministic hottest prefix",
+  "trace": "/path/to/speedwagon/.claude/worktrees/si42/tests/evidence/topology-campaign-2026-07-20/T2/seam/matched-ngl99/tg32-r1/events.jsonl",
+  "trace_sha256": "e58333062d956ab10a110b6b3538f405a0ae4a82b3815f3216f1281be2428e63",
+  "events": 1920,
+  "assignments": 19200,
+  "layer_size_classes": {
+    "4177526784": 30,
+    "3623878656": 30
+  },
+  "target": {
+    "gpu1_hbm2": 12799180800,
+    "r720_cpu_ram": 221242982400,
+    "total": 234042163200
+  },
+  "selected_gpu1_layers": [
+    3,
+    27,
+    39
+  ],
+  "selected_rows": [
+    {
+      "layer": 3,
+      "bytes": 4177526784,
+      "top28_mass": 219
+    },
+    {
+      "layer": 27,
+      "bytes": 4177526784,
+      "top28_mass": 224
+    },
+    {
+      "layer": 39,
+      "bytes": 4177526784,
+      "top28_mass": 222
+    }
+  ],
+  "achieved": {
+    "gpu1_hbm2": 12532580352,
+    "r720_cpu_ram": 221509582848,
+    "total": 234042163200
+  },
+  "signed_delta": {
+    "gpu1_hbm2": -266600448,
+    "r720_cpu_ram": 266600448
+  },
+  "abs_error_sum": 533200896,
+  "max_abs_error": 266600448,
+  "conservation_ok": true,
+  "directional_bias": "GPU1 under target and CPU over target biases stock T3-s slower, conservatively against stock",
+  "all_layer_hotness": [
+    {
+      "layer": 0,
+      "bytes": 4177526784,
+      "top28_mass": 126
+    },
+    {
+      "layer": 1,
+      "bytes": 4177526784,
+      "top28_mass": 173
+    },
+    {
+      "layer": 2,
+      "bytes": 4177526784,
+      "top28_mass": 215
+    },
+    {
+      "layer": 3,
+      "bytes": 4177526784,
+      "top28_mass": 219
+    },
+    {
+      "layer": 4,
+      "bytes": 4177526784,
+      "top28_mass": 173
+    },
+    {
+      "layer": 5,
+      "bytes": 4177526784,
+      "top28_mass": 155
+    },
+    {
+      "layer": 6,
+      "bytes": 4177526784,
+      "top28_mass": 156
+    },
+    {
+      "layer": 7,
+      "bytes": 3623878656,
+      "top28_mass": 155
+    },
+    {
+      "layer": 8,
+      "bytes": 3623878656,
+      "top28_mass": 141
+    },
+    {
+      "layer": 9,
+      "bytes": 4177526784,
+      "top28_mass": 137
+    },
+    {
+      "layer": 10,
+      "bytes": 3623878656,
+      "top28_mass": 124
+    },
+    {
+      "layer": 11,
+      "bytes": 3623878656,
+      "top28_mass": 135
+    },
+    {
+      "layer": 12,
+      "bytes": 4177526784,
+      "top28_mass": 126
+    },
+    {
+      "layer": 13,
+      "bytes": 3623878656,
+      "top28_mass": 139
+    },
+    {
+      "layer": 14,
+      "bytes": 3623878656,
+      "top28_mass": 131
+    },
+    {
+      "layer": 15,
+      "bytes": 4177526784,
+      "top28_mass": 146
+    },
+    {
+      "layer": 16,
+      "bytes": 3623878656,
+      "top28_mass": 176
+    },
+    {
+      "layer": 17,
+      "bytes": 3623878656,
+      "top28_mass": 189
+    },
+    {
+      "layer": 18,
+      "bytes": 4177526784,
+      "top28_mass": 193
+    },
+    {
+      "layer": 19,
+      "bytes": 3623878656,
+      "top28_mass": 181
+    },
+    {
+      "layer": 20,
+      "bytes": 3623878656,
+      "top28_mass": 198
+    },
+    {
+      "layer": 21,
+      "bytes": 4177526784,
+      "top28_mass": 204
+    },
+    {
+      "layer": 22,
+      "bytes": 3623878656,
+      "top28_mass": 206
+    },
+    {
+      "layer": 23,
+      "bytes": 3623878656,
+      "top28_mass": 213
+    },
+    {
+      "layer": 24,
+      "bytes": 4177526784,
+      "top28_mass": 213
+    },
+    {
+      "layer": 25,
+      "bytes": 3623878656,
+      "top28_mass": 219
+    },
+    {
+      "layer": 26,
+      "bytes": 3623878656,
+      "top28_mass": 222
+    },
+    {
+      "layer": 27,
+      "bytes": 4177526784,
+      "top28_mass": 224
+    },
+    {
+      "layer": 28,
+      "bytes": 3623878656,
+      "top28_mass": 223
+    },
+    {
+      "layer": 29,
+      "bytes": 3623878656,
+      "top28_mass": 242
+    },
+    {
+      "layer": 30,
+      "bytes": 4177526784,
+      "top28_mass": 211
+    },
+    {
+      "layer": 31,
+      "bytes": 3623878656,
+      "top28_mass": 221
+    },
+    {
+      "layer": 32,
+      "bytes": 3623878656,
+      "top28_mass": 209
+    },
+    {
+      "layer": 33,
+      "bytes": 4177526784,
+      "top28_mass": 198
+    },
+    {
+      "layer": 34,
+      "bytes": 3623878656,
+      "top28_mass": 221
+    },
+    {
+      "layer": 35,
+      "bytes": 3623878656,
+      "top28_mass": 212
+    },
+    {
+      "layer": 36,
+      "bytes": 4177526784,
+      "top28_mass": 217
+    },
+    {
+      "layer": 37,
+      "bytes": 3623878656,
+      "top28_mass": 210
+    },
+    {
+      "layer": 38,
+      "bytes": 3623878656,
+      "top28_mass": 230
+    },
+    {
+      "layer": 39,
+      "bytes": 4177526784,
+      "top28_mass": 222
+    },
+    {
+      "layer": 40,
+      "bytes": 3623878656,
+      "top28_mass": 209
+    },
+    {
+      "layer": 41,
+      "bytes": 3623878656,
+      "top28_mass": 185
+    },
+    {
+      "layer": 42,
+      "bytes": 4177526784,
+      "top28_mass": 209
+    },
+    {
+      "layer": 43,
+      "bytes": 3623878656,
+      "top28_mass": 195
+    },
+    {
+      "layer": 44,
+      "bytes": 3623878656,
+      "top28_mass": 190
+    },
+    {
+      "layer": 45,
+      "bytes": 4177526784,
+      "top28_mass": 215
+    },
+    {
+      "layer": 46,
+      "bytes": 3623878656,
+      "top28_mass": 217
+    },
+    {
+      "layer": 47,
+      "bytes": 3623878656,
+      "top28_mass": 194
+    },
+    {
+      "layer": 48,
+      "bytes": 4177526784,
+      "top28_mass": 187
+    },
+    {
+      "layer": 49,
+      "bytes": 3623878656,
+      "top28_mass": 197
+    },
+    {
+      "layer": 50,
+      "bytes": 3623878656,
+      "top28_mass": 202
+    },
+    {
+      "layer": 51,
+      "bytes": 4177526784,
+      "top28_mass": 187
+    },
+    {
+      "layer": 52,
+      "bytes": 4177526784,
+      "top28_mass": 200
+    },
+    {
+      "layer": 53,
+      "bytes": 4177526784,
+      "top28_mass": 195
+    },
+    {
+      "layer": 54,
+      "bytes": 4177526784,
+      "top28_mass": 189
+    },
+    {
+      "layer": 55,
+      "bytes": 4177526784,
+      "top28_mass": 213
+    },
+    {
+      "layer": 56,
+      "bytes": 4177526784,
+      "top28_mass": 214
+    },
+    {
+      "layer": 57,
+      "bytes": 4177526784,
+      "top28_mass": 193
+    },
+    {
+      "layer": 58,
+      "bytes": 4177526784,
+      "top28_mass": 161
+    },
+    {
+      "layer": 59,
+      "bytes": 4177526784,
+      "top28_mass": 155
+    }
+  ]
+}

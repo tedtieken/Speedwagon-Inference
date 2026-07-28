@@ -1,0 +1,53 @@
+=== SUPERSEDED / PROVENANCE-DEFICIENT (annotated todo-2-20g gap-fix-2 R3, 2026-07-16) ===
+This gap-fix-1 transcript is RETAINED as honest history but is NOT the authoritative DS2 evidence.
+Pass-2 re-review found its provenance unbindable: the header claims the corrected 256-tok harness at
+git HEAD 2766a5f, but ci_engine_rung_2_20g_ds2.sh did not exist until 3e5dee2; it carries no script
+sha256, and the mktemp trap deleted the raw token outputs, so the byte-exact claim could not be
+authenticated from committed evidence. SUPERSEDED BY rung-ds2-second-arch-ab-v2.txt — the SAME run
+(2×3×256 decode) re-executed at the gap-fix-2 HEAD with the script's own sha256, full argv, git
+HEAD+clean/dirty state, model/swarm/binary shas, and per-prompt token-stream shas emitted inline. The
+run below was mechanically sound (full-file cmp, 19890 = 26 layers × 765 forward passes); only its
+PROVENANCE was deficient. See D-225 (cache is the third dispatch entry).
+=== end superseded annotation ===
+
+=== todo-2-20g gap-fix-1 (G3) — DeepSeek2-Lite second-architecture A/B engine rung ===
+date: 2026-07-16T22:24:34Z
+host: 0e5092ba88db  git HEAD: 2766a5fc393f1e88377bcc0b1b3d7d6bd56f51d6
+
+--- provenance / shas ---
+ff-head binary sha256: aa6fdafd41c59d344d48d87fe9c48ceaf68ea5de73c7c5f5859b499f991b0e69
+libffkggml.so sha256:  57bac8f7a03b528f676dbde1a5a9fc15e8bd3dd406c70092645e3d7896c74555
+swarm swarm_pl.yaml sha256:  064865ff1df356e53368106bc28045c12c0bfe22425903b82b662bff57a43772
+head_prefill_local.gguf_ff baked frankenfence.swarm_yaml_sha256: 064865ff1df356e53368106bc28045c12c0bfe22425903b82b662bff57a43772 (MATCH)
+head_prefill_local.gguf_ff sha256: ecfb6233d6b01c0f6b308c61c998c61f059ff6c2837215284fed8396463480bd
+DS2 arch: deepseek2 (shard general.architecture=deepseek2 -> arch_to_llm_arch allowlist -> neutral LLM_ARCH_QWEN3MOE tuple)
+shard_root: /path/to/scratch/splits/DS2/out_pl (1664 shards, 8.9G); intercept layers 1-26; router_top_k=6; 64 experts/layer
+config: 3 prompts (p1-basic/p2-medium/p3-longprefill) x n_predict=256 greedy, repack-OFF, prefill_local
+argv: bash scripts/ci_engine_rung_2_20g_ds2.sh  (FF_ENGINE_RUNG_NPRED=256, SWARM=swarm_pl.yaml, LOCAL_NODE=DS2-worker-0)
+run_gate head argv (per leg): taskset -c <cores> ff-head --head <head> --plan-sync-socket <ipc> --telemetry-socket <ipc> --prefill-local --no-repack --n-predict 256 --prompt-file <p> --expect-prompt-tokens <DS2-count> ...
+
+--- rung stdout (byte-exact cmp per prompt + exclusive dispatch witnesses both legs; rc at end) ---
+[ds2-rung] prompt p1-basic: 9 tokens (DS2 tokenizer)
+[ds2-rung] prompt p2-medium: 108 tokens (DS2 tokenizer)
+[ds2-rung] prompt p3-longprefill: 504 tokens (DS2 tokenizer)
+prompts: p1-basic,p2-medium,p3-longprefill n_predict: 256 counts: {'p1-basic': 9, 'p2-medium': 108, 'p3-longprefill': 504}
+[ds2-rung] run mirror: DS2-ggml split, layers 1-26 -> ggml_cpu worker over REOP, repack-OFF, n_predict=256
+  (run_gate mirror rc=1 — verdict advisory; the cmp + witness below are authoritative)
+[ds2-rung] run reuse: DS2-ggml split, layers 1-26 -> ggml_cpu worker over REOP, repack-OFF, n_predict=256
+  (run_gate reuse rc=0 — verdict advisory; the cmp + witness below are authoritative)
+[ds2-rung] p1-basic: BYTE-EXACT mirror==reuse (256 tokens)
+[ds2-rung] p2-medium: BYTE-EXACT mirror==reuse (256 tokens)
+[ds2-rung] p3-longprefill: BYTE-EXACT mirror==reuse (256 tokens)
+[ds2-rung] mirror-run witness: dispatch_witness={"mirror_count":19890,"reuse_count":0,"last_layer":26,"last_reuse":false}
+[ds2-rung] reuse-run  witness: dispatch_witness={"mirror_count":0,"reuse_count":19890,"last_layer":26,"last_reuse":true}
+[ds2-rung] DS2 SECOND-ARCH RUNG PASS: deepseek2 reuse decode BYTE-EXACT vs mirror; witness confirms exclusive reuse.
+RUNG_EXIT=0
+
+--- verdict ---
+PASS (rc=0 inside above): deepseek2 e2e decode BYTE-EXACT mirror==reuse, 3 prompts x 256 tok greedy each,
+dispatch witnesses EXCLUSIVE both directions: mirror leg {mirror_count:19890, reuse_count:0}, reuse leg
+{mirror_count:0, reuse_count:19890} (19890 = 26 intercepted layers x 765 decode forward passes = 3 prompts x 255 each; the 256th sampled token is never fed forward).
+This is the MEASURED full A/B the human ruled for (G3) — supersedes the pass-1 'config proven, decode
+deferred as redundant' framing. Exercised: DS2 head routing (MLA attention + 64-expert top-6 router),
+REOP payloads, real 8.9GB shard-set loading (1664 shards), expert-ID remap, production dispatch e2e.
+RAM budget honored: legs run SEQUENTIALLY (run_gate teardown between), head ~11.6GB + worker ~9.6GB peak.

@@ -1,0 +1,14 @@
+2026-07-22T20:45:45,047105270+00:00
+    PID STAT     ELAPSED COMMAND
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+inactive
+inactive
+               total        used        free      shared  buff/cache   available
+Mem:     265851711488  3338518528 262946136064    22171648  1107415040 262513192960
+Swap:     8589930496     7417856  8582512640
+Filename				Type		Size		Used		Priority
+/swap.img                               file		8388604		7244		-1
+0, Tesla P100-PCIE-16GB, 5, 16265, 0, 0
+Filesystem                           1B-blocks         Used  Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 291997392896 274624925696 2465075200 100% /
+/dev/mapper/ubuntu--vg-ubuntu--lv 291997392896 274624925696 2465075200 100% /

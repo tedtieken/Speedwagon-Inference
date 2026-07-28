@@ -1,0 +1,1 @@
+CUDA_VISIBLE_DEVICES= LD_LIBRARY_PATH=/home/user/spillway397/b9867-cpu/bin /home/user/spillway397/b9867-cpu/bin/ggml-rpc-server -H expert-box.example -p 50052 -d CPU -t 16

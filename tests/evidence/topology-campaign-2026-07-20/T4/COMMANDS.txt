@@ -1,0 +1,98 @@
+T4 COMMAND LEDGER
+=================
+
+All source paths below were staged from the isolated d710458f worktree. Only existing model/head/shard weight artifacts were reused.
+
+1. Materialize and verify the pinned fork locally
+
+  scripts/checkout_fork.sh
+
+Verified b9867 = 152d337fadb93c2a099653c4072d5512c92c5bfd; replayed cpp/fork-patches/ff-fork.patch as dd358961b.
+
+2. Stage fresh source-only trees to both hosts
+
+  rsync -a --delete --exclude=.git cpp/ff_llama.cpp/ HOST:/home/user/topo-campaign/T4/source/cpp/ff_llama.cpp/
+  rsync -a --delete cpp/ff/ HOST:/home/user/topo-campaign/T4/source/cpp/ff/
+  rsync -a --delete --exclude=.venv --exclude=.pytest_cache --exclude=__pycache__ python/ HOST:/home/user/topo-campaign/T4/source/python/
+
+3. Build the CPU-only worker natively on the worker-box
+
+  cmake -S /home/user/topo-campaign/T4/source/cpp/ff_llama.cpp \
+    -B /home/user/topo-campaign/T4/build -G Ninja \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release \
+    -DLLAMA_FRANKENFENCE=ON -DGGML_CUDA=OFF -DGGML_NATIVE=OFF \
+    -DGGML_AVX=ON -DGGML_AVX2=OFF -DGGML_FMA=OFF -DGGML_BMI2=OFF \
+    -DLLAMA_BUILD_COMMON=ON -DLLAMA_BUILD_TOOLS=ON \
+    -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF
+  cmake --build /home/user/topo-campaign/T4/build --target ffkggml -j 16
+
+Dry import:
+
+  PYTHONPATH=/home/user/topo-campaign/T4/source/python \
+  FF_KGGML_LIB=/home/user/topo-campaign/T4/build/bin/libffkggml.so \
+  LD_LIBRARY_PATH=/home/user/topo-campaign/T4/build/bin \
+  /home/user/overnight-campaign/venv/bin/python -c \
+    'from ff_backends.ggml_cpu import GgmlCpuBackend; import ff_worker.validation; print("T4_WORKER_IMPORT_OK")'
+
+4. Build the V100 head natively on the a-second-box
+
+  cmake -S /home/user/topo-campaign/T4/source/cpp/ff_llama.cpp \
+    -B /home/user/topo-campaign/T4/build -G Ninja \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release \
+    -DLLAMA_FRANKENFENCE=ON -DGGML_CUDA=ON \
+    -DCMAKE_CUDA_ARCHITECTURES=70 -DGGML_CUDA_FA=ON \
+    -DGGML_NATIVE=ON -DGGML_AVX2=OFF -DGGML_BMI2=OFF \
+    -DLLAMA_BUILD_COMMON=ON -DLLAMA_BUILD_TOOLS=ON \
+    -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF
+  cmake --build /home/user/topo-campaign/T4/build --target ff-head -j 16
+
+5. Validate durable shards and restamp a fresh T4 head
+
+Equivalent durable rerun command (the measured pre/post checks used the same eight-thread per-file algorithm inline; the post-run `/usr/bin/time` transcript is preserved):
+
+  /home/user/overnight-campaign/venv/bin/python /home/user/topo-campaign/T4/verify_shards.py \
+    /home/user/overnight-campaign/shards/shards/manifest.yaml --threads 8
+  /home/user/qwen397b-run/venv/bin/python /home/user/topo-campaign/T4/restamp_head.py \
+    /mnt/storage/head-t3.gguf_ff /mnt/storage/head-t4.gguf_ff \
+    /home/user/topo-campaign/T4/swarm.yaml
+  PYTHONPATH=/home/user/topo-campaign/T4/source/python \
+    /home/user/qwen397b-run/venv/bin/ff doctor \
+    --config /home/user/topo-campaign/T4/swarm.yaml
+
+The hash check implementation is preserved in worker/shard-hash-verification.txt provenance and summarize.py validates its result. Pre-run and post-run checks both verified 30,720/30,720 with zero mismatches.
+
+6. Launch the one persistent worker and wait for readiness
+
+  nohup /home/user/topo-campaign/T4/launch_worker.sh \
+    > /home/user/topo-campaign/T4/run/worker.log 2>&1 </dev/null &
+
+launch_worker.sh sets PYTHONPATH to the fresh source, FF_KGGML_LIB to the fresh CPU-only library, FF_KGGML_RESIDENCY=prefault, FF_CO_RESIDENCY_POLICY=off, CUDA_VISIBLE_DEVICES='', no FF_KCACHE variable, and STATS_OUT for the production witness. Readiness was accepted only after the worker emitted its serving marker and a USR1 snapshot proved the complete prefaulted pool.
+
+7. Strict smoke and separate measured groups on the a-second-box
+
+  GROUP=smoke /home/user/topo-campaign/T4/run_head_cells.sh
+  GROUP=pp    /home/user/topo-campaign/T4/run_head_cells.sh
+  GROUP=tg    /home/user/topo-campaign/T4/run_head_cells.sh
+
+Per-cell head command shape:
+
+  PYTHONPATH=/home/user/topo-campaign/T4/source/python \
+  CUDA_VISIBLE_DEVICES=0 OMP_WAIT_POLICY=passive \
+  /home/user/qwen397b-run/venv/bin/ff run \
+    --config /home/user/topo-campaign/T4/swarm.yaml \
+    --ff-head /home/user/topo-campaign/T4/build/bin/ff-head \
+    --prompt-tokens <PROMPT> --n-predict N \
+    --n-batch 512 --n-ubatch 512 --ctx-size CTX \
+    --threads 16 --threads-batch 16 \
+    --co-residency-policy off --omp-wait-policy passive \
+    --ack-timeout-ms 3600000 --ready-wait-ms 3600000 \
+    --intercept-timeout-ms 600000 --n-gpu-layers 99 \
+    --tokens-out CELL/tokens.txt --events-out CELL/events.jsonl
+
+Smoke uses pp1.txt, n_predict=4, ctx=512. pp512 uses pp512.txt, n_predict=1, ctx=640, three repetitions. tg32 uses pp1.txt, n_predict=32, ctx=512, three repetitions.
+
+8. Independent copied-packet sanity check
+
+  python3 tests/evidence/topology-campaign-2026-07-20/T4/summarize.py
+
+This regenerates summary.json and results.tsv and fails on any raw rc/token/event/assignment, wire/drop, worker delta, residency/cache, P100, link/route, build, or shard-provenance mismatch.

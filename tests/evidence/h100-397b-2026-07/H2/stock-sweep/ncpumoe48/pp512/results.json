@@ -1,0 +1,18 @@
+[
+  {
+    "tag": "warmup",
+    "rate": 41.69371600781366,
+    "wall_s": 12.281954765319824,
+    "prompt_n": 512,
+    "predicted_n": 1,
+    "tokens_sha": "36790ecd55c2030d"
+  },
+  {
+    "tag": "r1",
+    "rate": 41.87386871037317,
+    "wall_s": 12.22897458076477,
+    "prompt_n": 512,
+    "predicted_n": 1,
+    "tokens_sha": "36790ecd55c2030d"
+  }
+]

@@ -1,0 +1,13 @@
+ggml-rpc-server|f||196848
+libggml-base.so|l|libggml-base.so.0|17
+libggml-base.so.0|l|libggml-base.so.0.15.3|22
+libggml-base.so.0.15.3|f||930832
+libggml-cpu.so|l|libggml-cpu.so.0|16
+libggml-cpu.so.0|l|libggml-cpu.so.0.15.3|21
+libggml-cpu.so.0.15.3|f||1088896
+libggml-rpc.so|l|libggml-rpc.so.0|16
+libggml-rpc.so.0|l|libggml-rpc.so.0.15.3|21
+libggml-rpc.so.0.15.3|f||157888
+libggml.so|l|libggml.so.0|12
+libggml.so.0|l|libggml.so.0.15.3|17
+libggml.so.0.15.3|f||59440

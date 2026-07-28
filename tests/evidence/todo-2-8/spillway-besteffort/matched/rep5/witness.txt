@@ -1,0 +1,40 @@
+=== spillway-besteffort witness ===
+utc=2026-07-17T10:18:44Z mode=matched tag=rep5 cfg=base
+stock_commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+llama_cli_sha256=264da8676d9e995265720759dd5d896bce7cb86976be1f3bd0c2194c561393af
+rpc_server_sha256=3f949b4094374593cf9e3a82796608fcdaeae117dc043215c5cea558c8cf4bce
+model_sha256=ac15eef4c742ff7700cba697238b25832087b67578f213d5ea24c9e3a6dc4457
+rpc=127.0.0.1:50655 threads=16 n_predict=128 ctx=4096 mlock=0 loader=[]
+argv: llama-completion -m /path/to/scratch/models/Qwen_Qwen3.5-35B-A3B-Q4_K_M.gguf -no-cnv -p Once upon a time, in a quiet village beside a wide grey sea, there lived -n 128 -c 4096 -b 2048 -ub 512 --no-warmup --no-display-prompt -t 16 --seed 1 --rpc 127.0.0.1:50655 -ngl 99 -ot blk\.(10|25)\.=RPC0[127.0.0.1:50655] -ot .*=CPU
+=== output ===
+0.00.003.047 W DEPRECATED: argument '-ot' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.003.579 I llama_completion: llama backend init
+0.00.003.588 I llama_completion: load the model and apply lora adapter, if any
+0.00.774.817 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --no-mmap for better performance
+0.15.315.068 I llama_completion: llama threadpool init, n_threads = 16
+0.15.315.096 I 
+0.15.315.161 I system_info: n_threads = 16 (n_threads_batch = 16) / 20 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.15.315.165 I 
+0.15.315.431 I sampler seed: 1
+0.15.315.442 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.15.315.449 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+0.15.315.449 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 128, n_keep = 0
+0.15.315.449 I 
+ an elderly man who spent his days fishing on a small boat. He was a humble soul, and he took pride in his simple life.
+One day, he set out on his boat, casting his nets into the water. The sun was high, and the sea was calm, but he knew better than to stay out too long. The ocean was unpredictable, and the wind could turn against him at any moment.
+As he waited for a bite, he thought about his family, his home, and the peacefulness of his life. But then, without warning, the sky darkened, and a fierce wind began to blow.
+3.01.144.508 I common_perf_print:    sampling time =      46.02 ms
+3.01.144.523 I common_perf_print:    samplers time =      12.58 ms /   145 tokens
+3.01.144.537 I common_perf_print:        load time =    1714.86 ms
+3.01.144.546 I common_perf_print: prompt eval time =    1714.44 ms /    17 tokens (  100.85 ms per token,     9.92 tokens per second)
+3.01.144.556 I common_perf_print:        eval time =  164069.69 ms /   127 runs   ( 1291.89 ms per token,     0.77 tokens per second)
+3.01.144.565 I common_perf_print:       total time =  165838.29 ms /   144 tokens
+3.01.144.574 I common_perf_print: unaccounted time =       8.14 ms /   0.0 %      (total - sampling - prompt eval - eval) / (total)
+3.01.144.583 I common_perf_print:    graphs reused =        126
+=== result ===
+rc=0 per_token_ms=1291.89 tok_per_s=0.77 eval_runs=127 cnv=0
+(authoritative record: tests/evidence/todo-2-8/spillway-besteffort/raw.jsonl)

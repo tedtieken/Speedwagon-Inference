@@ -1,0 +1,23 @@
+ff-worker: co-residency policy=off node=worker-box-worker: policy=off, legacy behavior (no pin)
+ggml_cpu: load_cfg repack=1 device=CPU (FF_KGGML_REPACK=<unset>)
+ff-kggml: residency {"requested":"prefault","effective":"prefault","n_buffers":1,"eligible_bytes":234042163200,"prefaulted_bytes":234042163200,"locked_bytes":0,"vmlck_kb":0,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":7.32518e+07}
+ggml_cpu: residency mode=prefault drop=False witness={"requested":"prefault","effective":"prefault","n_buffers":1,"eligible_bytes":234042163200,"prefaulted_bytes":234042163200,"locked_bytes":0,"vmlck_kb":0,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":7.32518e+07}
+ff-worker-witness: serving Node 'worker-box-worker' (box 'worker-box-box')
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ff-worker-witness: wrote /home/user/topo-campaign/T4/run/worker.stats.json
+ggml_cpu: dispatch_witness={"mirror_count":6180,"reuse_count":0,"ragged_request_count":0,"bucket_graph_count":0,"last_layer":59,"last_reuse":false,"last_ragged_tokens":0,"last_ragged_assignments":0,"last_bucket_graphs":0,"peak_host_scratch_bytes":0,"peak_device_staging_bytes":0,"gather_us":0,"graph_us":0,"scatter_us":0,"last_bucket_histogram":""}

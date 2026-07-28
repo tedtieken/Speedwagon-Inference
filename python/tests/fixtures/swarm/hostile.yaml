@@ -1,0 +1,5 @@
+swarm_version: 1
+schema_version: 0
+# A hostile payload: yaml.safe_load must REJECT this tag (ConstructorError),
+# never construct/execute it. Product law: safe-YAML everywhere.
+model: !!python/object/apply:os.system ["true"]

@@ -1,0 +1,8 @@
+{"driver":"besteffort","mode":"matched","cfg":"base","tag":"rep1","rc":0,"per_token_ms":1314.75,"tok_per_s":0.76,"eval_runs":127,"mlock":0,"cnv":0,"rpc":"127.0.0.1:50648"}
+{"driver":"besteffort","mode":"matched","cfg":"base","tag":"rep2","rc":0,"per_token_ms":1295.00,"tok_per_s":0.77,"eval_runs":127,"mlock":0,"cnv":0,"rpc":"127.0.0.1:50648"}
+{"driver":"besteffort","mode":"matched","cfg":"nkvo","tag":"rep1","rc":134,"per_token_ms":null,"tok_per_s":null,"eval_runs":null,"mlock":0,"cnv":0,"rpc":"127.0.0.1:50648"}
+{"driver":"besteffort","mode":"matched","cfg":"nkvo","tag":"rep2","rc":134,"per_token_ms":null,"tok_per_s":null,"eval_runs":null,"mlock":0,"cnv":0,"rpc":"127.0.0.1:50648"}
+{"driver":"besteffort","mode":"matched","cfg":"noop","tag":"rep1","rc":0,"per_token_ms":1395.74,"tok_per_s":0.72,"eval_runs":127,"mlock":0,"cnv":0,"rpc":"127.0.0.1:50649"}
+{"driver":"besteffort","mode":"matched","cfg":"noop","tag":"rep2","rc":0,"per_token_ms":1311.44,"tok_per_s":0.76,"eval_runs":127,"mlock":0,"cnv":0,"rpc":"127.0.0.1:50649"}
+{"driver":"besteffort","mode":"matched","cfg":"nkvo_noop","tag":"rep1","rc":134,"per_token_ms":null,"tok_per_s":null,"eval_runs":null,"mlock":0,"cnv":0,"rpc":"127.0.0.1:50650"}
+{"driver":"besteffort","mode":"matched","cfg":"nkvo_noop","tag":"rep2","rc":134,"per_token_ms":null,"tok_per_s":null,"eval_runs":null,"mlock":0,"cnv":0,"rpc":"127.0.0.1:50650"}

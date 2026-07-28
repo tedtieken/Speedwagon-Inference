@@ -1,0 +1,1 @@
+0, Tesla P100-PCIE-16GB, 16384 MiB, 5 MiB, 0 %, 0 %

@@ -1,0 +1,6 @@
+ggml_vulkan: load_cfg repack=0 device=Vulkan1 (FF_KGGML_REPACK=<unset>; repack N/A-by-construction on device lanes, D-b4)
+ggml_vulkan: Found 2 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 3090 (NVIDIA) | uma: 0 | fp16: 1 | bf16: 1 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+ggml_vulkan: 1 = Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+ggml_vulkan: weights resident on device=Vulkan1 nbytes_resident=9527361536
+ff-worker: serving Node 'gvulkan-worker' (box 'dev-box')

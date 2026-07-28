@@ -1,0 +1,2 @@
+State Recv-Q Send-Q Local Address:Port   Peer Address:Port Process                                    
+ESTAB 0      0      expert-box.example:54414 expert-box.example:50052 users:(("llama-server",pid=2731429,fd=51))

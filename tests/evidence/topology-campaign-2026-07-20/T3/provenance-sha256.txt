@@ -1,0 +1,5 @@
+c87d42d89f9957bdbce2d62190689a657496851a06d3c03032752c3412406e91  swarm-a-second-box-t3.yaml
+1b28aaeb24d6425757b7dfc8839eeedb2d60ee5ce1e44a44db8b04ddcdb7a66d  /mnt/storage/head-t3.gguf_ff
+501593c70d8bc044000beba260ed0504863aa207b538f748744eda34d4461beb  /home/user/qwen397b-run/repo/cpp/ff_llama.cpp/build-cuda/bin/ff-head
+dd6c946890f73547e733fd7e471c442b92f537c31e27b92df2b3d3273ad91f34  /home/user/qwen397b-run/repo/cpp/ff_llama.cpp/build-cuda/bin/libffkggml.so
+b5e90297e9a239f49982fc95f0bfdc21c8c7178c25d341bb4423206a71b5c7a2  ff_worker_stats.py

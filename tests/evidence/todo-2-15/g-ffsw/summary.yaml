@@ -1,0 +1,4666 @@
+{
+  "canary_report_only": true,
+  "envelope_margin_ceiling": 0.3,
+  "framework": "two-reference fuzzy-canary + floor-0 escalation (amendment-1 \u00a7A1, SI-009); distance-envelope + canary-report-only refinement (adjudication 2026-07-05); worker-locality halt-authority refinement (D-092, 2026-07-05); NEVER PASS on fuzz",
+  "gate": "2.1-ggml",
+  "gate_verdict": "DIVERGENT-AWAITING-ADJUDICATION",
+  "halt_note": "no halting divergence under the D-092 rule \u2014 sequence may continue (all divergences in-envelope fuzz, canary report-only, or remote-gate Reference-B distance-out report-only; no absent-from-top5)",
+  "n_prompts": 8,
+  "reference_B_halt_authority": "distance-out + absent-from-top5",
+  "results": {
+    "p1-basic": {
+      "comparisons": {
+        "A-canary": {
+          "diagnostic_1_4": {
+            "dist_len": 32,
+            "dist_token": 39978,
+            "dist_top5": {
+              "field": "logit",
+              "note": "gap comparable to the reference gap",
+              "rec": {
+                "i": 18,
+                "tok": 39978,
+                "top": [
+                  {
+                    "id": 39978,
+                    "logit": 18.6765
+                  },
+                  {
+                    "id": 4936,
+                    "logit": 18.5708
+                  },
+                  {
+                    "id": 62898,
+                    "logit": 18.57
+                  },
+                  {
+                    "id": 279,
+                    "logit": 18.4128
+                  },
+                  {
+                    "id": 38896,
+                    "logit": 18.0891
+                  }
+                ]
+              }
+            },
+            "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+            "first_divergent_position": 18,
+            "name": "p1-basic",
+            "ref_len": 32,
+            "ref_token": 4936,
+            "ref_top1_margin": 0.083099365234375,
+            "ref_top5": {
+              "field": "logprob",
+              "note": "top1-vs-runner-up gap == logit gap",
+              "rec": {
+                "i": 18,
+                "tok": 4936,
+                "top": [
+                  {
+                    "id": 4936,
+                    "logprob": -2.311530351638794,
+                    "piece": " progress"
+                  },
+                  {
+                    "id": 39978,
+                    "logprob": -2.394629716873169,
+                    "piece": " breakthrough"
+                  },
+                  {
+                    "id": 62898,
+                    "logprob": -2.4213192462921143,
+                    "piece": " experimentation"
+                  },
+                  {
+                    "id": 279,
+                    "logprob": -2.651616334915161,
+                    "piece": " the"
+                  },
+                  {
+                    "id": 38896,
+                    "logprob": -2.9545814990997314,
+                    "piece": " curiosity"
+                  }
+                ]
+              }
+            },
+            "reference": "A-canary"
+          },
+          "halting_reference": false,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.2650160095214851,
+              "margin_delta_mean": 0.11275589527895472,
+              "margin_delta_n": 18
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "in",
+            "first_div": {
+              "dist_pick_ref_distance": 0.083099365234375,
+              "dist_pick_ref_distance_field": "logprob",
+              "dist_pick_ref_rank": 1,
+              "dist_tok": 39978,
+              "dist_top1_margin": 0.10570000000000235,
+              "dist_top1_margin_field": "logit",
+              "pos": 18,
+              "ref_pick_dist_rank": 1,
+              "ref_tok": 4936,
+              "ref_top1_margin": 0.083099365234375,
+              "ref_top1_margin_field": "logprob"
+            },
+            "flips": [
+              {
+                "dist_top1_margin": 2.9906000000000006,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 19,
+                "ref_top1_margin": 4.183344181627035
+              },
+              {
+                "dist_top1_margin": 1.8619999999999983,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 20,
+                "ref_top1_margin": 0.9352932274341583
+              },
+              {
+                "dist_top1_margin": 0.1968999999999994,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 21,
+                "ref_top1_margin": 6.58244317676872
+              },
+              {
+                "dist_top1_margin": 8.007299999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 22,
+                "ref_top1_margin": 2.5293311327695847
+              },
+              {
+                "dist_top1_margin": 2.2215999999999987,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 23,
+                "ref_top1_margin": 0.07118618488311768
+              },
+              {
+                "dist_top1_margin": 1.2067000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 24,
+                "ref_top1_margin": 2.791496217250824
+              },
+              {
+                "dist_top1_margin": 4.524999999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 25,
+                "ref_top1_margin": 0.9367848336696625
+              },
+              {
+                "dist_top1_margin": 11.1166,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 26,
+                "ref_top1_margin": 0.24701297283172607
+              },
+              {
+                "dist_top1_margin": 2.3131999999999984,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 27,
+                "ref_top1_margin": 1.0993499159812927
+              },
+              {
+                "dist_top1_margin": 3.7318999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 28,
+                "ref_top1_margin": 2.484142392873764
+              },
+              {
+                "dist_top1_margin": 0.1244000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 29,
+                "ref_top1_margin": 8.098930231411941
+              },
+              {
+                "dist_top1_margin": 2.0925999999999974,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 30,
+                "ref_top1_margin": 5.362411495298147
+              }
+            ],
+            "match": false,
+            "matched_prefix_len": 18,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 13
+          },
+          "out_reason": null,
+          "ref_sha256": "982f67fb48a70175a4a09c85b65d146fdcb619a9f31cbf23c8401fe71da98b63",
+          "verdict": "DIVERGENT-IN-ENVELOPE-ESCALATED"
+        },
+        "B-samebox": {
+          "halting_reference": true,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 8.814768791154393e-05,
+              "margin_delta_mean": 3.6736326957387266e-05,
+              "margin_delta_n": 32
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "n/a",
+            "first_div": null,
+            "flips": [],
+            "match": true,
+            "matched_prefix_len": null,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 0
+          },
+          "out_reason": null,
+          "ref_sha256": "85cb607fcc816692e51192bec893870f2d6b97c965318db5d354918c3a6444a9",
+          "verdict": "MATCH"
+        }
+      },
+      "dist_sha256": "85cb607fcc816692e51192bec893870f2d6b97c965318db5d354918c3a6444a9",
+      "latency": {
+        "decode_ms": 2980.384,
+        "per_token_ms": 93.137,
+        "prefill_ms": 124.168,
+        "telemetry_events": 62
+      },
+      "name": "p1-basic"
+    },
+    "p2-medium": {
+      "comparisons": {
+        "A-canary": {
+          "diagnostic_1_4": {
+            "dist_len": 64,
+            "dist_token": 7326,
+            "dist_top5": {
+              "field": "logit",
+              "note": "gap comparable to the reference gap",
+              "rec": {
+                "i": 34,
+                "tok": 7326,
+                "top": [
+                  {
+                    "id": 7326,
+                    "logit": 24.5722
+                  },
+                  {
+                    "id": 421,
+                    "logit": 24.4257
+                  },
+                  {
+                    "id": 364,
+                    "logit": 23.9855
+                  },
+                  {
+                    "id": 5689,
+                    "logit": 23.6165
+                  },
+                  {
+                    "id": 12506,
+                    "logit": 21.2368
+                  }
+                ]
+              }
+            },
+            "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+            "first_divergent_position": 34,
+            "name": "p2-medium",
+            "ref_len": 64,
+            "ref_token": 421,
+            "ref_top1_margin": 0.24074554443359375,
+            "ref_top5": {
+              "field": "logprob",
+              "note": "top1-vs-runner-up gap == logit gap",
+              "rec": {
+                "i": 34,
+                "tok": 421,
+                "top": [
+                  {
+                    "id": 421,
+                    "logprob": -1.000364065170288,
+                    "piece": " that"
+                  },
+                  {
+                    "id": 7326,
+                    "logprob": -1.2411096096038818,
+                    "piece": " essential"
+                  },
+                  {
+                    "id": 364,
+                    "logprob": -1.6080719232559204,
+                    "piece": " for"
+                  },
+                  {
+                    "id": 5689,
+                    "logprob": -2.069080114364624,
+                    "piece": " necessary"
+                  },
+                  {
+                    "id": 12506,
+                    "logprob": -4.310876369476318,
+                    "piece": " capable"
+                  }
+                ]
+              }
+            },
+            "reference": "A-canary"
+          },
+          "halting_reference": false,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.916019637595582,
+              "margin_delta_mean": 0.2345252731746807,
+              "margin_delta_n": 34
+            },
+            "dist_len": 64,
+            "dist_value_field": "logit",
+            "envelope": "in",
+            "first_div": {
+              "dist_pick_ref_distance": 0.24074554443359375,
+              "dist_pick_ref_distance_field": "logprob",
+              "dist_pick_ref_rank": 1,
+              "dist_tok": 7326,
+              "dist_top1_margin": 0.14649999999999963,
+              "dist_top1_margin_field": "logit",
+              "pos": 34,
+              "ref_pick_dist_rank": 1,
+              "ref_tok": 421,
+              "ref_top1_margin": 0.24074554443359375,
+              "ref_top1_margin_field": "logprob"
+            },
+            "flips": [
+              {
+                "dist_top1_margin": 13.433800000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 35,
+                "ref_top1_margin": 0.05147552490234375
+              },
+              {
+                "dist_top1_margin": 0.9879999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 36,
+                "ref_top1_margin": 0.5961056351661682
+              },
+              {
+                "dist_top1_margin": 1.2127000000000017,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 37,
+                "ref_top1_margin": 7.108177094720304
+              },
+              {
+                "dist_top1_margin": 1.754100000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 39,
+                "ref_top1_margin": 0.9211120009422302
+              },
+              {
+                "dist_top1_margin": 1.8458000000000006,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 40,
+                "ref_top1_margin": 2.3712273091077805
+              },
+              {
+                "dist_top1_margin": 0.05039999999999978,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 41,
+                "ref_top1_margin": 5.69748513540253
+              },
+              {
+                "dist_top1_margin": 2.5169999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 42,
+                "ref_top1_margin": 1.3401069939136505
+              },
+              {
+                "dist_top1_margin": 0.2889999999999979,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 43,
+                "ref_top1_margin": 0.3776531219482422
+              },
+              {
+                "dist_top1_margin": 2.857800000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 44,
+                "ref_top1_margin": 1.2597351670265198
+              },
+              {
+                "dist_top1_margin": 2.9131,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 45,
+                "ref_top1_margin": 1.0548439025878906
+              },
+              {
+                "dist_top1_margin": 0.41159999999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 46,
+                "ref_top1_margin": 2.4299831464886665
+              },
+              {
+                "dist_top1_margin": 2.8150000000000013,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 47,
+                "ref_top1_margin": 0.4046821594238281
+              },
+              {
+                "dist_top1_margin": 5.759900000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 48,
+                "ref_top1_margin": 7.237413614522666
+              },
+              {
+                "dist_top1_margin": 1.3564000000000007,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 49,
+                "ref_top1_margin": 1.2447892129421234
+              },
+              {
+                "dist_top1_margin": 0.4211999999999989,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 50,
+                "ref_top1_margin": 2.0566596686840057
+              },
+              {
+                "dist_top1_margin": 1.4041999999999994,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 51,
+                "ref_top1_margin": 1.2916755378246307
+              },
+              {
+                "dist_top1_margin": 1.3293,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 52,
+                "ref_top1_margin": 0.6709634363651276
+              },
+              {
+                "dist_top1_margin": 1.2929999999999993,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 53,
+                "ref_top1_margin": 1.5689621418714523
+              },
+              {
+                "dist_top1_margin": 3.8891000000000027,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 54,
+                "ref_top1_margin": 1.2902468740940094
+              },
+              {
+                "dist_top1_margin": 4.6492,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 55,
+                "ref_top1_margin": 1.1113452315330505
+              },
+              {
+                "dist_top1_margin": 2.583500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 56,
+                "ref_top1_margin": 2.719146743416786
+              },
+              {
+                "dist_top1_margin": 0.45709999999999695,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 57,
+                "ref_top1_margin": 2.578075386583805
+              },
+              {
+                "dist_top1_margin": 0.6454000000000022,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 58,
+                "ref_top1_margin": 0.8803158104419708
+              },
+              {
+                "dist_top1_margin": 1.0256000000000007,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 59,
+                "ref_top1_margin": 10.816164016483526
+              },
+              {
+                "dist_top1_margin": 0.3249999999999993,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 60,
+                "ref_top1_margin": 0.4065685272216797
+              },
+              {
+                "dist_top1_margin": 1.8162999999999982,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 61,
+                "ref_top1_margin": 3.226093351840973
+              },
+              {
+                "dist_top1_margin": 0.8094000000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 62,
+                "ref_top1_margin": 1.1571311056613922
+              },
+              {
+                "dist_top1_margin": 2.0443999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 63,
+                "ref_top1_margin": 0.016895294189453125
+              }
+            ],
+            "match": false,
+            "matched_prefix_len": 34,
+            "ref_len": 64,
+            "ref_value_field": "logprob",
+            "token_flip_count": 29
+          },
+          "out_reason": null,
+          "ref_sha256": "cdb16fa0c5d71f82699d297eb912275f1df469e7a10e47707be22e48b1d5d492",
+          "verdict": "DIVERGENT-IN-ENVELOPE-ESCALATED"
+        },
+        "B-samebox": {
+          "diagnostic_1_4": {
+            "dist_len": 64,
+            "dist_token": 4690,
+            "dist_top5": {
+              "field": "logit",
+              "note": "gap comparable to the reference gap",
+              "rec": {
+                "i": 11,
+                "tok": 4690,
+                "top": [
+                  {
+                    "id": 4690,
+                    "logit": 22.0995
+                  },
+                  {
+                    "id": 53566,
+                    "logit": 22.0903
+                  },
+                  {
+                    "id": 78666,
+                    "logit": 21.0384
+                  },
+                  {
+                    "id": 28486,
+                    "logit": 20.2713
+                  },
+                  {
+                    "id": 85188,
+                    "logit": 19.8326
+                  }
+                ]
+              }
+            },
+            "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+            "first_divergent_position": 11,
+            "name": "p2-medium",
+            "ref_len": 64,
+            "ref_token": 53566,
+            "ref_top1_margin": 0.0014017820358276367,
+            "ref_top5": {
+              "field": "logprob",
+              "note": "top1-vs-runner-up gap == logit gap",
+              "rec": {
+                "i": 11,
+                "tok": 53566,
+                "top": [
+                  {
+                    "id": 53566,
+                    "logprob": -1.0674251317977905,
+                    "piece": " backbone"
+                  },
+                  {
+                    "id": 4690,
+                    "logprob": -1.0688269138336182,
+                    "piece": " bed"
+                  },
+                  {
+                    "id": 78666,
+                    "logprob": -1.9868566989898682,
+                    "piece": " cornerstone"
+                  },
+                  {
+                    "id": 28486,
+                    "logprob": -2.648620843887329,
+                    "piece": " invisible"
+                  },
+                  {
+                    "id": 85188,
+                    "logprob": -3.0691874027252197,
+                    "piece": " foundational"
+                  }
+                ]
+              }
+            },
+            "reference": "B-samebox"
+          },
+          "halting_reference": true,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.4624048711576645,
+              "margin_delta_mean": 0.14803758548115925,
+              "margin_delta_n": 11
+            },
+            "dist_len": 64,
+            "dist_value_field": "logit",
+            "envelope": "in",
+            "first_div": {
+              "dist_pick_ref_distance": 0.0014017820358276367,
+              "dist_pick_ref_distance_field": "logprob",
+              "dist_pick_ref_rank": 1,
+              "dist_tok": 4690,
+              "dist_top1_margin": 0.009199999999999875,
+              "dist_top1_margin_field": "logit",
+              "pos": 11,
+              "ref_pick_dist_rank": 1,
+              "ref_tok": 53566,
+              "ref_top1_margin": 0.0014017820358276367,
+              "ref_top1_margin_field": "logprob"
+            },
+            "flips": [
+              {
+                "dist_top1_margin": 13.4134,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 12,
+                "ref_top1_margin": 11.683277487712985
+              },
+              {
+                "dist_top1_margin": 9.444600000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 13,
+                "ref_top1_margin": 1.7787323296070099
+              },
+              {
+                "dist_top1_margin": 1.4732999999999983,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 14,
+                "ref_top1_margin": 6.4330578269436955
+              },
+              {
+                "dist_top1_margin": 6.5031,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 15,
+                "ref_top1_margin": 0.33800315856933594
+              },
+              {
+                "dist_top1_margin": 0.40090000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 16,
+                "ref_top1_margin": 7.880771603959147
+              },
+              {
+                "dist_top1_margin": 8.4683,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 17,
+                "ref_top1_margin": 0.18265342712402344
+              },
+              {
+                "dist_top1_margin": 0.3579000000000008,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 18,
+                "ref_top1_margin": 2.4481831789016724
+              },
+              {
+                "dist_top1_margin": 2.683299999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 19,
+                "ref_top1_margin": 0.8456915616989136
+              },
+              {
+                "dist_top1_margin": 1.2031000000000027,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 20,
+                "ref_top1_margin": 1.0912781059741974
+              },
+              {
+                "dist_top1_margin": 1.3135999999999974,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 21,
+                "ref_top1_margin": 0.6505241394042969
+              },
+              {
+                "dist_top1_margin": 0.3400999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 22,
+                "ref_top1_margin": 6.969057184876874
+              },
+              {
+                "dist_top1_margin": 6.706099999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 23,
+                "ref_top1_margin": 2.3383941650390625
+              },
+              {
+                "dist_top1_margin": 2.481399999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 24,
+                "ref_top1_margin": 5.490379345137626
+              },
+              {
+                "dist_top1_margin": 5.904499999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 25,
+                "ref_top1_margin": 0.32794952392578125
+              },
+              {
+                "dist_top1_margin": 0.5976999999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 26,
+                "ref_top1_margin": 3.3805427849292755
+              },
+              {
+                "dist_top1_margin": 2.6079000000000008,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 27,
+                "ref_top1_margin": 10.855195879692474
+              },
+              {
+                "dist_top1_margin": 11.8017,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 28,
+                "ref_top1_margin": 6.652961817570031
+              },
+              {
+                "dist_top1_margin": 6.945800000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 29,
+                "ref_top1_margin": 0.7769546508789062
+              },
+              {
+                "dist_top1_margin": 0.4493000000000009,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 30,
+                "ref_top1_margin": 0.9855576157569885
+              },
+              {
+                "dist_top1_margin": 0.9700999999999986,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 31,
+                "ref_top1_margin": 1.2325134575366974
+              },
+              {
+                "dist_top1_margin": 1.1645000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 32,
+                "ref_top1_margin": 3.703433983027935
+              },
+              {
+                "dist_top1_margin": 3.488299999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 33,
+                "ref_top1_margin": 0.08282077312469482
+              },
+              {
+                "dist_top1_margin": 0.14649999999999963,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 34,
+                "ref_top1_margin": 13.626802206031243
+              },
+              {
+                "dist_top1_margin": 13.433800000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 35,
+                "ref_top1_margin": 1.3828468024730682
+              },
+              {
+                "dist_top1_margin": 0.9879999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 36,
+                "ref_top1_margin": 1.0559005439281464
+              },
+              {
+                "dist_top1_margin": 1.2127000000000017,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 37,
+                "ref_top1_margin": 7.680412071291357
+              },
+              {
+                "dist_top1_margin": 7.219799999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 38,
+                "ref_top1_margin": 1.6925544291734695
+              },
+              {
+                "dist_top1_margin": 1.754100000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 39,
+                "ref_top1_margin": 3.077178940176964
+              },
+              {
+                "dist_top1_margin": 1.8458000000000006,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 40,
+                "ref_top1_margin": 0.16002464294433594
+              },
+              {
+                "dist_top1_margin": 0.05039999999999978,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 41,
+                "ref_top1_margin": 2.416713684797287
+              },
+              {
+                "dist_top1_margin": 2.5169999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 42,
+                "ref_top1_margin": 0.5706671476364136
+              },
+              {
+                "dist_top1_margin": 0.2889999999999979,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 43,
+                "ref_top1_margin": 3.291829913854599
+              },
+              {
+                "dist_top1_margin": 2.857800000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 44,
+                "ref_top1_margin": 2.678680434823036
+              },
+              {
+                "dist_top1_margin": 2.9131,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 45,
+                "ref_top1_margin": 0.0468292236328125
+              },
+              {
+                "dist_top1_margin": 0.41159999999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 46,
+                "ref_top1_margin": 2.650869242846966
+              },
+              {
+                "dist_top1_margin": 2.8150000000000013,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 47,
+                "ref_top1_margin": 1.954364761710167
+              },
+              {
+                "dist_top1_margin": 5.759900000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 48,
+                "ref_top1_margin": 0.3304881453514099
+              },
+              {
+                "dist_top1_margin": 1.3564000000000007,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 49,
+                "ref_top1_margin": 2.778785854578018
+              },
+              {
+                "dist_top1_margin": 0.4211999999999989,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 50,
+                "ref_top1_margin": 3.3386402875185013
+              },
+              {
+                "dist_top1_margin": 1.4041999999999994,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 51,
+                "ref_top1_margin": 0.27833545207977295
+              },
+              {
+                "dist_top1_margin": 1.3293,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 52,
+                "ref_top1_margin": 1.1949692964553833
+              },
+              {
+                "dist_top1_margin": 1.2929999999999993,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 53,
+                "ref_top1_margin": 1.6264094710350037
+              },
+              {
+                "dist_top1_margin": 3.8891000000000027,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 54,
+                "ref_top1_margin": 9.603624459239654
+              },
+              {
+                "dist_top1_margin": 4.6492,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 55,
+                "ref_top1_margin": 3.08889577165246
+              },
+              {
+                "dist_top1_margin": 2.583500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 56,
+                "ref_top1_margin": 1.2168102264404297
+              },
+              {
+                "dist_top1_margin": 0.45709999999999695,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 57,
+                "ref_top1_margin": 2.0144406259059906
+              },
+              {
+                "dist_top1_margin": 0.6454000000000022,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 58,
+                "ref_top1_margin": 3.524454038590193
+              },
+              {
+                "dist_top1_margin": 1.0256000000000007,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 59,
+                "ref_top1_margin": 5.932216732762754
+              },
+              {
+                "dist_top1_margin": 0.3249999999999993,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 60,
+                "ref_top1_margin": 0.4947681427001953
+              },
+              {
+                "dist_top1_margin": 1.8162999999999982,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 61,
+                "ref_top1_margin": 7.173095536301844
+              },
+              {
+                "dist_top1_margin": 0.8094000000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 62,
+                "ref_top1_margin": 0.7132701873779297
+              },
+              {
+                "dist_top1_margin": 2.0443999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 63,
+                "ref_top1_margin": 1.3655852675437927
+              }
+            ],
+            "match": false,
+            "matched_prefix_len": 11,
+            "ref_len": 64,
+            "ref_value_field": "logprob",
+            "token_flip_count": 53
+          },
+          "out_reason": null,
+          "ref_sha256": "66c724c30994a669c86cf7bb4b1462ba4ff6c20b74c9f78b66ebbddc6e1d1c01",
+          "verdict": "DIVERGENT-IN-ENVELOPE-ESCALATED"
+        }
+      },
+      "dist_sha256": "10f36df25ebf91fe37e84da70b12380948c89ebae3f4eac6a7615368bf7f9b23",
+      "latency": {
+        "decode_ms": 5869.723,
+        "per_token_ms": 91.714,
+        "prefill_ms": 981.963,
+        "telemetry_events": 126
+      },
+      "name": "p2-medium"
+    },
+    "p3-longprefill": {
+      "comparisons": {
+        "A-canary": {
+          "halting_reference": false,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.7508981716501619,
+              "margin_delta_mean": 0.17996715153350978,
+              "margin_delta_n": 32
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "n/a",
+            "first_div": null,
+            "flips": [],
+            "match": true,
+            "matched_prefix_len": null,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 0
+          },
+          "out_reason": null,
+          "ref_sha256": "67ca88630cf079237bcab748fa3c3584a635efc0a4301c93ae543313150f0687",
+          "verdict": "MATCH"
+        },
+        "B-samebox": {
+          "halting_reference": true,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.5094327757284063,
+              "margin_delta_mean": 0.18602298268301426,
+              "margin_delta_n": 32
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "n/a",
+            "first_div": null,
+            "flips": [],
+            "match": true,
+            "matched_prefix_len": null,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 0
+          },
+          "out_reason": null,
+          "ref_sha256": "67ca88630cf079237bcab748fa3c3584a635efc0a4301c93ae543313150f0687",
+          "verdict": "MATCH"
+        }
+      },
+      "dist_sha256": "67ca88630cf079237bcab748fa3c3584a635efc0a4301c93ae543313150f0687",
+      "latency": {
+        "decode_ms": 2718.951,
+        "per_token_ms": 84.967,
+        "prefill_ms": 3714.671,
+        "telemetry_events": 62
+      },
+      "name": "p3-longprefill"
+    },
+    "p4-longdecode": {
+      "comparisons": {
+        "A-canary": {
+          "diagnostic_1_4": {
+            "dist_len": 256,
+            "dist_token": 13293,
+            "dist_top5": {
+              "field": "logit",
+              "note": "gap comparable to the reference gap",
+              "rec": {
+                "i": 95,
+                "tok": 13293,
+                "top": [
+                  {
+                    "id": 13293,
+                    "logit": 21.5883
+                  },
+                  {
+                    "id": 5312,
+                    "logit": 21.3527
+                  },
+                  {
+                    "id": 6408,
+                    "logit": 20.8716
+                  },
+                  {
+                    "id": 2197,
+                    "logit": 19.9749
+                  },
+                  {
+                    "id": 995,
+                    "logit": 19.6486
+                  }
+                ]
+              }
+            },
+            "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+            "first_divergent_position": 95,
+            "name": "p4-longdecode",
+            "ref_len": 256,
+            "ref_token": 5312,
+            "ref_top1_margin": 0.26459312438964844,
+            "ref_top5": {
+              "field": "logprob",
+              "note": "top1-vs-runner-up gap == logit gap",
+              "rec": {
+                "i": 95,
+                "tok": 5312,
+                "top": [
+                  {
+                    "id": 5312,
+                    "logprob": -1.1485280990600586,
+                    "piece": " saw"
+                  },
+                  {
+                    "id": 13293,
+                    "logprob": -1.413121223449707,
+                    "piece": " noticed"
+                  },
+                  {
+                    "id": 6408,
+                    "logprob": -1.7154474258422852,
+                    "piece": " heard"
+                  },
+                  {
+                    "id": 2197,
+                    "logprob": -2.540236473083496,
+                    "piece": " met"
+                  },
+                  {
+                    "id": 995,
+                    "logprob": -3.314366340637207,
+                    "piece": " had"
+                  }
+                ]
+              }
+            },
+            "reference": "A-canary"
+          },
+          "halting_reference": false,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.390081657913143,
+              "margin_delta_mean": 0.10577874073639612,
+              "margin_delta_n": 95
+            },
+            "dist_len": 256,
+            "dist_value_field": "logit",
+            "envelope": "in",
+            "first_div": {
+              "dist_pick_ref_distance": 0.26459312438964844,
+              "dist_pick_ref_distance_field": "logprob",
+              "dist_pick_ref_rank": 1,
+              "dist_tok": 13293,
+              "dist_top1_margin": 0.23560000000000159,
+              "dist_top1_margin_field": "logit",
+              "pos": 95,
+              "ref_pick_dist_rank": 1,
+              "ref_tok": 5312,
+              "ref_top1_margin": 0.26459312438964844,
+              "ref_top1_margin_field": "logprob"
+            },
+            "flips": [
+              {
+                "dist_top1_margin": 0.4842000000000013,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 96,
+                "ref_top1_margin": 1.2006207406520844
+              },
+              {
+                "dist_top1_margin": 4.190300000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 98,
+                "ref_top1_margin": 1.0333367586135864
+              },
+              {
+                "dist_top1_margin": 1.9981000000000009,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 99,
+                "ref_top1_margin": 4.223083296790719
+              },
+              {
+                "dist_top1_margin": 1.711000000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 100,
+                "ref_top1_margin": 3.8296013735234737
+              },
+              {
+                "dist_top1_margin": 0.3551000000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 101,
+                "ref_top1_margin": 0.6145058274269104
+              },
+              {
+                "dist_top1_margin": 0.07720000000000127,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 103,
+                "ref_top1_margin": 1.0654792785644531
+              },
+              {
+                "dist_top1_margin": 4.2928,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 104,
+                "ref_top1_margin": 2.488246761262417
+              },
+              {
+                "dist_top1_margin": 1.3774999999999977,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 105,
+                "ref_top1_margin": 3.8961964193731546
+              },
+              {
+                "dist_top1_margin": 3.248000000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 106,
+                "ref_top1_margin": 9.646843239213922
+              },
+              {
+                "dist_top1_margin": 1.3970999999999982,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 107,
+                "ref_top1_margin": 3.1710510328412056
+              },
+              {
+                "dist_top1_margin": 0.4009999999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 108,
+                "ref_top1_margin": 9.462850585754495
+              },
+              {
+                "dist_top1_margin": 2.4755000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 109,
+                "ref_top1_margin": 1.1883488595485687
+              },
+              {
+                "dist_top1_margin": 0.6951999999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 110,
+                "ref_top1_margin": 0.9993286430835724
+              },
+              {
+                "dist_top1_margin": 5.3245000000000005,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 111,
+                "ref_top1_margin": 1.3575858175754547
+              },
+              {
+                "dist_top1_margin": 1.1872000000000007,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 112,
+                "ref_top1_margin": 3.0009041279554367
+              },
+              {
+                "dist_top1_margin": 0.3478999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 113,
+                "ref_top1_margin": 2.6070861145853996
+              },
+              {
+                "dist_top1_margin": 2.243400000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 114,
+                "ref_top1_margin": 0.3013114333152771
+              },
+              {
+                "dist_top1_margin": 0.06850000000000023,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 115,
+                "ref_top1_margin": 7.566274797078222
+              },
+              {
+                "dist_top1_margin": 4.328500000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 116,
+                "ref_top1_margin": 1.6076583564281464
+              },
+              {
+                "dist_top1_margin": 1.210099999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 117,
+                "ref_top1_margin": 4.675519951619208
+              },
+              {
+                "dist_top1_margin": 1.0397999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 118,
+                "ref_top1_margin": 4.654945522546768
+              },
+              {
+                "dist_top1_margin": 1.1876999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 119,
+                "ref_top1_margin": 0.3529376983642578
+              },
+              {
+                "dist_top1_margin": 0.4197000000000024,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 121,
+                "ref_top1_margin": 0.8345392942428589
+              },
+              {
+                "dist_top1_margin": 0.3047000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 122,
+                "ref_top1_margin": 1.2821864932775497
+              },
+              {
+                "dist_top1_margin": 1.2799000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 123,
+                "ref_top1_margin": 0.606903076171875
+              },
+              {
+                "dist_top1_margin": 4.037699999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 124,
+                "ref_top1_margin": 1.126155972480774
+              },
+              {
+                "dist_top1_margin": 2.0965000000000025,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 125,
+                "ref_top1_margin": 1.8334560990333557
+              },
+              {
+                "dist_top1_margin": 0.5004000000000026,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 126,
+                "ref_top1_margin": 10.18742226838367
+              },
+              {
+                "dist_top1_margin": 0.5018999999999991,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 127,
+                "ref_top1_margin": 6.249042405746877
+              },
+              {
+                "dist_top1_margin": 3.121600000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 128,
+                "ref_top1_margin": 0.8613510131835938
+              },
+              {
+                "dist_top1_margin": 1.8701000000000008,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 129,
+                "ref_top1_margin": 2.392826147377491
+              },
+              {
+                "dist_top1_margin": 0.9502000000000024,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 130,
+                "ref_top1_margin": 1.6270103454589844
+              },
+              {
+                "dist_top1_margin": 1.6386000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 131,
+                "ref_top1_margin": 0.19283294677734375
+              },
+              {
+                "dist_top1_margin": 2.6801999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 132,
+                "ref_top1_margin": 1.4281558692455292
+              },
+              {
+                "dist_top1_margin": 0.7832000000000008,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 133,
+                "ref_top1_margin": 1.8570766150951385
+              },
+              {
+                "dist_top1_margin": 2.877600000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 134,
+                "ref_top1_margin": 0.038482666015625
+              },
+              {
+                "dist_top1_margin": 1.9652999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 135,
+                "ref_top1_margin": 7.2353877882123925
+              },
+              {
+                "dist_top1_margin": 1.4753000000000007,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 136,
+                "ref_top1_margin": 2.694198727607727
+              },
+              {
+                "dist_top1_margin": 0.5442999999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 137,
+                "ref_top1_margin": 0.0836104154586792
+              },
+              {
+                "dist_top1_margin": 2.1672999999999973,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 138,
+                "ref_top1_margin": 0.6537913680076599
+              },
+              {
+                "dist_top1_margin": 0.861699999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 139,
+                "ref_top1_margin": 0.9698963463306427
+              },
+              {
+                "dist_top1_margin": 0.0710000000000015,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 140,
+                "ref_top1_margin": 9.031379614330945
+              },
+              {
+                "dist_top1_margin": 2.1122999999999976,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 141,
+                "ref_top1_margin": 2.2983837872743607
+              },
+              {
+                "dist_top1_margin": 0.5314999999999976,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 142,
+                "ref_top1_margin": 2.7590733021497726
+              },
+              {
+                "dist_top1_margin": 6.8445,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 143,
+                "ref_top1_margin": 1.5674685835838318
+              },
+              {
+                "dist_top1_margin": 2.1975000000000016,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 144,
+                "ref_top1_margin": 2.0584698170423508
+              },
+              {
+                "dist_top1_margin": 6.0929,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 145,
+                "ref_top1_margin": 0.8683910369873047
+              },
+              {
+                "dist_top1_margin": 0.9981000000000009,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 146,
+                "ref_top1_margin": 4.445060892030597
+              },
+              {
+                "dist_top1_margin": 0.010900000000003018,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 147,
+                "ref_top1_margin": 1.2858352959156036
+              },
+              {
+                "dist_top1_margin": 8.8976,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 148,
+                "ref_top1_margin": 0.5134621262550354
+              },
+              {
+                "dist_top1_margin": 0.02779999999999916,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 149,
+                "ref_top1_margin": 10.549194211984286
+              },
+              {
+                "dist_top1_margin": 3.3927999999999976,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 150,
+                "ref_top1_margin": 3.347179487347603
+              },
+              {
+                "dist_top1_margin": 3.264099999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 151,
+                "ref_top1_margin": 7.479045856045559
+              },
+              {
+                "dist_top1_margin": 8.7329,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 152,
+                "ref_top1_margin": 4.043420910835266
+              },
+              {
+                "dist_top1_margin": 6.082599999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 153,
+                "ref_top1_margin": 0.030906736850738525
+              },
+              {
+                "dist_top1_margin": 2.697700000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 154,
+                "ref_top1_margin": 6.945646459353156
+              },
+              {
+                "dist_top1_margin": 0.47250000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 155,
+                "ref_top1_margin": 7.549471052712761
+              },
+              {
+                "dist_top1_margin": 4.724599999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 156,
+                "ref_top1_margin": 0.06663310527801514
+              },
+              {
+                "dist_top1_margin": 0.011099999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 157,
+                "ref_top1_margin": 9.451805105578387
+              },
+              {
+                "dist_top1_margin": 1.2007999999999974,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 158,
+                "ref_top1_margin": 1.5642394721508026
+              },
+              {
+                "dist_top1_margin": 1.512900000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 159,
+                "ref_top1_margin": 0.1405029296875
+              },
+              {
+                "dist_top1_margin": 1.7295999999999978,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 160,
+                "ref_top1_margin": 1.2925529479980469
+              },
+              {
+                "dist_top1_margin": 7.548500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 161,
+                "ref_top1_margin": 1.7036476135253906
+              },
+              {
+                "dist_top1_margin": 4.205100000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 162,
+                "ref_top1_margin": 3.6764946952462196
+              },
+              {
+                "dist_top1_margin": 4.090199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 163,
+                "ref_top1_margin": 0.619115948677063
+              },
+              {
+                "dist_top1_margin": 1.2864000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 164,
+                "ref_top1_margin": 9.478403467568569
+              },
+              {
+                "dist_top1_margin": 1.6841000000000008,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 165,
+                "ref_top1_margin": 0.6572953462600708
+              },
+              {
+                "dist_top1_margin": 0.261099999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 166,
+                "ref_top1_margin": 8.949887909577228
+              },
+              {
+                "dist_top1_margin": 1.3818999999999981,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 167,
+                "ref_top1_margin": 2.360303796827793
+              },
+              {
+                "dist_top1_margin": 5.537199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 168,
+                "ref_top1_margin": 1.1955221891403198
+              },
+              {
+                "dist_top1_margin": 6.8154,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 169,
+                "ref_top1_margin": 1.7751272916793823
+              },
+              {
+                "dist_top1_margin": 0.782700000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 170,
+                "ref_top1_margin": 2.416011795401573
+              },
+              {
+                "dist_top1_margin": 0.1828000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 171,
+                "ref_top1_margin": 10.825672506340197
+              },
+              {
+                "dist_top1_margin": 2.227499999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 172,
+                "ref_top1_margin": 3.096641466021538
+              },
+              {
+                "dist_top1_margin": 1.2652999999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 173,
+                "ref_top1_margin": 0.8229770660400391
+              },
+              {
+                "dist_top1_margin": 0.9353000000000016,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 174,
+                "ref_top1_margin": 2.7613639794290066
+              },
+              {
+                "dist_top1_margin": 6.987399999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 175,
+                "ref_top1_margin": 5.79402154777199
+              },
+              {
+                "dist_top1_margin": 3.2833000000000006,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 176,
+                "ref_top1_margin": 4.9673651698976755
+              },
+              {
+                "dist_top1_margin": 2.253499999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 177,
+                "ref_top1_margin": 0.4170380234718323
+              },
+              {
+                "dist_top1_margin": 4.626200000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 178,
+                "ref_top1_margin": 0.14452743530273438
+              },
+              {
+                "dist_top1_margin": 0.6610000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 179,
+                "ref_top1_margin": 1.4503097832202911
+              },
+              {
+                "dist_top1_margin": 1.0109999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 180,
+                "ref_top1_margin": 0.9393005967140198
+              },
+              {
+                "dist_top1_margin": 0.07440000000000069,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 181,
+                "ref_top1_margin": 0.025575637817382812
+              },
+              {
+                "dist_top1_margin": 1.174400000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 182,
+                "ref_top1_margin": 10.349604007555172
+              },
+              {
+                "dist_top1_margin": 0.42949999999999733,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 183,
+                "ref_top1_margin": 2.6046333089470863
+              },
+              {
+                "dist_top1_margin": 2.402100000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 184,
+                "ref_top1_margin": 7.057466621045023
+              },
+              {
+                "dist_top1_margin": 2.3871,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 185,
+                "ref_top1_margin": 1.0338038802146912
+              },
+              {
+                "dist_top1_margin": 4.680999999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 186,
+                "ref_top1_margin": 0.43279653787612915
+              },
+              {
+                "dist_top1_margin": 2.610199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 187,
+                "ref_top1_margin": 2.5675507336854935
+              },
+              {
+                "dist_top1_margin": 0.9936999999999969,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 188,
+                "ref_top1_margin": 2.0155010372400284
+              },
+              {
+                "dist_top1_margin": 2.1301000000000023,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 189,
+                "ref_top1_margin": 0.5380516648292542
+              },
+              {
+                "dist_top1_margin": 1.5308000000000028,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 190,
+                "ref_top1_margin": 0.1318398118019104
+              },
+              {
+                "dist_top1_margin": 3.7758000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 191,
+                "ref_top1_margin": 9.107996247825213
+              },
+              {
+                "dist_top1_margin": 2.6331999999999987,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 192,
+                "ref_top1_margin": 0.7354297637939453
+              },
+              {
+                "dist_top1_margin": 4.3443000000000005,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 193,
+                "ref_top1_margin": 9.006095556193031
+              },
+              {
+                "dist_top1_margin": 1.5043000000000006,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 194,
+                "ref_top1_margin": 0.9124393165111542
+              },
+              {
+                "dist_top1_margin": 0.03270000000000195,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 195,
+                "ref_top1_margin": 2.1067506223917007
+              },
+              {
+                "dist_top1_margin": 0.4664999999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 196,
+                "ref_top1_margin": 5.610916242003441
+              },
+              {
+                "dist_top1_margin": 0.6533000000000015,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 197,
+                "ref_top1_margin": 0.2784098982810974
+              },
+              {
+                "dist_top1_margin": 3.3108000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 198,
+                "ref_top1_margin": 0.07630157470703125
+              },
+              {
+                "dist_top1_margin": 0.7717999999999989,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 199,
+                "ref_top1_margin": 4.126260753720999
+              },
+              {
+                "dist_top1_margin": 0.9376999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 202,
+                "ref_top1_margin": 0.19914233684539795
+              },
+              {
+                "dist_top1_margin": 0.3825000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 203,
+                "ref_top1_margin": 4.598583462648094
+              },
+              {
+                "dist_top1_margin": 2.9178999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 204,
+                "ref_top1_margin": 1.688661590218544
+              },
+              {
+                "dist_top1_margin": 3.7272999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 205,
+                "ref_top1_margin": 2.184248000383377
+              },
+              {
+                "dist_top1_margin": 2.3293999999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 206,
+                "ref_top1_margin": 6.447006247937679
+              },
+              {
+                "dist_top1_margin": 5.618500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 207,
+                "ref_top1_margin": 1.1309070587158203
+              },
+              {
+                "dist_top1_margin": 1.5593000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 208,
+                "ref_top1_margin": 5.630930048413575
+              },
+              {
+                "dist_top1_margin": 6.825800000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 209,
+                "ref_top1_margin": 4.703609483316541
+              },
+              {
+                "dist_top1_margin": 0.8352000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 210,
+                "ref_top1_margin": 3.575559640303254
+              },
+              {
+                "dist_top1_margin": 4.432399999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 211,
+                "ref_top1_margin": 0.9400252997875214
+              },
+              {
+                "dist_top1_margin": 2.081199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 212,
+                "ref_top1_margin": 0.3619689345359802
+              },
+              {
+                "dist_top1_margin": 0.16280000000000072,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 213,
+                "ref_top1_margin": 0.9295615553855896
+              },
+              {
+                "dist_top1_margin": 0.4914999999999985,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 214,
+                "ref_top1_margin": 6.237144516548142
+              },
+              {
+                "dist_top1_margin": 3.7462000000000018,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 215,
+                "ref_top1_margin": 7.796903845388442
+              },
+              {
+                "dist_top1_margin": 2.5116000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 216,
+                "ref_top1_margin": 4.974872579798102
+              },
+              {
+                "dist_top1_margin": 2.000499999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 217,
+                "ref_top1_margin": 1.2957915365695953
+              },
+              {
+                "dist_top1_margin": 4.6722,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 218,
+                "ref_top1_margin": 6.795269024325535
+              },
+              {
+                "dist_top1_margin": 1.0869,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 219,
+                "ref_top1_margin": 10.667272923477867
+              },
+              {
+                "dist_top1_margin": 0.5315999999999974,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 220,
+                "ref_top1_margin": 5.38466458953917
+              },
+              {
+                "dist_top1_margin": 1.2289999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 221,
+                "ref_top1_margin": 10.309377907440648
+              },
+              {
+                "dist_top1_margin": 0.15960000000000107,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 222,
+                "ref_top1_margin": 2.3769473657011986
+              },
+              {
+                "dist_top1_margin": 9.508699999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 223,
+                "ref_top1_margin": 6.289035656955093
+              },
+              {
+                "dist_top1_margin": 1.8161999999999985,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 224,
+                "ref_top1_margin": 0.5799808502197266
+              },
+              {
+                "dist_top1_margin": 6.6706,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 225,
+                "ref_top1_margin": 1.0586451888084412
+              },
+              {
+                "dist_top1_margin": 1.5688999999999993,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 226,
+                "ref_top1_margin": 2.4551791101694107
+              },
+              {
+                "dist_top1_margin": 3.1922999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 227,
+                "ref_top1_margin": 0.9841690063476562
+              },
+              {
+                "dist_top1_margin": 1.8060999999999972,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 228,
+                "ref_top1_margin": 8.80033825756982
+              },
+              {
+                "dist_top1_margin": 0.16489999999999938,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 229,
+                "ref_top1_margin": 0.800748884677887
+              },
+              {
+                "dist_top1_margin": 0.7262000000000022,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 230,
+                "ref_top1_margin": 5.878923172131181
+              },
+              {
+                "dist_top1_margin": 1.2840999999999987,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 231,
+                "ref_top1_margin": 1.2239170670509338
+              },
+              {
+                "dist_top1_margin": 6.434200000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 232,
+                "ref_top1_margin": 1.0330105423927307
+              },
+              {
+                "dist_top1_margin": 9.2823,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 233,
+                "ref_top1_margin": 2.781486563384533
+              },
+              {
+                "dist_top1_margin": 5.2608999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 234,
+                "ref_top1_margin": 2.4731922894716263
+              },
+              {
+                "dist_top1_margin": 5.466799999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 235,
+                "ref_top1_margin": 1.2019329369068146
+              },
+              {
+                "dist_top1_margin": 2.200599999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 236,
+                "ref_top1_margin": 2.1877459958195686
+              },
+              {
+                "dist_top1_margin": 1.4315999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 237,
+                "ref_top1_margin": 3.03618236631155
+              },
+              {
+                "dist_top1_margin": 0.7190000000000012,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 238,
+                "ref_top1_margin": 1.3575935810804367
+              },
+              {
+                "dist_top1_margin": 9.442599999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 239,
+                "ref_top1_margin": 3.642955854535103
+              },
+              {
+                "dist_top1_margin": 6.814799999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 240,
+                "ref_top1_margin": 1.1241493821144104
+              },
+              {
+                "dist_top1_margin": 0.4513999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 241,
+                "ref_top1_margin": 1.7535057067871094
+              },
+              {
+                "dist_top1_margin": 0.12400000000000233,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 242,
+                "ref_top1_margin": 0.3922271728515625
+              },
+              {
+                "dist_top1_margin": 0.4292999999999978,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 243,
+                "ref_top1_margin": 5.326946335844696
+              },
+              {
+                "dist_top1_margin": 1.9838999999999984,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 244,
+                "ref_top1_margin": 0.7376022338867188
+              },
+              {
+                "dist_top1_margin": 0.7094999999999985,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 245,
+                "ref_top1_margin": 3.497886721044779
+              },
+              {
+                "dist_top1_margin": 10.906299999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 246,
+                "ref_top1_margin": 10.232020848990942
+              },
+              {
+                "dist_top1_margin": 0.28829999999999956,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 247,
+                "ref_top1_margin": 1.7763309180736542
+              },
+              {
+                "dist_top1_margin": 1.464500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 248,
+                "ref_top1_margin": 1.3198052048683167
+              },
+              {
+                "dist_top1_margin": 2.677299999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 249,
+                "ref_top1_margin": 5.493503713980317
+              },
+              {
+                "dist_top1_margin": 0.933600000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 250,
+                "ref_top1_margin": 5.711282894015312
+              },
+              {
+                "dist_top1_margin": 7.294499999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 251,
+                "ref_top1_margin": 1.5406627655029297
+              },
+              {
+                "dist_top1_margin": 0.015100000000000335,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 252,
+                "ref_top1_margin": 4.83964163903147
+              },
+              {
+                "dist_top1_margin": 3.5,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 253,
+                "ref_top1_margin": 4.29855340719223
+              },
+              {
+                "dist_top1_margin": 4.746700000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 254,
+                "ref_top1_margin": 0.6407795548439026
+              },
+              {
+                "dist_top1_margin": 8.5017,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 255,
+                "ref_top1_margin": 2.4204729795455933
+              }
+            ],
+            "match": false,
+            "matched_prefix_len": 95,
+            "ref_len": 256,
+            "ref_value_field": "logprob",
+            "token_flip_count": 156
+          },
+          "out_reason": null,
+          "ref_sha256": "c17aa8074a2973f7a51b1dd9b5a0b2a85602d59e5302c2cb7c29e5d5ade770f9",
+          "verdict": "DIVERGENT-IN-ENVELOPE-ESCALATED"
+        },
+        "B-samebox": {
+          "diagnostic_1_4": {
+            "dist_len": 256,
+            "dist_token": 13293,
+            "dist_top5": {
+              "field": "logit",
+              "note": "gap comparable to the reference gap",
+              "rec": {
+                "i": 95,
+                "tok": 13293,
+                "top": [
+                  {
+                    "id": 13293,
+                    "logit": 21.5883
+                  },
+                  {
+                    "id": 5312,
+                    "logit": 21.3527
+                  },
+                  {
+                    "id": 6408,
+                    "logit": 20.8716
+                  },
+                  {
+                    "id": 2197,
+                    "logit": 19.9749
+                  },
+                  {
+                    "id": 995,
+                    "logit": 19.6486
+                  }
+                ]
+              }
+            },
+            "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+            "first_divergent_position": 95,
+            "name": "p4-longdecode",
+            "ref_len": 256,
+            "ref_token": 5312,
+            "ref_top1_margin": 0.09267997741699219,
+            "ref_top5": {
+              "field": "logprob",
+              "note": "top1-vs-runner-up gap == logit gap",
+              "rec": {
+                "i": 95,
+                "tok": 5312,
+                "top": [
+                  {
+                    "id": 5312,
+                    "logprob": -1.1800795793533325,
+                    "piece": " saw"
+                  },
+                  {
+                    "id": 13293,
+                    "logprob": -1.2727595567703247,
+                    "piece": " noticed"
+                  },
+                  {
+                    "id": 6408,
+                    "logprob": -1.8173189163208008,
+                    "piece": " heard"
+                  },
+                  {
+                    "id": 2197,
+                    "logprob": -2.8210935592651367,
+                    "piece": " met"
+                  },
+                  {
+                    "id": 995,
+                    "logprob": -3.2757599353790283,
+                    "piece": " had"
+                  }
+                ]
+              }
+            },
+            "reference": "B-samebox"
+          },
+          "halting_reference": true,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.39440574648473614,
+              "margin_delta_mean": 0.09660368347221013,
+              "margin_delta_n": 95
+            },
+            "dist_len": 256,
+            "dist_value_field": "logit",
+            "envelope": "in",
+            "first_div": {
+              "dist_pick_ref_distance": 0.09267997741699219,
+              "dist_pick_ref_distance_field": "logprob",
+              "dist_pick_ref_rank": 1,
+              "dist_tok": 13293,
+              "dist_top1_margin": 0.23560000000000159,
+              "dist_top1_margin_field": "logit",
+              "pos": 95,
+              "ref_pick_dist_rank": 1,
+              "ref_tok": 5312,
+              "ref_top1_margin": 0.09267997741699219,
+              "ref_top1_margin_field": "logprob"
+            },
+            "flips": [
+              {
+                "dist_top1_margin": 0.4842000000000013,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 96,
+                "ref_top1_margin": 1.2163677215576172
+              },
+              {
+                "dist_top1_margin": 4.190300000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 98,
+                "ref_top1_margin": 1.025594711303711
+              },
+              {
+                "dist_top1_margin": 1.9981000000000009,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 99,
+                "ref_top1_margin": 4.188234388828278
+              },
+              {
+                "dist_top1_margin": 1.711000000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 100,
+                "ref_top1_margin": 3.8561535514891148
+              },
+              {
+                "dist_top1_margin": 0.3551000000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 101,
+                "ref_top1_margin": 0.6041564345359802
+              },
+              {
+                "dist_top1_margin": 0.07720000000000127,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 103,
+                "ref_top1_margin": 0.968276858329773
+              },
+              {
+                "dist_top1_margin": 4.2928,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 104,
+                "ref_top1_margin": 2.7029591500759125
+              },
+              {
+                "dist_top1_margin": 1.3774999999999977,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 105,
+                "ref_top1_margin": 3.910484317690134
+              },
+              {
+                "dist_top1_margin": 3.248000000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 106,
+                "ref_top1_margin": 10.138994208988152
+              },
+              {
+                "dist_top1_margin": 1.3970999999999982,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 107,
+                "ref_top1_margin": 3.273500334471464
+              },
+              {
+                "dist_top1_margin": 0.4009999999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 108,
+                "ref_top1_margin": 9.453323621157324
+              },
+              {
+                "dist_top1_margin": 2.4755000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 109,
+                "ref_top1_margin": 1.0934906005859375
+              },
+              {
+                "dist_top1_margin": 0.6951999999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 110,
+                "ref_top1_margin": 1.0488071739673615
+              },
+              {
+                "dist_top1_margin": 5.3245000000000005,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 111,
+                "ref_top1_margin": 1.3597088158130646
+              },
+              {
+                "dist_top1_margin": 1.1872000000000007,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 112,
+                "ref_top1_margin": 2.995830498635769
+              },
+              {
+                "dist_top1_margin": 0.3478999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 113,
+                "ref_top1_margin": 2.556453585624695
+              },
+              {
+                "dist_top1_margin": 2.243400000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 114,
+                "ref_top1_margin": 0.0977669358253479
+              },
+              {
+                "dist_top1_margin": 0.06850000000000023,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 115,
+                "ref_top1_margin": 7.501571667497046
+              },
+              {
+                "dist_top1_margin": 4.328500000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 116,
+                "ref_top1_margin": 1.8227691948413849
+              },
+              {
+                "dist_top1_margin": 1.210099999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 117,
+                "ref_top1_margin": 4.62902439199388
+              },
+              {
+                "dist_top1_margin": 1.0397999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 118,
+                "ref_top1_margin": 4.653314772993326
+              },
+              {
+                "dist_top1_margin": 1.1876999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 119,
+                "ref_top1_margin": 0.7989960312843323
+              },
+              {
+                "dist_top1_margin": 4.799199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 120,
+                "ref_top1_margin": 0.06462669372558594
+              },
+              {
+                "dist_top1_margin": 0.4197000000000024,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 121,
+                "ref_top1_margin": 2.4049054086208344
+              },
+              {
+                "dist_top1_margin": 0.3047000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 122,
+                "ref_top1_margin": 2.648908719420433
+              },
+              {
+                "dist_top1_margin": 1.2799000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 123,
+                "ref_top1_margin": 1.2086066603660583
+              },
+              {
+                "dist_top1_margin": 4.037699999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 124,
+                "ref_top1_margin": 2.6471215710043907
+              },
+              {
+                "dist_top1_margin": 2.0965000000000025,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 125,
+                "ref_top1_margin": 10.788854833503137
+              },
+              {
+                "dist_top1_margin": 0.5004000000000026,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 126,
+                "ref_top1_margin": 7.082235327572562
+              },
+              {
+                "dist_top1_margin": 0.5018999999999991,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 127,
+                "ref_top1_margin": 0.0145951509475708
+              },
+              {
+                "dist_top1_margin": 3.121600000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 128,
+                "ref_top1_margin": 4.79364755935967
+              },
+              {
+                "dist_top1_margin": 1.8701000000000008,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 129,
+                "ref_top1_margin": 0.6616497039794922
+              },
+              {
+                "dist_top1_margin": 0.9502000000000024,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 130,
+                "ref_top1_margin": 7.284066972089931
+              },
+              {
+                "dist_top1_margin": 1.6386000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 131,
+                "ref_top1_margin": 0.6092281341552734
+              },
+              {
+                "dist_top1_margin": 2.6801999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 132,
+                "ref_top1_margin": 3.496553484350443
+              },
+              {
+                "dist_top1_margin": 0.7832000000000008,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 133,
+                "ref_top1_margin": 1.085416853427887
+              },
+              {
+                "dist_top1_margin": 2.877600000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 134,
+                "ref_top1_margin": 0.8687000274658203
+              },
+              {
+                "dist_top1_margin": 1.9652999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 135,
+                "ref_top1_margin": 0.3017292618751526
+              },
+              {
+                "dist_top1_margin": 1.4753000000000007,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 136,
+                "ref_top1_margin": 2.9000340402126312
+              },
+              {
+                "dist_top1_margin": 0.5442999999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 137,
+                "ref_top1_margin": 0.8648204207420349
+              },
+              {
+                "dist_top1_margin": 2.1672999999999973,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 138,
+                "ref_top1_margin": 3.0821456871926785
+              },
+              {
+                "dist_top1_margin": 0.861699999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 139,
+                "ref_top1_margin": 9.4535634125059
+              },
+              {
+                "dist_top1_margin": 0.0710000000000015,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 140,
+                "ref_top1_margin": 0.8855628371238708
+              },
+              {
+                "dist_top1_margin": 2.1122999999999976,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 141,
+                "ref_top1_margin": 4.19411638379097
+              },
+              {
+                "dist_top1_margin": 0.5314999999999976,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 142,
+                "ref_top1_margin": 2.6463242322206497
+              },
+              {
+                "dist_top1_margin": 6.8445,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 143,
+                "ref_top1_margin": 2.2523078322410583
+              },
+              {
+                "dist_top1_margin": 2.1975000000000016,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 144,
+                "ref_top1_margin": 0.11158567667007446
+              },
+              {
+                "dist_top1_margin": 6.0929,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 145,
+                "ref_top1_margin": 0.6247062087059021
+              },
+              {
+                "dist_top1_margin": 0.9981000000000009,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 146,
+                "ref_top1_margin": 3.0044097304344177
+              },
+              {
+                "dist_top1_margin": 0.010900000000003018,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 147,
+                "ref_top1_margin": 4.5530242547392845
+              },
+              {
+                "dist_top1_margin": 8.8976,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 148,
+                "ref_top1_margin": 2.2100811898708344
+              },
+              {
+                "dist_top1_margin": 0.02779999999999916,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 149,
+                "ref_top1_margin": 1.8070106208324432
+              },
+              {
+                "dist_top1_margin": 3.3927999999999976,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 150,
+                "ref_top1_margin": 1.7359541654586792
+              },
+              {
+                "dist_top1_margin": 3.264099999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 151,
+                "ref_top1_margin": 4.389247890561819
+              },
+              {
+                "dist_top1_margin": 8.7329,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 152,
+                "ref_top1_margin": 0.06091868877410889
+              },
+              {
+                "dist_top1_margin": 6.082599999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 153,
+                "ref_top1_margin": 0.16967761516571045
+              },
+              {
+                "dist_top1_margin": 2.697700000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 154,
+                "ref_top1_margin": 5.0841332860291
+              },
+              {
+                "dist_top1_margin": 0.47250000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 155,
+                "ref_top1_margin": 1.0076255202293396
+              },
+              {
+                "dist_top1_margin": 4.724599999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 156,
+                "ref_top1_margin": 2.008731961250305
+              },
+              {
+                "dist_top1_margin": 0.011099999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 157,
+                "ref_top1_margin": 1.2978971898555756
+              },
+              {
+                "dist_top1_margin": 1.2007999999999974,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 158,
+                "ref_top1_margin": 1.0927124619483948
+              },
+              {
+                "dist_top1_margin": 1.512900000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 159,
+                "ref_top1_margin": 0.6509724259376526
+              },
+              {
+                "dist_top1_margin": 1.7295999999999978,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 160,
+                "ref_top1_margin": 11.420154689472838
+              },
+              {
+                "dist_top1_margin": 7.548500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 161,
+                "ref_top1_margin": 6.632825812790543
+              },
+              {
+                "dist_top1_margin": 4.205100000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 162,
+                "ref_top1_margin": 9.551731572442804
+              },
+              {
+                "dist_top1_margin": 4.090199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 163,
+                "ref_top1_margin": 0.028074324131011963
+              },
+              {
+                "dist_top1_margin": 1.2864000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 164,
+                "ref_top1_margin": 7.062976925866678
+              },
+              {
+                "dist_top1_margin": 1.6841000000000008,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 165,
+                "ref_top1_margin": 3.7422772645950317
+              },
+              {
+                "dist_top1_margin": 0.261099999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 166,
+                "ref_top1_margin": 0.6944407224655151
+              },
+              {
+                "dist_top1_margin": 5.537199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 168,
+                "ref_top1_margin": 9.939581317012198
+              },
+              {
+                "dist_top1_margin": 6.8154,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 169,
+                "ref_top1_margin": 1.4487380385398865
+              },
+              {
+                "dist_top1_margin": 0.782700000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 170,
+                "ref_top1_margin": 3.6399364229291677
+              },
+              {
+                "dist_top1_margin": 0.1828000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 171,
+                "ref_top1_margin": 4.3843251606449485
+              },
+              {
+                "dist_top1_margin": 2.227499999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 172,
+                "ref_top1_margin": 4.18843287229538
+              },
+              {
+                "dist_top1_margin": 1.2652999999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 173,
+                "ref_top1_margin": 1.2479591071605682
+              },
+              {
+                "dist_top1_margin": 0.9353000000000016,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 174,
+                "ref_top1_margin": 4.12960640154779
+              },
+              {
+                "dist_top1_margin": 6.987399999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 175,
+                "ref_top1_margin": 1.3781071305274963
+              },
+              {
+                "dist_top1_margin": 3.2833000000000006,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 176,
+                "ref_top1_margin": 1.5632457435131073
+              },
+              {
+                "dist_top1_margin": 2.253499999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 177,
+                "ref_top1_margin": 5.323428915813565
+              },
+              {
+                "dist_top1_margin": 4.626200000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 178,
+                "ref_top1_margin": 0.24140161275863647
+              },
+              {
+                "dist_top1_margin": 0.6610000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 179,
+                "ref_top1_margin": 0.8430175483226776
+              },
+              {
+                "dist_top1_margin": 1.0109999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 180,
+                "ref_top1_margin": 1.843641147017479
+              },
+              {
+                "dist_top1_margin": 0.07440000000000069,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 181,
+                "ref_top1_margin": 4.7985799089074135
+              },
+              {
+                "dist_top1_margin": 1.174400000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 182,
+                "ref_top1_margin": 1.066206008195877
+              },
+              {
+                "dist_top1_margin": 0.42949999999999733,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 183,
+                "ref_top1_margin": 7.4709661229280755
+              },
+              {
+                "dist_top1_margin": 2.402100000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 184,
+                "ref_top1_margin": 6.013013941468671
+              },
+              {
+                "dist_top1_margin": 2.3871,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 185,
+                "ref_top1_margin": 5.234308360144496
+              },
+              {
+                "dist_top1_margin": 4.680999999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 186,
+                "ref_top1_margin": 1.9881936311721802
+              },
+              {
+                "dist_top1_margin": 2.610199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 187,
+                "ref_top1_margin": 1.4770393669605255
+              },
+              {
+                "dist_top1_margin": 0.9936999999999969,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 188,
+                "ref_top1_margin": 1.1954288482666016
+              },
+              {
+                "dist_top1_margin": 1.5308000000000028,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 190,
+                "ref_top1_margin": 0.2710838317871094
+              },
+              {
+                "dist_top1_margin": 3.7758000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 191,
+                "ref_top1_margin": 2.5024339109659195
+              },
+              {
+                "dist_top1_margin": 2.6331999999999987,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 192,
+                "ref_top1_margin": 2.7564735636115074
+              },
+              {
+                "dist_top1_margin": 4.3443000000000005,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 193,
+                "ref_top1_margin": 0.8235873579978943
+              },
+              {
+                "dist_top1_margin": 1.5043000000000006,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 194,
+                "ref_top1_margin": 1.2237014770507812
+              },
+              {
+                "dist_top1_margin": 0.03270000000000195,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 195,
+                "ref_top1_margin": 0.992824524641037
+              },
+              {
+                "dist_top1_margin": 0.4664999999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 196,
+                "ref_top1_margin": 0.5858020186424255
+              },
+              {
+                "dist_top1_margin": 0.6533000000000015,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 197,
+                "ref_top1_margin": 0.2273787260055542
+              },
+              {
+                "dist_top1_margin": 3.3108000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 198,
+                "ref_top1_margin": 5.3482402064837515
+              },
+              {
+                "dist_top1_margin": 0.7717999999999989,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 199,
+                "ref_top1_margin": 5.177923439536244
+              },
+              {
+                "dist_top1_margin": 9.579,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 200,
+                "ref_top1_margin": 3.8340684212744236
+              },
+              {
+                "dist_top1_margin": 8.099400000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 201,
+                "ref_top1_margin": 1.5051860809326172
+              },
+              {
+                "dist_top1_margin": 0.9376999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 202,
+                "ref_top1_margin": 0.7290229797363281
+              },
+              {
+                "dist_top1_margin": 0.3825000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 203,
+                "ref_top1_margin": 10.075999877270078
+              },
+              {
+                "dist_top1_margin": 2.9178999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 204,
+                "ref_top1_margin": 2.218193084001541
+              },
+              {
+                "dist_top1_margin": 3.7272999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 205,
+                "ref_top1_margin": 1.7493248283863068
+              },
+              {
+                "dist_top1_margin": 2.3293999999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 206,
+                "ref_top1_margin": 2.0007458180189133
+              },
+              {
+                "dist_top1_margin": 5.618500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 207,
+                "ref_top1_margin": 8.764014993139426
+              },
+              {
+                "dist_top1_margin": 1.5593000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 208,
+                "ref_top1_margin": 10.945039389138401
+              },
+              {
+                "dist_top1_margin": 6.825800000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 209,
+                "ref_top1_margin": 0.7019270956516266
+              },
+              {
+                "dist_top1_margin": 0.8352000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 210,
+                "ref_top1_margin": 6.771083759260364
+              },
+              {
+                "dist_top1_margin": 4.432399999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 211,
+                "ref_top1_margin": 1.1904545724391937
+              },
+              {
+                "dist_top1_margin": 2.081199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 212,
+                "ref_top1_margin": 0.9694271385669708
+              },
+              {
+                "dist_top1_margin": 0.16280000000000072,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 213,
+                "ref_top1_margin": 5.172987189143896
+              },
+              {
+                "dist_top1_margin": 0.4914999999999985,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 214,
+                "ref_top1_margin": 0.944097638130188
+              },
+              {
+                "dist_top1_margin": 3.7462000000000018,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 215,
+                "ref_top1_margin": 8.749422436696477
+              },
+              {
+                "dist_top1_margin": 2.5116000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 216,
+                "ref_top1_margin": 0.34727299213409424
+              },
+              {
+                "dist_top1_margin": 2.000499999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 217,
+                "ref_top1_margin": 4.167938390746713
+              },
+              {
+                "dist_top1_margin": 4.6722,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 218,
+                "ref_top1_margin": 0.25512123107910156
+              },
+              {
+                "dist_top1_margin": 1.0869,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 219,
+                "ref_top1_margin": 9.391677848398103
+              },
+              {
+                "dist_top1_margin": 0.5315999999999974,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 220,
+                "ref_top1_margin": 7.348163591464981
+              },
+              {
+                "dist_top1_margin": 1.2289999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 221,
+                "ref_top1_margin": 6.126672837650403
+              },
+              {
+                "dist_top1_margin": 0.15960000000000107,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 222,
+                "ref_top1_margin": 1.6009484231472015
+              },
+              {
+                "dist_top1_margin": 9.508699999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 223,
+                "ref_top1_margin": 4.767102869227529
+              },
+              {
+                "dist_top1_margin": 1.8161999999999985,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 224,
+                "ref_top1_margin": 8.290121538680978
+              },
+              {
+                "dist_top1_margin": 6.6706,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 225,
+                "ref_top1_margin": 9.912651530496078
+              },
+              {
+                "dist_top1_margin": 1.5688999999999993,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 226,
+                "ref_top1_margin": 2.9640751220285892
+              },
+              {
+                "dist_top1_margin": 3.1922999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 227,
+                "ref_top1_margin": 1.3519553542137146
+              },
+              {
+                "dist_top1_margin": 1.8060999999999972,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 228,
+                "ref_top1_margin": 3.9755325242877007
+              },
+              {
+                "dist_top1_margin": 0.16489999999999938,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 229,
+                "ref_top1_margin": 1.2220306396484375
+              },
+              {
+                "dist_top1_margin": 0.7262000000000022,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 230,
+                "ref_top1_margin": 2.251077562570572
+              },
+              {
+                "dist_top1_margin": 1.2840999999999987,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 231,
+                "ref_top1_margin": 1.6485881805419922
+              },
+              {
+                "dist_top1_margin": 6.434200000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 232,
+                "ref_top1_margin": 2.8172129839658737
+              },
+              {
+                "dist_top1_margin": 9.2823,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 233,
+                "ref_top1_margin": 0.9427375793457031
+              },
+              {
+                "dist_top1_margin": 5.2608999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 234,
+                "ref_top1_margin": 2.4214878231287003
+              },
+              {
+                "dist_top1_margin": 5.466799999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 235,
+                "ref_top1_margin": 8.515043444902403
+              },
+              {
+                "dist_top1_margin": 2.200599999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 236,
+                "ref_top1_margin": 0.6132812798023224
+              },
+              {
+                "dist_top1_margin": 1.4315999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 237,
+                "ref_top1_margin": 3.1022891253232956
+              },
+              {
+                "dist_top1_margin": 0.7190000000000012,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 238,
+                "ref_top1_margin": 7.324119700293522
+              },
+              {
+                "dist_top1_margin": 9.442599999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 239,
+                "ref_top1_margin": 0.305700421333313
+              },
+              {
+                "dist_top1_margin": 6.814799999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 240,
+                "ref_top1_margin": 0.9933815896511078
+              },
+              {
+                "dist_top1_margin": 0.4513999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 241,
+                "ref_top1_margin": 2.654213070869446
+              },
+              {
+                "dist_top1_margin": 0.12400000000000233,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 242,
+                "ref_top1_margin": 5.7812425550073385
+              },
+              {
+                "dist_top1_margin": 0.4292999999999978,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 243,
+                "ref_top1_margin": 1.3879318535327911
+              },
+              {
+                "dist_top1_margin": 1.9838999999999984,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 244,
+                "ref_top1_margin": 6.292816965375096
+              },
+              {
+                "dist_top1_margin": 0.7094999999999985,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 245,
+                "ref_top1_margin": 0.30705249309539795
+              },
+              {
+                "dist_top1_margin": 10.906299999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 246,
+                "ref_top1_margin": 3.1062908321619034
+              },
+              {
+                "dist_top1_margin": 0.28829999999999956,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 247,
+                "ref_top1_margin": 7.700603648321703
+              },
+              {
+                "dist_top1_margin": 1.464500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 248,
+                "ref_top1_margin": 1.5732441991567612
+              },
+              {
+                "dist_top1_margin": 2.677299999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 249,
+                "ref_top1_margin": 1.43147474527359
+              },
+              {
+                "dist_top1_margin": 0.933600000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 250,
+                "ref_top1_margin": 3.69665714725852
+              },
+              {
+                "dist_top1_margin": 7.294499999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 251,
+                "ref_top1_margin": 0.6044901311397552
+              },
+              {
+                "dist_top1_margin": 0.015100000000000335,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 252,
+                "ref_top1_margin": 1.4897156208753586
+              },
+              {
+                "dist_top1_margin": 3.5,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 253,
+                "ref_top1_margin": 0.7377204298973083
+              },
+              {
+                "dist_top1_margin": 4.746700000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 254,
+                "ref_top1_margin": 5.721933536231518
+              },
+              {
+                "dist_top1_margin": 8.5017,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 255,
+                "ref_top1_margin": 6.022568003740162
+              }
+            ],
+            "match": false,
+            "matched_prefix_len": 95,
+            "ref_len": 256,
+            "ref_value_field": "logprob",
+            "token_flip_count": 157
+          },
+          "out_reason": null,
+          "ref_sha256": "4013fbc091e78de06c743554e48fec2fbcb997ab1104d51d371d4909f9d272da",
+          "verdict": "DIVERGENT-IN-ENVELOPE-ESCALATED"
+        }
+      },
+      "dist_sha256": "78d9a1a57dbab1f461c19225116d4f7a2448e4ec5f26d43db032a5632dd8ee65",
+      "latency": {
+        "decode_ms": 23700.654,
+        "per_token_ms": 92.581,
+        "prefill_ms": 327.091,
+        "telemetry_events": 510
+      },
+      "name": "p4-longdecode"
+    },
+    "p5-code": {
+      "comparisons": {
+        "A-canary": {
+          "diagnostic_1_4": {
+            "dist_len": 64,
+            "dist_token": 44712,
+            "dist_top5": {
+              "field": "logit",
+              "note": "gap comparable to the reference gap",
+              "rec": {
+                "i": 9,
+                "tok": 44712,
+                "top": [
+                  {
+                    "id": 44712,
+                    "logit": 19.1891
+                  },
+                  {
+                    "id": 5423,
+                    "logit": 19.1359
+                  },
+                  {
+                    "id": 198,
+                    "logit": 18.7952
+                  },
+                  {
+                    "id": 46270,
+                    "logit": 17.1821
+                  },
+                  {
+                    "id": 56074,
+                    "logit": 15.8375
+                  }
+                ]
+              }
+            },
+            "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+            "first_divergent_position": 9,
+            "name": "p5-code",
+            "ref_len": 64,
+            "ref_token": 5423,
+            "ref_top1_margin": 0.09414291381835938,
+            "ref_top5": {
+              "field": "logprob",
+              "note": "top1-vs-runner-up gap == logit gap",
+              "rec": {
+                "i": 9,
+                "tok": 5423,
+                "top": [
+                  {
+                    "id": 5423,
+                    "logprob": -1.07719087600708,
+                    "piece": "Return"
+                  },
+                  {
+                    "id": 44712,
+                    "logprob": -1.1713337898254395,
+                    "piece": "Compute"
+                  },
+                  {
+                    "id": 198,
+                    "logprob": -1.440636157989502,
+                    "piece": "\n"
+                  },
+                  {
+                    "id": 46270,
+                    "logprob": -3.0697808265686035,
+                    "piece": "Calculate"
+                  },
+                  {
+                    "id": 2427,
+                    "logprob": -4.565725803375244,
+                    "piece": "Count"
+                  }
+                ]
+              }
+            },
+            "reference": "A-canary"
+          },
+          "halting_reference": false,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.37041766856908964,
+              "margin_delta_mean": 0.13937966312683298,
+              "margin_delta_n": 9
+            },
+            "dist_len": 64,
+            "dist_value_field": "logit",
+            "envelope": "in",
+            "first_div": {
+              "dist_pick_ref_distance": 0.09414291381835938,
+              "dist_pick_ref_distance_field": "logprob",
+              "dist_pick_ref_rank": 1,
+              "dist_tok": 44712,
+              "dist_top1_margin": 0.05320000000000036,
+              "dist_top1_margin_field": "logit",
+              "pos": 9,
+              "ref_pick_dist_rank": 1,
+              "ref_tok": 5423,
+              "ref_top1_margin": 0.09414291381835938,
+              "ref_top1_margin_field": "logprob"
+            },
+            "flips": [
+              {
+                "dist_top1_margin": 0.3609000000000009,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 18,
+                "ref_top1_margin": 0.19292449951171875
+              },
+              {
+                "dist_top1_margin": 5.209100000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 20,
+                "ref_top1_margin": 1.088769942522049
+              },
+              {
+                "dist_top1_margin": 0.4497,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 21,
+                "ref_top1_margin": 6.0665969455149025
+              },
+              {
+                "dist_top1_margin": 7.345100000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 22,
+                "ref_top1_margin": 0.173980712890625
+              },
+              {
+                "dist_top1_margin": 5.981400000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 23,
+                "ref_top1_margin": 1.2364406883716583
+              },
+              {
+                "dist_top1_margin": 8.133700000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 24,
+                "ref_top1_margin": 0.3704834580421448
+              },
+              {
+                "dist_top1_margin": 7.412599999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 25,
+                "ref_top1_margin": 0.38865476846694946
+              },
+              {
+                "dist_top1_margin": 3.4087999999999994,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 26,
+                "ref_top1_margin": 6.9589117635041475
+              },
+              {
+                "dist_top1_margin": 3.9057999999999993,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 27,
+                "ref_top1_margin": 0.8177223205566406
+              },
+              {
+                "dist_top1_margin": 1.8430999999999997,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 28,
+                "ref_top1_margin": 2.1819572001695633
+              },
+              {
+                "dist_top1_margin": 1.9438999999999993,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 29,
+                "ref_top1_margin": 4.507701790891588
+              },
+              {
+                "dist_top1_margin": 6.121399999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 30,
+                "ref_top1_margin": 0.5185317993164062
+              },
+              {
+                "dist_top1_margin": 7.856999999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 31,
+                "ref_top1_margin": 4.232734877616167
+              },
+              {
+                "dist_top1_margin": 4.2181999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 32,
+                "ref_top1_margin": 4.161277841776609
+              },
+              {
+                "dist_top1_margin": 8.033100000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 33,
+                "ref_top1_margin": 4.654542742297053
+              },
+              {
+                "dist_top1_margin": 5.206800000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 34,
+                "ref_top1_margin": 3.853759655728936
+              },
+              {
+                "dist_top1_margin": 3.5241000000000007,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 35,
+                "ref_top1_margin": 3.896015238016844
+              },
+              {
+                "dist_top1_margin": 6.993399999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 38,
+                "ref_top1_margin": 4.691831641830504
+              },
+              {
+                "dist_top1_margin": 3.078099999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 39,
+                "ref_top1_margin": 2.049188517034054
+              },
+              {
+                "dist_top1_margin": 7.2818000000000005,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 40,
+                "ref_top1_margin": 2.1743316054344177
+              },
+              {
+                "dist_top1_margin": 1.4343000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 41,
+                "ref_top1_margin": 1.9711475521326065
+              },
+              {
+                "dist_top1_margin": 5.060199999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 42,
+                "ref_top1_margin": 4.601924950256944
+              },
+              {
+                "dist_top1_margin": 3.9552000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 43,
+                "ref_top1_margin": 1.6933231353759766
+              },
+              {
+                "dist_top1_margin": 6.163600000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 44,
+                "ref_top1_margin": 7.666648716607597
+              },
+              {
+                "dist_top1_margin": 7.912700000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 45,
+                "ref_top1_margin": 6.202049240004271
+              },
+              {
+                "dist_top1_margin": 6.405800000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 46,
+                "ref_top1_margin": 8.465257753850892
+              },
+              {
+                "dist_top1_margin": 4.6266,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 47,
+                "ref_top1_margin": 8.604216283303685
+              },
+              {
+                "dist_top1_margin": 6.878899999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 48,
+                "ref_top1_margin": 4.775171494111419
+              },
+              {
+                "dist_top1_margin": 9.157800000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 49,
+                "ref_top1_margin": 4.106983138248324
+              },
+              {
+                "dist_top1_margin": 0.9084000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 50,
+                "ref_top1_margin": 1.5567874610424042
+              },
+              {
+                "dist_top1_margin": 0.7189000000000014,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 51,
+                "ref_top1_margin": 2.9348660185933113
+              },
+              {
+                "dist_top1_margin": 0.6612000000000009,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 52,
+                "ref_top1_margin": 7.3634910435648635
+              },
+              {
+                "dist_top1_margin": 1.9238,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 53,
+                "ref_top1_margin": 7.047426090925001
+              },
+              {
+                "dist_top1_margin": 4.598099999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 54,
+                "ref_top1_margin": 6.543968305923045
+              },
+              {
+                "dist_top1_margin": 9.477799999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 55,
+                "ref_top1_margin": 8.823022467084229
+              },
+              {
+                "dist_top1_margin": 2.4324000000000012,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 56,
+                "ref_top1_margin": 6.9563407429959625
+              },
+              {
+                "dist_top1_margin": 0.21749999999999758,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 57,
+                "ref_top1_margin": 6.744256850332022
+              },
+              {
+                "dist_top1_margin": 0.33259999999999934,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 58,
+                "ref_top1_margin": 8.272876394854393
+              },
+              {
+                "dist_top1_margin": 0.6630000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 59,
+                "ref_top1_margin": 7.746397100389004
+              },
+              {
+                "dist_top1_margin": 2.7048999999999985,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 60,
+                "ref_top1_margin": 9.477140176240937
+              },
+              {
+                "dist_top1_margin": 3.1484999999999985,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 61,
+                "ref_top1_margin": 2.142444521188736
+              },
+              {
+                "dist_top1_margin": 2.326900000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 62,
+                "ref_top1_margin": 8.055652191163972
+              },
+              {
+                "dist_top1_margin": 0.8426000000000009,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 63,
+                "ref_top1_margin": 0.4942130446434021
+              }
+            ],
+            "match": false,
+            "matched_prefix_len": 9,
+            "ref_len": 64,
+            "ref_value_field": "logprob",
+            "token_flip_count": 44
+          },
+          "out_reason": null,
+          "ref_sha256": "cf3aba2f51e32f17e8407d0419e0a8bcbe48ac47e375b8bcafe855193506e1c3",
+          "verdict": "DIVERGENT-IN-ENVELOPE-ESCALATED"
+        },
+        "B-samebox": {
+          "halting_reference": true,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.4328015425682068,
+              "margin_delta_mean": 0.11001062563792374,
+              "margin_delta_n": 64
+            },
+            "dist_len": 64,
+            "dist_value_field": "logit",
+            "envelope": "n/a",
+            "first_div": null,
+            "flips": [],
+            "match": true,
+            "matched_prefix_len": null,
+            "ref_len": 64,
+            "ref_value_field": "logprob",
+            "token_flip_count": 0
+          },
+          "out_reason": null,
+          "ref_sha256": "f7f84e7dbd5f5c9a2b18e2900187eae0aded997d3a66fea929e87d327b3e86a3",
+          "verdict": "MATCH"
+        }
+      },
+      "dist_sha256": "f7f84e7dbd5f5c9a2b18e2900187eae0aded997d3a66fea929e87d327b3e86a3",
+      "latency": {
+        "decode_ms": 5612.162,
+        "per_token_ms": 87.69,
+        "prefill_ms": 1619.67,
+        "telemetry_events": 126
+      },
+      "name": "p5-code"
+    },
+    "p6-multilingual": {
+      "comparisons": {
+        "A-canary": {
+          "diagnostic_1_4": {
+            "dist_len": 64,
+            "dist_token": 21566,
+            "dist_top5": {
+              "field": "logit",
+              "note": "gap comparable to the reference gap",
+              "rec": {
+                "i": 19,
+                "tok": 21566,
+                "top": [
+                  {
+                    "id": 21566,
+                    "logit": 21.4828
+                  },
+                  {
+                    "id": 638,
+                    "logit": 21.4362
+                  },
+                  {
+                    "id": 39577,
+                    "logit": 19.9905
+                  },
+                  {
+                    "id": 3611,
+                    "logit": 19.885
+                  },
+                  {
+                    "id": 38523,
+                    "logit": 18.9261
+                  }
+                ]
+              }
+            },
+            "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+            "first_divergent_position": 19,
+            "name": "p6-multilingual",
+            "ref_len": 64,
+            "ref_token": 638,
+            "ref_top1_margin": 0.09863853454589844,
+            "ref_top5": {
+              "field": "logprob",
+              "note": "top1-vs-runner-up gap == logit gap",
+              "rec": {
+                "i": 19,
+                "tok": 638,
+                "top": [
+                  {
+                    "id": 638,
+                    "logprob": -1.0045138597488403,
+                    "piece": " self"
+                  },
+                  {
+                    "id": 21566,
+                    "logprob": -1.1031523942947388,
+                    "piece": " progressive"
+                  },
+                  {
+                    "id": 39577,
+                    "logprob": -2.529496431350708,
+                    "piece": " evolving"
+                  },
+                  {
+                    "id": 3611,
+                    "logprob": -2.8030006885528564,
+                    "piece": " human"
+                  },
+                  {
+                    "id": 38523,
+                    "logprob": -3.499659776687622,
+                    "piece": " cumulative"
+                  }
+                ]
+              }
+            },
+            "reference": "A-canary"
+          },
+          "halting_reference": false,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.4083510801315313,
+              "margin_delta_mean": 0.13840104080150814,
+              "margin_delta_n": 19
+            },
+            "dist_len": 64,
+            "dist_value_field": "logit",
+            "envelope": "in",
+            "first_div": {
+              "dist_pick_ref_distance": 0.09863853454589844,
+              "dist_pick_ref_distance_field": "logprob",
+              "dist_pick_ref_rank": 1,
+              "dist_tok": 21566,
+              "dist_top1_margin": 0.04660000000000153,
+              "dist_top1_margin_field": "logit",
+              "pos": 19,
+              "ref_pick_dist_rank": 1,
+              "ref_tok": 638,
+              "ref_top1_margin": 0.09863853454589844,
+              "ref_top1_margin_field": "logprob"
+            },
+            "flips": [
+              {
+                "dist_top1_margin": 9.7771,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 20,
+                "ref_top1_margin": 9.569900318456348
+              },
+              {
+                "dist_top1_margin": 14.182099999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 21,
+                "ref_top1_margin": 10.642520665758639
+              },
+              {
+                "dist_top1_margin": 3.1342999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 22,
+                "ref_top1_margin": 8.9481587325281
+              },
+              {
+                "dist_top1_margin": 0.12219999999999942,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 23,
+                "ref_top1_margin": 8.47364070994081
+              },
+              {
+                "dist_top1_margin": 8.154799999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 24,
+                "ref_top1_margin": 13.735111355779964
+              },
+              {
+                "dist_top1_margin": 0.5707999999999984,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 25,
+                "ref_top1_margin": 2.0219592452049255
+              },
+              {
+                "dist_top1_margin": 4.281199999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 26,
+                "ref_top1_margin": 0.5649452209472656
+              },
+              {
+                "dist_top1_margin": 1.5283000000000015,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 27,
+                "ref_top1_margin": 8.02241718256846
+              },
+              {
+                "dist_top1_margin": 5.703499999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 28,
+                "ref_top1_margin": 0.6113699972629547
+              },
+              {
+                "dist_top1_margin": 0.0020000000000024443,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 29,
+                "ref_top1_margin": 3.9855955578386784
+              },
+              {
+                "dist_top1_margin": 13.3834,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 30,
+                "ref_top1_margin": 4.733806719072163
+              },
+              {
+                "dist_top1_margin": 7.846799999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 31,
+                "ref_top1_margin": 2.2062015682458878
+              },
+              {
+                "dist_top1_margin": 5.758199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 32,
+                "ref_top1_margin": 6.40952508081682
+              },
+              {
+                "dist_top1_margin": 1.3673000000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 33,
+                "ref_top1_margin": 0.03633880615234375
+              },
+              {
+                "dist_top1_margin": 0.9503999999999984,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 34,
+                "ref_top1_margin": 13.01233243938168
+              },
+              {
+                "dist_top1_margin": 1.361900000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 35,
+                "ref_top1_margin": 7.29952789132949
+              },
+              {
+                "dist_top1_margin": 2.389499999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 36,
+                "ref_top1_margin": 5.822723570279777
+              },
+              {
+                "dist_top1_margin": 0.9776999999999987,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 37,
+                "ref_top1_margin": 1.2552718222141266
+              },
+              {
+                "dist_top1_margin": 1.1835000000000022,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 38,
+                "ref_top1_margin": 1.2279910445213318
+              },
+              {
+                "dist_top1_margin": 14.7398,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 39,
+                "ref_top1_margin": 1.258991152048111
+              },
+              {
+                "dist_top1_margin": 1.485599999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 40,
+                "ref_top1_margin": 1.734888032078743
+              },
+              {
+                "dist_top1_margin": 4.772099999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 41,
+                "ref_top1_margin": 1.1196117103099823
+              },
+              {
+                "dist_top1_margin": 7.137300000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 42,
+                "ref_top1_margin": 1.490871325135231
+              },
+              {
+                "dist_top1_margin": 0.14610000000000056,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 43,
+                "ref_top1_margin": 14.827793598174026
+              },
+              {
+                "dist_top1_margin": 1.4215000000000018,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 44,
+                "ref_top1_margin": 1.4939155578613281
+              },
+              {
+                "dist_top1_margin": 0.7027999999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 45,
+                "ref_top1_margin": 4.461568983271718
+              },
+              {
+                "dist_top1_margin": 0.3722999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 46,
+                "ref_top1_margin": 7.552037914050743
+              },
+              {
+                "dist_top1_margin": 0.9578999999999986,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 47,
+                "ref_top1_margin": 0.6339588165283203
+              },
+              {
+                "dist_top1_margin": 1.7698999999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 48,
+                "ref_top1_margin": 12.970029711645111
+              },
+              {
+                "dist_top1_margin": 4.112099999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 49,
+                "ref_top1_margin": 1.3449973464012146
+              },
+              {
+                "dist_top1_margin": 2.8901000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 50,
+                "ref_top1_margin": 1.5355339348316193
+              },
+              {
+                "dist_top1_margin": 2.9541000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 51,
+                "ref_top1_margin": 1.7775936275720596
+              },
+              {
+                "dist_top1_margin": 4.6248000000000005,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 52,
+                "ref_top1_margin": 3.207828626036644
+              },
+              {
+                "dist_top1_margin": 12.237400000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 53,
+                "ref_top1_margin": 3.846916150301695
+              },
+              {
+                "dist_top1_margin": 1.5767999999999986,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 54,
+                "ref_top1_margin": 0.4632949233055115
+              },
+              {
+                "dist_top1_margin": 9.0211,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 55,
+                "ref_top1_margin": 4.634700649417937
+              },
+              {
+                "dist_top1_margin": 2.849899999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 56,
+                "ref_top1_margin": 0.07141876220703125
+              },
+              {
+                "dist_top1_margin": 3.277799999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 57,
+                "ref_top1_margin": 2.737520158290863
+              },
+              {
+                "dist_top1_margin": 4.0135000000000005,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 58,
+                "ref_top1_margin": 4.311933418735862
+              },
+              {
+                "dist_top1_margin": 4.1843,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 59,
+                "ref_top1_margin": 7.883115750853904
+              },
+              {
+                "dist_top1_margin": 3.2367000000000026,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 60,
+                "ref_top1_margin": 3.786863338202238
+              },
+              {
+                "dist_top1_margin": 1.3336000000000006,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 61,
+                "ref_top1_margin": 2.3672561794519424
+              },
+              {
+                "dist_top1_margin": 9.0958,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 62,
+                "ref_top1_margin": 1.770462155342102
+              },
+              {
+                "dist_top1_margin": 0.8812999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 63,
+                "ref_top1_margin": 0.8679275512695312
+              }
+            ],
+            "match": false,
+            "matched_prefix_len": 19,
+            "ref_len": 64,
+            "ref_value_field": "logprob",
+            "token_flip_count": 45
+          },
+          "out_reason": null,
+          "ref_sha256": "0413394cc683e278ad7e531004f2fc65ee700c511847c6ee28b42ad1f674ffae",
+          "verdict": "DIVERGENT-IN-ENVELOPE-ESCALATED"
+        },
+        "B-samebox": {
+          "diagnostic_1_4": {
+            "dist_len": 64,
+            "dist_token": 21566,
+            "dist_top5": {
+              "field": "logit",
+              "note": "gap comparable to the reference gap",
+              "rec": {
+                "i": 19,
+                "tok": 21566,
+                "top": [
+                  {
+                    "id": 21566,
+                    "logit": 21.4828
+                  },
+                  {
+                    "id": 638,
+                    "logit": 21.4362
+                  },
+                  {
+                    "id": 39577,
+                    "logit": 19.9905
+                  },
+                  {
+                    "id": 3611,
+                    "logit": 19.885
+                  },
+                  {
+                    "id": 38523,
+                    "logit": 18.9261
+                  }
+                ]
+              }
+            },
+            "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+            "first_divergent_position": 19,
+            "name": "p6-multilingual",
+            "ref_len": 64,
+            "ref_token": 638,
+            "ref_top1_margin": 0.23915106058120728,
+            "ref_top5": {
+              "field": "logprob",
+              "note": "top1-vs-runner-up gap == logit gap",
+              "rec": {
+                "i": 19,
+                "tok": 638,
+                "top": [
+                  {
+                    "id": 638,
+                    "logprob": -0.8862219452857971,
+                    "piece": " self"
+                  },
+                  {
+                    "id": 21566,
+                    "logprob": -1.1253730058670044,
+                    "piece": " progressive"
+                  },
+                  {
+                    "id": 39577,
+                    "logprob": -2.503361701965332,
+                    "piece": " evolving"
+                  },
+                  {
+                    "id": 3611,
+                    "logprob": -3.1501359939575195,
+                    "piece": " human"
+                  },
+                  {
+                    "id": 38523,
+                    "logprob": -3.543057441711426,
+                    "piece": " cumulative"
+                  }
+                ]
+              }
+            },
+            "reference": "B-samebox"
+          },
+          "halting_reference": true,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.7377652613236929,
+              "margin_delta_mean": 0.19263673731144967,
+              "margin_delta_n": 19
+            },
+            "dist_len": 64,
+            "dist_value_field": "logit",
+            "envelope": "in",
+            "first_div": {
+              "dist_pick_ref_distance": 0.23915106058120728,
+              "dist_pick_ref_distance_field": "logprob",
+              "dist_pick_ref_rank": 1,
+              "dist_tok": 21566,
+              "dist_top1_margin": 0.04660000000000153,
+              "dist_top1_margin_field": "logit",
+              "pos": 19,
+              "ref_pick_dist_rank": 1,
+              "ref_tok": 638,
+              "ref_top1_margin": 0.23915106058120728,
+              "ref_top1_margin_field": "logprob"
+            },
+            "flips": [
+              {
+                "dist_top1_margin": 9.7771,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 20,
+                "ref_top1_margin": 9.817180622194428
+              },
+              {
+                "dist_top1_margin": 14.182099999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 21,
+                "ref_top1_margin": 10.537798284873134
+              },
+              {
+                "dist_top1_margin": 3.1342999999999996,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 22,
+                "ref_top1_margin": 9.353883739517187
+              },
+              {
+                "dist_top1_margin": 0.12219999999999942,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 23,
+                "ref_top1_margin": 8.600761210458586
+              },
+              {
+                "dist_top1_margin": 8.154799999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 24,
+                "ref_top1_margin": 13.659900546071867
+              },
+              {
+                "dist_top1_margin": 0.5707999999999984,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 25,
+                "ref_top1_margin": 2.2334803864359856
+              },
+              {
+                "dist_top1_margin": 4.281199999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 26,
+                "ref_top1_margin": 0.523740828037262
+              },
+              {
+                "dist_top1_margin": 1.5283000000000015,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 27,
+                "ref_top1_margin": 8.144508044817485
+              },
+              {
+                "dist_top1_margin": 5.703499999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 28,
+                "ref_top1_margin": 0.48539555072784424
+              },
+              {
+                "dist_top1_margin": 0.0020000000000024443,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 29,
+                "ref_top1_margin": 3.974664591252804
+              },
+              {
+                "dist_top1_margin": 13.3834,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 30,
+                "ref_top1_margin": 4.572637454606593
+              },
+              {
+                "dist_top1_margin": 7.846799999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 31,
+                "ref_top1_margin": 2.198000058531761
+              },
+              {
+                "dist_top1_margin": 5.758199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 32,
+                "ref_top1_margin": 6.035327926743776
+              },
+              {
+                "dist_top1_margin": 1.3673000000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 33,
+                "ref_top1_margin": 0.08944511413574219
+              },
+              {
+                "dist_top1_margin": 0.9503999999999984,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 34,
+                "ref_top1_margin": 13.335036873785612
+              },
+              {
+                "dist_top1_margin": 1.361900000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 35,
+                "ref_top1_margin": 7.302557237446308
+              },
+              {
+                "dist_top1_margin": 2.389499999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 36,
+                "ref_top1_margin": 5.761312510818243
+              },
+              {
+                "dist_top1_margin": 0.9776999999999987,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 37,
+                "ref_top1_margin": 1.72710420191288
+              },
+              {
+                "dist_top1_margin": 1.1835000000000022,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 38,
+                "ref_top1_margin": 1.3453978896141052
+              },
+              {
+                "dist_top1_margin": 14.7398,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 39,
+                "ref_top1_margin": 1.6556472778320312
+              },
+              {
+                "dist_top1_margin": 1.485599999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 40,
+                "ref_top1_margin": 1.9146898686885834
+              },
+              {
+                "dist_top1_margin": 4.772099999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 41,
+                "ref_top1_margin": 0.78387251496315
+              },
+              {
+                "dist_top1_margin": 7.137300000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 42,
+                "ref_top1_margin": 1.1295223236083984
+              },
+              {
+                "dist_top1_margin": 0.14610000000000056,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 43,
+                "ref_top1_margin": 14.308411836620735
+              },
+              {
+                "dist_top1_margin": 1.4215000000000018,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 44,
+                "ref_top1_margin": 1.487951248884201
+              },
+              {
+                "dist_top1_margin": 0.7027999999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 45,
+                "ref_top1_margin": 4.15630741789937
+              },
+              {
+                "dist_top1_margin": 0.3722999999999992,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 46,
+                "ref_top1_margin": 7.5926877034362406
+              },
+              {
+                "dist_top1_margin": 0.9578999999999986,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 47,
+                "ref_top1_margin": 0.5879974365234375
+              },
+              {
+                "dist_top1_margin": 1.7698999999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 48,
+                "ref_top1_margin": 12.92080891124806
+              },
+              {
+                "dist_top1_margin": 4.112099999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 49,
+                "ref_top1_margin": 1.256849229335785
+              },
+              {
+                "dist_top1_margin": 2.8901000000000003,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 50,
+                "ref_top1_margin": 1.5266075879335403
+              },
+              {
+                "dist_top1_margin": 2.9541000000000004,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 51,
+                "ref_top1_margin": 2.4782677367329597
+              },
+              {
+                "dist_top1_margin": 4.6248000000000005,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 52,
+                "ref_top1_margin": 3.4508971199393272
+              },
+              {
+                "dist_top1_margin": 12.237400000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 53,
+                "ref_top1_margin": 4.2015724722296
+              },
+              {
+                "dist_top1_margin": 1.5767999999999986,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 54,
+                "ref_top1_margin": 0.4910297393798828
+              },
+              {
+                "dist_top1_margin": 9.0211,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 55,
+                "ref_top1_margin": 4.789198004640639
+              },
+              {
+                "dist_top1_margin": 2.849899999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 56,
+                "ref_top1_margin": 0.12407684326171875
+              },
+              {
+                "dist_top1_margin": 3.277799999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 57,
+                "ref_top1_margin": 2.8126869574189186
+              },
+              {
+                "dist_top1_margin": 4.0135000000000005,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 58,
+                "ref_top1_margin": 4.164077665656805
+              },
+              {
+                "dist_top1_margin": 4.1843,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 59,
+                "ref_top1_margin": 8.012846410449129
+              },
+              {
+                "dist_top1_margin": 3.2367000000000026,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 60,
+                "ref_top1_margin": 3.4511508233845234
+              },
+              {
+                "dist_top1_margin": 1.3336000000000006,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 61,
+                "ref_top1_margin": 2.3301239907741547
+              },
+              {
+                "dist_top1_margin": 9.0958,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 62,
+                "ref_top1_margin": 2.072267532348633
+              },
+              {
+                "dist_top1_margin": 0.8812999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 63,
+                "ref_top1_margin": 0.9230594336986542
+              }
+            ],
+            "match": false,
+            "matched_prefix_len": 19,
+            "ref_len": 64,
+            "ref_value_field": "logprob",
+            "token_flip_count": 45
+          },
+          "out_reason": null,
+          "ref_sha256": "0413394cc683e278ad7e531004f2fc65ee700c511847c6ee28b42ad1f674ffae",
+          "verdict": "DIVERGENT-IN-ENVELOPE-ESCALATED"
+        }
+      },
+      "dist_sha256": "a3fa385f59b73537a216250932b8a0acc94a662d0b1ba735ae74fb6f2529f990",
+      "latency": {
+        "decode_ms": 5898.475,
+        "per_token_ms": 92.164,
+        "prefill_ms": 725.859,
+        "telemetry_events": 126
+      },
+      "name": "p6-multilingual"
+    },
+    "p7-repeat": {
+      "comparisons": {
+        "A-canary": {
+          "halting_reference": false,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.28492376933395924,
+              "margin_delta_mean": 0.1015707025988028,
+              "margin_delta_n": 32
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "n/a",
+            "first_div": null,
+            "flips": [],
+            "match": true,
+            "matched_prefix_len": null,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 0
+          },
+          "out_reason": null,
+          "ref_sha256": "321c6cb9191e9fa36e71295f065a2b5991b48a0ba1d28d230823e5803aa5876b",
+          "verdict": "MATCH"
+        },
+        "B-samebox": {
+          "halting_reference": true,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 7.431928813517175e-05,
+              "margin_delta_mean": 2.883974942397005e-05,
+              "margin_delta_n": 32
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "n/a",
+            "first_div": null,
+            "flips": [],
+            "match": true,
+            "matched_prefix_len": null,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 0
+          },
+          "out_reason": null,
+          "ref_sha256": "321c6cb9191e9fa36e71295f065a2b5991b48a0ba1d28d230823e5803aa5876b",
+          "verdict": "MATCH"
+        }
+      },
+      "dist_sha256": "321c6cb9191e9fa36e71295f065a2b5991b48a0ba1d28d230823e5803aa5876b",
+      "latency": {
+        "decode_ms": 2711.885,
+        "per_token_ms": 84.746,
+        "prefill_ms": 262.838,
+        "telemetry_events": 62
+      },
+      "name": "p7-repeat"
+    },
+    "p8-bos": {
+      "comparisons": {
+        "A-canary": {
+          "diagnostic_1_4": {
+            "dist_len": 32,
+            "dist_token": 2610,
+            "dist_top5": {
+              "field": "logit",
+              "note": "gap comparable to the reference gap",
+              "rec": {
+                "i": 2,
+                "tok": 2610,
+                "top": [
+                  {
+                    "id": 2610,
+                    "logit": 17.9587
+                  },
+                  {
+                    "id": 29438,
+                    "logit": 17.8637
+                  },
+                  {
+                    "id": 19214,
+                    "logit": 16.9154
+                  },
+                  {
+                    "id": 3102,
+                    "logit": 16.6383
+                  },
+                  {
+                    "id": 8053,
+                    "logit": 16.6358
+                  }
+                ]
+              }
+            },
+            "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+            "first_divergent_position": 2,
+            "name": "p8-bos",
+            "ref_len": 32,
+            "ref_token": 29438,
+            "ref_top1_margin": 0.10396957397460938,
+            "ref_top5": {
+              "field": "logprob",
+              "note": "top1-vs-runner-up gap == logit gap",
+              "rec": {
+                "i": 2,
+                "tok": 29438,
+                "top": [
+                  {
+                    "id": 29438,
+                    "logprob": -1.7704071998596191,
+                    "piece": " viable"
+                  },
+                  {
+                    "id": 2610,
+                    "logprob": -1.8743767738342285,
+                    "piece": " valid"
+                  },
+                  {
+                    "id": 19214,
+                    "logprob": -2.677563190460205,
+                    "piece": " logical"
+                  },
+                  {
+                    "id": 1560,
+                    "logprob": -3.0669827461242676,
+                    "piece": " way"
+                  },
+                  {
+                    "id": 8053,
+                    "logprob": -3.0881714820861816,
+                    "piece": " appropriate"
+                  }
+                ]
+              }
+            },
+            "reference": "A-canary"
+          },
+          "halting_reference": false,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 0.19021967773437432,
+              "margin_delta_mean": 0.09975775527954056,
+              "margin_delta_n": 2
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "in",
+            "first_div": {
+              "dist_pick_ref_distance": 0.10396957397460938,
+              "dist_pick_ref_distance_field": "logprob",
+              "dist_pick_ref_rank": 1,
+              "dist_tok": 2610,
+              "dist_top1_margin": 0.09499999999999886,
+              "dist_top1_margin_field": "logit",
+              "pos": 2,
+              "ref_pick_dist_rank": 1,
+              "ref_tok": 29438,
+              "ref_top1_margin": 0.10396957397460938,
+              "ref_top1_margin_field": "logprob"
+            },
+            "flips": [
+              {
+                "dist_top1_margin": 0.17920000000000158,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 3,
+                "ref_top1_margin": 1.1504020690917969
+              },
+              {
+                "dist_top1_margin": 0.20860000000000056,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 6,
+                "ref_top1_margin": 0.5801088809967041
+              },
+              {
+                "dist_top1_margin": 2.6936,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 8,
+                "ref_top1_margin": 0.1659795045852661
+              },
+              {
+                "dist_top1_margin": 2.3348000000000013,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 9,
+                "ref_top1_margin": 7.268694064579904
+              },
+              {
+                "dist_top1_margin": 1.5677999999999983,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 10,
+                "ref_top1_margin": 3.682777412235737
+              },
+              {
+                "dist_top1_margin": 4.528500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 11,
+                "ref_top1_margin": 0.6258314847946167
+              },
+              {
+                "dist_top1_margin": 1.6606999999999985,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 12,
+                "ref_top1_margin": 0.09234046936035156
+              },
+              {
+                "dist_top1_margin": 2.418199999999999,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 13,
+                "ref_top1_margin": 1.1925315856933594
+              },
+              {
+                "dist_top1_margin": 0.1515999999999984,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 14,
+                "ref_top1_margin": 1.8020954728126526
+              },
+              {
+                "dist_top1_margin": 0.6345999999999989,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 15,
+                "ref_top1_margin": 1.2146072089672089
+              },
+              {
+                "dist_top1_margin": 0.36510000000000176,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 16,
+                "ref_top1_margin": 0.3695067763328552
+              },
+              {
+                "dist_top1_margin": 3.923300000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 17,
+                "ref_top1_margin": 5.580055298283696
+              },
+              {
+                "dist_top1_margin": 1.2378999999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 18,
+                "ref_top1_margin": 0.6553688049316406
+              },
+              {
+                "dist_top1_margin": 0.28249999999999886,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 20,
+                "ref_top1_margin": 0.3691977858543396
+              },
+              {
+                "dist_top1_margin": 1.0206000000000017,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 21,
+                "ref_top1_margin": 2.8092078790068626
+              },
+              {
+                "dist_top1_margin": 1.857599999999998,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 22,
+                "ref_top1_margin": 1.6946638822555542
+              },
+              {
+                "dist_top1_margin": 4.1556999999999995,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 23,
+                "ref_top1_margin": 0.08758354187011719
+              },
+              {
+                "dist_top1_margin": 3.0932999999999993,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 24,
+                "ref_top1_margin": 0.15603262186050415
+              },
+              {
+                "dist_top1_margin": 1.2247999999999983,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 25,
+                "ref_top1_margin": 0.21139347553253174
+              },
+              {
+                "dist_top1_margin": 0.6024999999999991,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 26,
+                "ref_top1_margin": 9.174156344786752
+              },
+              {
+                "dist_top1_margin": 11.600000000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 27,
+                "ref_top1_margin": 1.1309013068675995
+              },
+              {
+                "dist_top1_margin": 4.967500000000001,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 28,
+                "ref_top1_margin": 0.05668437480926514
+              },
+              {
+                "dist_top1_margin": 2.569200000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 29,
+                "ref_top1_margin": 3.910936363041401
+              },
+              {
+                "dist_top1_margin": 0.04929999999999879,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 30,
+                "ref_top1_margin": 2.0911387130618095
+              },
+              {
+                "dist_top1_margin": 1.0746000000000002,
+                "label": "post-divergence, contexts differ \u2014 descriptive only",
+                "pos": 31,
+                "ref_top1_margin": 2.354713447391987
+              }
+            ],
+            "match": false,
+            "matched_prefix_len": 2,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 26
+          },
+          "out_reason": null,
+          "ref_sha256": "d38d20554e2e89624a2914e54cbbab844af66677763a1783f30b640d5f648611",
+          "verdict": "DIVERGENT-IN-ENVELOPE-ESCALATED"
+        },
+        "B-samebox": {
+          "halting_reference": true,
+          "halts_sequence": false,
+          "metrics": {
+            "agree_region": {
+              "logprob_delta_note": "null: cross-field (logit vs logprob) \u2014 absolute chosen-token deltas are not comparable",
+              "margin_delta_max": 8.942565917990919e-05,
+              "margin_delta_mean": 4.01509699103908e-05,
+              "margin_delta_n": 32
+            },
+            "dist_len": 32,
+            "dist_value_field": "logit",
+            "envelope": "n/a",
+            "first_div": null,
+            "flips": [],
+            "match": true,
+            "matched_prefix_len": null,
+            "ref_len": 32,
+            "ref_value_field": "logprob",
+            "token_flip_count": 0
+          },
+          "out_reason": null,
+          "ref_sha256": "fc9d6a424d2dcc57f781aadeedf6501304fba0083851cb98b0a1dbff3360eea0",
+          "verdict": "MATCH"
+        }
+      },
+      "dist_sha256": "fc9d6a424d2dcc57f781aadeedf6501304fba0083851cb98b0a1dbff3360eea0",
+      "latency": {
+        "decode_ms": 2704.102,
+        "per_token_ms": 84.503,
+        "prefill_ms": 84.293,
+        "telemetry_events": 62
+      },
+      "name": "p8-bos"
+    }
+  },
+  "sequence_halt_triggered": false,
+  "supplement_used": true,
+  "worker_locality": "same-cpu"
+}

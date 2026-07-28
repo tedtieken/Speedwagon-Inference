@@ -1,0 +1,8 @@
+cell	column	realization	pp512_tok_s	pp512_sd	tg32_tok_s	tg32_sd	n	vram_mib	capture
+H2	a_speedwagon	all-RAM IPC prefault	49.0632	0.6995	9.7309	0.2797	5	~8400_head	all_resident
+H2	c_stock_notier	stock --n-cpu-moe 60	34.9315	0.0666	21.4838	0.0636	5	~8400	0
+H2	b_rpc	distributed -ot+RPC	NA	NA	NA	NA	0	NA	topology_not_possible_single_box
+H2cplus	stock_freepeak	stock --n-cpu-moe 44 (16 layers GPU)	44.1361	0.1540	25.5715	0.1945	5	69505	~27pct_wholelayer
+H3	a_speedwagon_expertid	9600 experts by-ID in VRAM	61.2898	0.4256	10.4917	0.1298	5	73138176000B	~80pct_design_insample
+H3	b_stock_wholelayer	= H2cplus N=44	44.1361	0.1540	25.5715	0.1945	5	69505	~27pct
+H3	c_stock_notier	= H2c N=60	34.9315	0.0666	21.4838	0.0636	5	~8400	0

@@ -1,0 +1,1946 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 81f23d7e7..602856198 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -280,3 +280,135 @@ configure_file(cmake/llama.pc.in
+ 
+ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/llama.pc"
+         DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
++
++# ============================================================================
++# Speedwagon v0 seam/ghost hook (todo-1 scaffolding; widened in todo-7 / T5).
++#
++# The ONLY CMake change this fork branch (ff/v0) makes to upstream b9867, plus
++# guarded call sites in tools/cli/main.cpp (todo-1) and the libllama loader TUs
++# (todo-7: src/llama-model-loader.{h,cpp}, src/llama-model.cpp). Everything is
++# gated on LLAMA_SPEEDWAGON (default OFF): a flag-off configure/build is
++# byte-honest stock llama.cpp — no FF sources, no ZeroMQ, no compile-definition
++# threaded anywhere. FF C++ sources live OUTSIDE this fork tree, in the
++# ffseam-tracked cpp/ff/ directory, so the fork diff stays minimal and auditable
++# via cpp/fork-patches/ff-fork.patch. See ffseam IMPLEMENTATION_DECISIONS.md
++# D-002 (attachment) / D-004 (ZeroMQ) / D-036 (flag widening).
++#
++# Widening (todo-7 rider 1): the ghost loader patch lives in libllama TUs, so the
++# LLAMA_SPEEDWAGON definition + the zmq-FREE ff_ghost library thread into the
++# `llama` target. ZeroMQ (ff_core) stays EXECUTABLE-side (llama-cli only) — the
++# loader needs none; T8 revisits when the Dispatcher lands. The todo-1 silent
++# `if (TARGET llama-cli)` no-op is replaced by a loud FATAL_ERROR guard.
++# ============================================================================
++option(LLAMA_SPEEDWAGON "frankenfence: enable FF seam/ghost patches (flag-on links ff_ghost into libllama; ff_core+ZeroMQ into llama-cli)" OFF)
++if (LLAMA_SPEEDWAGON)
++    message(STATUS "Speedwagon: LLAMA_SPEEDWAGON=ON — adding ff_ghost (libllama) + ff_core/ZeroMQ (llama-cli)")
++    # Ensure ctest is enabled so the FF tests register even when LLAMA_BUILD_TESTS=OFF.
++    enable_testing()
++    # ff_ghost (zmq-free) + ff_core (+ FetchContent static libzmq/cppzmq) live in
++    # ffseam's cpp/ff/. add_subdirectory is at the END of the root CMake so every
++    # upstream target (llama, llama-cli, ggml) already exists.
++    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../ff ff_frankenfence)
++
++    # Loud failure replaces the todo-1 silent no-op (todo-1 review-1 Notes #4):
++    # a missing expected target means the b9867 hook point moved — fail, don't skip.
++    foreach(_ff_tgt llama llama-cli)
++        if (NOT TARGET ${_ff_tgt})
++            message(FATAL_ERROR "Speedwagon: expected target '${_ff_tgt}' not found at the b9867 hook point")
++        endif()
++    endforeach()
++
++    # libllama: the guarded loader patch. PRIVATE define is sufficient — guarded
++    # code lives in libllama TUs and no header adds guarded state (ghost state is
++    # out-of-band, hld D2). ff_ghost is zmq-free.
++    target_compile_definitions(llama PRIVATE LLAMA_SPEEDWAGON)
++    # ff_ghost (loader, todo-7) + ff_seam (Seam patch points, todo-8) — both zmq-free,
++    # linked PRIVATE into libllama beside each other (same D-036 (flag widening) /
++    # D-037 (ff_ghost placement) boundary).
++    target_link_libraries(llama PRIVATE ff_ghost ff_seam)
++
++    # ggml-base carries NO Speedwagon define: under SI-006 Option-B (human ruling
++    # 2026-07-04, human-5), ff-split emits contiguous VIRTUAL ghost offsets that
++    # pass stock gguf_init_from_file natively, so the guarded gguf.cpp relaxation is
++    # reverted and ggml-base is byte-honest stock in BOTH flag states (no ggml edit
++    # at all). See ffseam IMPLEMENTATION_DECISIONS.md
++    # D-043 (guarded gguf offset-contiguity relaxation) and
++    # D-047 (out-of-band ghost-context ownership).
++
++    # llama-cli: the guarded main.cpp block; ZeroMQ stays exec-side (ff_core).
++    target_compile_definitions(llama-cli PRIVATE LLAMA_SPEEDWAGON)
++    target_link_libraries(llama-cli PRIVATE ff_core)
++
++    # ============================================================================
++    # _ff_llama-cli — the seam-enabled interactive frontend (todo-2-32, D-277 (ff run naming) / D-278 (reusable ff_provision unit)).
++    #
++    # A SEPARATE executable (NOT the stock `llama-cli`): the leading underscore marks it
++    # internal/not-meant-to-be-invoked-directly and `ff_llama` marks it as OUR fork — the
++    # user-facing entry point is the `ff run` wrapper, which provisions (checks prereqs,
++    # brings up/verifies the swarm, pushes the plan) and THEN invokes this binary, so a
++    # missing-worker condition fails under OUR name with a clean ff-side diagnostic rather
++    # than a raw llama-cli crash (D-277 (ff run naming)). Reuses the SAME cli.cpp interactive loop as the
++    # stock CLI, but compiled WITH LLAMA_SPEEDWAGON so its guarded FF provisioning hook is
++    # live, and linked against ff_core + ff_provision (executable-side ZeroMQ; libllama stays
++    # ZeroMQ-free). The stock `llama-cli` above compiles cli.cpp WITHOUT the define (via
++    # llama-cli-impl) and stays byte-honest stock.
++    if (TARGET server-context AND TARGET ff_provision)
++        add_executable(_ff_llama-cli tools/cli/main.cpp tools/cli/cli.cpp)
++        target_compile_definitions(_ff_llama-cli PRIVATE LLAMA_SPEEDWAGON)
++        target_include_directories(_ff_llama-cli PRIVATE
++            ${CMAKE_CURRENT_SOURCE_DIR}/tools/cli
++            ${CMAKE_CURRENT_SOURCE_DIR}/tools/server)
++        target_link_libraries(_ff_llama-cli PRIVATE server-context llama-common ff_core ff_provision)
++        target_compile_features(_ff_llama-cli PRIVATE cxx_std_17)
++    else()
++        message(FATAL_ERROR "Speedwagon: _ff_llama-cli needs targets 'server-context' + 'ff_provision'")
++    endif()
++
++    # ============================================================================
++    # _ff_llama-server — the seam-enabled SERVER frontend (todo-2-32 STEP 2, D-278 (reusable ff_provision unit)).
++    #
++    # A SEPARATE executable (NOT the stock `llama-server`): same underscore/ff_llama naming law
++    # as _ff_llama-cli — the user-facing entry is the `ff chat` (branded web chat, :8985) /
++    # `ff serve` (OpenAI /v1 API, :8967) wrapper, which provisions (prereqs gate + plan push)
++    # and THEN invokes this binary, so a missing-worker condition fails under OUR name with a
++    # clean ff-side diagnostic rather than a raw llama-server crash (D-277 (ff run naming)). Reuses the SAME
++    # server sources as the stock `llama-server-impl`, but compiled WITH LLAMA_SPEEDWAGON so
++    # the guarded FF provisioning hook in server.cpp is live, and linked against ff_core +
++    # ff_provision (executable-side ZeroMQ; libllama stays ZeroMQ-free). The stock
++    # `llama-server` compiles these same sources WITHOUT the define (via llama-server-impl) and
++    # stays byte-honest stock. Links the `llama-ui` TARGET (same as stock `llama-server`,
++    # tools/server/CMakeLists.txt), which propagates its PUBLIC include dir for the generated
++    # ui.h and orders the `llama-ui-assets` step before this target compiles server-http.cpp.
++    #
++    # UI assets (todo-2-43f, shape (c) "eliminate"): FF builds pin LLAMA_BUILD_UI=OFF and
++    # LLAMA_USE_PREBUILT_UI=OFF (cmake/portable-x86-64-v2.cmake), so `llama-ui-assets` provisions
++    # OFFLINE and DETERMINISTICALLY -- no npm, no Hugging Face fetch. ui-assets.cmake reaches its
++    # fallback with no dist/, so llama-ui-embed emits an EMPTY asset table and NO
++    # LLAMA_UI_HAS_ASSETS define (exit 0). Every embedded-asset code path in the server is
++    # #if defined(LLAMA_UI_HAS_ASSETS)-guarded, so the server compiles and links cleanly with no
++    # assets; `ff chat` serves its branded Speedwagon UI via --path and `ff serve` runs
++    # --no-webui, so no user-facing surface needs an embedded upstream asset (a browser that hits
++    # the server during model load gets a JSON 503 instead of the embedded loading.html page).
++    # Depending on the `llama-ui` target is therefore network-free and deterministic; the old
++    # by-path/EXISTS-gate/SKIP two-configure hack is gone. The upstream embedded UI is one env
++    # var away for anyone who wants it: configure with -DLLAMA_BUILD_UI=ON -DHF_UI_VERSION=b9867
++    # (expected dist.tar.gz sha256 aa184a439c1a3610fa282b698ebe1d9c6c42775e81d7dafdc5a9482374206186;
++    # note upstream's own checksum is self-referential to the bucket sidecar).
++    if (TARGET server-context AND TARGET ff_provision)
++        add_executable(_ff_llama-server
++            tools/server/main.cpp
++            tools/server/server.cpp
++            tools/server/server-http.cpp
++            tools/server/server-models.cpp)
++        target_compile_definitions(_ff_llama-server PRIVATE LLAMA_SPEEDWAGON)
++        target_include_directories(_ff_llama-server PRIVATE
++            ${CMAKE_CURRENT_SOURCE_DIR}/tools/server
++            ${CMAKE_CURRENT_SOURCE_DIR}/tools/mtmd
++            ${CMAKE_CURRENT_SOURCE_DIR})
++        target_link_libraries(_ff_llama-server PRIVATE
++            server-context llama-ui cpp-httplib llama-common ff_core ff_provision)
++        target_compile_features(_ff_llama-server PRIVATE cxx_std_17)
++    else()
++        message(FATAL_ERROR "Speedwagon: _ff_llama-server needs targets 'server-context' + 'ff_provision'")
++    endif()
++endif()
+diff --git a/scripts/ui-assets.cmake b/scripts/ui-assets.cmake
+index 349fa9bf8..cc374f324 100644
+--- a/scripts/ui-assets.cmake
++++ b/scripts/ui-assets.cmake
+@@ -286,6 +286,30 @@ function(emit_files dist_dir)
+     endif()
+ endfunction()
+ 
++# ---------------------------------------------------------------------------
++# 0. Speedwagon determinism guard — D-332 (todo-2-43f gap-fix flags-OFF empty table).
++#    When NEITHER UI provisioning mechanism is enabled -- BUILD_UI=OFF *and*
++#    HF_ENABLED=OFF (i.e. LLAMA_BUILD_UI=OFF / LLAMA_USE_PREBUILT_UI=OFF, the
++#    Speedwagon release default forced by cmake/portable-x86-64-v2.cmake) --
++#    the intended embedded-asset set is EMPTY. Emit an empty asset table
++#    WITHOUT consuming any source-tree (`SRC_DIST_DIR`, Priority 1) or stale
++#    in-build (`DIST_DIR`, the Priority-4 fallback) dist/. This makes a
++#    flags-OFF configure byte-deterministic regardless of ambient cache state
++#    -- a hand-carried tools/ui/dist, a reused build dir's dist.tar.gz /
++#    .ui-stamp / extracted dist/, etc. -- closing the gap where the old
++#    "reaches its no-dist fallback" reasoning of
++#    D-330 (todo-2-43f eliminate prebuilt-UI dependency) held only when no dist
++#    happened to be present. The upstream embedded UI stays a one-line opt-in:
++#    reconfigure with -DLLAMA_BUILD_UI=ON (Priority 1/2/3 then apply as before).
++#    Emitting via a guaranteed-nonexistent sentinel dir means llama-ui-embed
++#    runs with no asset_dir -> n_assets=0 -> no LLAMA_UI_HAS_ASSETS define.
++# ---------------------------------------------------------------------------
++if(NOT BUILD_UI AND NOT HF_ENABLED)
++    message(STATUS "UI: provisioning disabled (BUILD_UI=OFF, prebuilt=OFF) - emitting empty asset table (no dist consumed)")
++    emit_files("${UI_BINARY_DIR}/__ff_ui_disabled_no_dist__")
++    return()
++endif()
++
+ # ---------------------------------------------------------------------------
+ # 1. Priority 1: pre-built assets supplied in tools/ui/dist
+ # ---------------------------------------------------------------------------
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 320784c3a..acfa92507 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -19,6 +19,7 @@ add_library(llama
+             llama-cparams.cpp
+             llama-grammar.cpp
+             llama-graph.cpp
++            llama-graph-moe.cpp
+             llama-hparams.cpp
+             llama-impl.cpp
+             llama-io.cpp
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 0465430df..0b5933670 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -12,6 +12,11 @@
+ #include "llama-ext.h"
+ #include "llama.h"
+ 
++#ifdef LLAMA_SPEEDWAGON
++// Speedwagon (todo-8 / T6): Seam eval-hook install, pre-compute sweep, error route.
++#include "ff/seam.h"
++#endif
++
+ #include <cinttypes>
+ #include <cmath>
+ #include <cstring>
+@@ -1330,6 +1335,17 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
+         res->reset();
+ 
+         ggml_backend_sched_reset(sched.get());
++#ifdef LLAMA_SPEEDWAGON
++        // Speedwagon (todo-8 / T6, hld D1): when the model carries Seam state OR an
++        // active ghost set (planless — for the loud [seam_no_plan] abort), install the
++        // FF sched eval-callback hook. It chains any user cb_eval and runs the §4
++        // contract in the blocking-safe post-synchronize slot. ggml_backend_sched_reset
++        // does NOT clear callback_eval, so the hook survives into the reuse branch.
++        if (ff::seam_hook_needed(model)) {
++            ff::seam_install_eval_hook(sched.get(), model, (ff::ff_pass_type) ff_pass,
++                                       cparams.cb_eval, cparams.cb_eval_user_data);
++        } else
++#endif
+         ggml_backend_sched_set_eval_callback(sched.get(), cparams.cb_eval, cparams.cb_eval_user_data);
+ 
+         //const auto t_start_us = ggml_time_us();
+@@ -1351,6 +1367,32 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
+         }
+     }
+ 
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon Seam PP3 Guard 2 + hook-missing assert (todo-8 / T6, hld D10/D1).
++    // Runs BELOW both the rebuild and reuse branches (on `res->get_gf()`, the allocated
++    // graph) so it also covers reused graphs. (a) Sweep every node src for a ghost
++    // tensor that survived into the executable graph — fatal before graph_compute. (b)
++    // If the graph carries seam nodes, assert the FF hook is the installed eval
++    // callback — else the stub op would leave output uninitialised (the todo-7 silent-
++    // garbage class).
++    {
++        ggml_cgraph * agf = res->get_gf();
++        std::string seam_tok;
++        if (!ff::seam_sweep_graph(model, agf, &seam_tok)) {
++            LLAMA_LOG_ERROR("frankenfence: %s\n", seam_tok.c_str());
++            ret = GGML_STATUS_FAILED;
++            return nullptr;
++        }
++        if (ff::seam_graph_has_seam_node(agf) &&
++            !ff::seam_hook_installed(sched.get(), model)) {
++            LLAMA_LOG_ERROR("ff: [seam_hook_missing] graph contains seam nodes "
++                "but the FF eval-callback hook is not installed\n");
++            ret = GGML_STATUS_FAILED;
++            return nullptr;
++        }
++    }
++#endif
++
+     // set the input data for the input tensors
+     {
+         //const auto t_start_us = ggml_time_us();
+@@ -1363,11 +1405,37 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
+ 
+     const auto status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
+     if (status != GGML_STATUS_SUCCESS) {
++#ifdef LLAMA_SPEEDWAGON
++        // Speedwagon (todo-8 / T6, hld D8): if the FF eval-hook cancelled the graph
++        // (returned false), it recorded the fatal branch token. Route it through
++        // llama's logger so tests' LogCapture + ci.sh grep see it.
++        std::string seam_err;
++        if (ff::seam_take_error(model, &seam_err)) {
++            LLAMA_LOG_ERROR("frankenfence: %s\n", seam_err.c_str());
++        }
++#endif
+         LLAMA_LOG_ERROR("%s: failed to compute graph, compute status: %d\n", __func__, status);
+         ret = status;
+         return nullptr;
+     }
+ 
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon (todo-8 / T6, hld D8): a fatal Seam abort inside the eval hook
++    // returns false, but ggml's compute_splits only BREAKs the observe loop and still
++    // reports GGML_STATUS_SUCCESS (ggml-backend.cpp:1708 — traced, not assumed). So we
++    // convert a pending hook error into a decode failure HERE, and route its branch
++    // token through llama's logger (LogCapture + ci grep). v0 never silently produces
++    // graph output on a Seam fatal (seam §4 error handling; no local fallback).
++    {
++        std::string seam_err;
++        if (ff::seam_take_error(model, &seam_err)) {
++            LLAMA_LOG_ERROR("frankenfence: %s\n", seam_err.c_str());
++            ret = GGML_STATUS_FAILED;
++            return nullptr;
++        }
++    }
++#endif
++
+     ret = GGML_STATUS_SUCCESS;
+ 
+     return res;
+@@ -2419,6 +2487,13 @@ llm_graph_params llama_context::graph_params(
+         /*.n_outputs   =*/ n_outputs,
+         /*.cb          =*/ graph_get_cb(),
+         /*.res         =*/ res,
++#ifdef LLAMA_SPEEDWAGON
++        // Speedwagon (todo-8 / T6): explicit pass type + model handle for the Seam
++        // patch points in build_moe_ffn (seam §6; hld D2/D4). No path infers pass
++        // from n_tokens.
++        /*.ff_pass     =*/ ff_pass,
++        /*.ff_model    =*/ &model,
++#endif
+     };
+ }
+ 
+@@ -3711,6 +3786,16 @@ void llama_set_nextn_layer_offset(llama_context * ctx, int32_t offset) {
+     ctx->set_nextn_layer_offset(offset);
+ }
+ 
++#ifdef LLAMA_SPEEDWAGON
++void llama_context::set_ff_pass(int ff_pass_) {
++    ff_pass = ff_pass_;
++}
++void llama_ff_set_pass(llama_context * ctx, int ff_pass) {
++    // Speedwagon (todo-8 / T6): explicit pass type for the Seam graph-build decision.
++    ctx->set_ff_pass(ff_pass);
++}
++#endif
++
+ llama_memory_t llama_get_memory(const struct llama_context * ctx) {
+     if (!ctx) {
+         return nullptr;
+diff --git a/src/llama-context.h b/src/llama-context.h
+index f8b780587..4a87b66d3 100644
+--- a/src/llama-context.h
++++ b/src/llama-context.h
+@@ -118,6 +118,11 @@ struct llama_context {
+     void set_nextn_layer_offset(int32_t offset);
+     void set_causal_attn(bool value);
+     void set_warmup(bool value);
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon (todo-8 / T6): set the explicit pass type for the Seam graph-build
++    // decision (0=PREFILL, 1=DECODE). seam §6 — nothing infers pass from n_tokens.
++    void set_ff_pass(int ff_pass_);
++#endif
+ 
+     void set_adapters_lora(llama_adapter_lora ** adapters, size_t n_adapters, float * scales);
+ 
+@@ -374,6 +379,14 @@ private:
+     // env: LLAMA_GRAPH_REUSE_DISABLE
+     bool graph_reuse_disable = false;
+ 
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon (todo-8 / T6): the current pass type (ff::ff_pass_type: 0=PREFILL,
++    // 1=DECODE) — an EXPLICIT graph-build input (seam §6). Defaults to PREFILL so
++    // context-init graph_reserve sizes worst-case-safe (hld D4). Set via
++    // llama_ff_set_pass before each llama_decode.
++    int ff_pass = 0;
++#endif
++
+     // perf
+     mutable int64_t t_start_us  = 0;
+     mutable int64_t t_load_us   = 0;
+diff --git a/src/llama-ext.h b/src/llama-ext.h
+index 348bbae95..b47ea0336 100644
+--- a/src/llama-ext.h
++++ b/src/llama-ext.h
+@@ -84,6 +84,7 @@ struct llama_device_memory_data {
+ using llama_memory_breakdown = std::map<ggml_backend_buffer_type_t, llama_memory_breakdown_data>;
+ 
+ LLAMA_API int32_t llama_model_n_expert (const struct llama_model * model);
++LLAMA_API int32_t llama_model_n_expert_used(const struct llama_model * model);
+ LLAMA_API int32_t llama_model_n_devices(const struct llama_model * model);
+ 
+ LLAMA_API ggml_backend_dev_t llama_model_get_device(const struct llama_model * model, int i);
+@@ -124,3 +125,11 @@ LLAMA_API llama_context * llama_get_ctx_other(struct llama_context * ctx);
+ LLAMA_API const int32_t * llama_model_target_layer_ids  (const struct llama_model * model);
+ // returns the number of extracted layers from target model
+ LLAMA_API uint32_t        llama_model_target_layer_ids_n(const struct llama_model * model);
++
++#ifdef LLAMA_SPEEDWAGON
++// Speedwagon (todo-8 / T6, seam §6): set the current pass type as an EXPLICIT
++// graph-build input (0 = ff::ff_pass_type::PREFILL, 1 = DECODE). NOTHING infers pass
++// from n_tokens. The FF runtime wrapper / tests call this before each llama_decode.
++// Guarded — absent in stock builds. Decl in llama-ext.h per hld D2 (staging header).
++LLAMA_API void llama_ff_set_pass(struct llama_context * ctx, int ff_pass);
++#endif
+diff --git a/src/llama-graph-moe.cpp b/src/llama-graph-moe.cpp
+new file mode 100644
+index 000000000..b58b6f756
+--- /dev/null
++++ b/src/llama-graph-moe.cpp
+@@ -0,0 +1,467 @@
++// Speedwagon todo-2-20f / SI-035 — the extracted routed-expert MoE-FFN builder.
++//
++// This is a VERBATIM extraction of the body of llm_graph_context::build_moe_ffn
++// (llama-graph.cpp), lifted into a free function so the remote worker can reuse the
++// fork's own graph builder (see llama-graph-moe.h for the rationale + contract). The
++// only mechanical substitutions vs the method body are:
++//   this->cb(...)              -> cb(...)                     (callback param)
++//   this->build_lora_mm(...)   -> mm(...)                     (callback param)
++//   this->build_lora_mm_id(...)-> mm_id(...)                  (callback param)
++//   hparams.<field>            -> hp_<field>                  (explicit scalar params)
++// plus the `if (weights_in == nullptr)` guard around the routing (Part A) so the
++// worker can inject the wire's final weights + selected experts and run only the
++// expert-FFN compute. For the fork (weights_in == nullptr) the guard is always taken
++// and behavior is byte-identical to the pre-extraction method.
++//
++// This TU is compiled TWICE: into libllama WITH LLAMA_SPEEDWAGON (the Seam block
++// live), and into libffkggml WITHOUT it (the Seam block absent -> pure ggml, no
++// ff::seam / llama runtime dependency).
++
++#include "llama-graph-moe.h"
++
++#include "ggml.h"
++
++#include <cassert>
++#include <cmath>
++
++#ifdef LLAMA_SPEEDWAGON
++// The Seam intercept (PP1/PP2) — head-side only. Under the worker build (flag off)
++// this whole block vanishes and no ff::seam symbol is referenced.
++#include "llama-impl.h"   // LLAMA_LOG_ERROR
++#include "ff/seam.h"
++#include <stdexcept>
++#endif
++
++ggml_tensor * ff_build_moe_ffn(
++        ggml_context * ctx0,
++        ggml_cgraph  * gf,
++        const ff_moe_cb    & cb,
++        const ff_moe_mm    & mm,
++        const ff_moe_mm_id & mm_id,
++        llm_arch arch,
++        uint32_t hp_n_expert_groups,
++        uint32_t hp_n_group_used,
++        uint32_t hp_n_expert,
++        uint32_t hp_n_group_experts,
++        float    hp_swiglu_clamp_il,
++        uint32_t hp_n_expert_used,
++        ggml_tensor * cur,
++        ggml_tensor * gate_inp,
++        ggml_tensor * gate_inp_b,
++        ggml_tensor * up_exps,
++        ggml_tensor * up_exps_b,
++        ggml_tensor * gate_exps,
++        ggml_tensor * gate_exps_b,
++        ggml_tensor * down_exps,
++        ggml_tensor * down_exps_b,
++        ggml_tensor * exp_probs_b,
++            int64_t   n_expert,
++            int64_t   n_expert_used,
++    llm_ffn_op_type   type_op,
++               bool   norm_w,
++              float   w_scale,
++        llama_expert_gating_func_type gating_op,
++                int   il,
++        ggml_tensor * probs_in,
++        ggml_tensor * gate_up_exps,
++        ggml_tensor * gate_up_exps_b,
++        ggml_tensor * up_exps_s,
++        ggml_tensor * gate_exps_s,
++        ggml_tensor * down_exps_s,
++        ggml_tensor * selected_experts_in,
++        ggml_tensor * weights_in
++#ifdef LLAMA_SPEEDWAGON
++        , const llama_model * ff_model
++        , int                 ff_pass
++        , int                 n_layer
++#endif
++        ) {
++    const int64_t n_embd   = cur->ne[0];
++    const int64_t n_tokens = cur->ne[1];
++    const bool weight_before_ffn = arch == LLM_ARCH_LLAMA4; // for llama4, we apply the sigmoid-ed weights before the FFN
++
++    // todo-2-20f: the head runs the full routing path (weights_in == nullptr); the
++    // worker-reuse fallback injects the wire's final weights + selected experts and
++    // skips Part A (the routing), running only the expert-FFN compute below.
++    ggml_tensor * selected_experts = selected_experts_in;
++    ggml_tensor * weights          = weights_in;
++
++    if (weights_in == nullptr) {
++    ggml_tensor * logits = nullptr;
++
++    if (probs_in == nullptr) {
++        logits = mm(gate_inp, cur, nullptr); // [n_expert, n_tokens]
++        if (gating_op == LLAMA_EXPERT_GATING_FUNC_TYPE_SQRT_SOFTPLUS) {
++            ggml_mul_mat_set_prec(logits, GGML_PREC_F32);
++        }
++        cb(logits, "ffn_moe_logits", il);
++    } else {
++        logits = probs_in;
++    }
++
++    if (gate_inp_b) {
++        logits = ggml_add(ctx0, logits, gate_inp_b);
++        cb(logits, "ffn_moe_logits_biased", il);
++    }
++
++    ggml_tensor * probs = nullptr;
++    switch (gating_op) {
++        case LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX:
++            {
++                probs = ggml_soft_max(ctx0, logits); // [n_expert, n_tokens]
++            } break;
++        case LLAMA_EXPERT_GATING_FUNC_TYPE_SIGMOID:
++            {
++                probs = ggml_sigmoid(ctx0, logits); // [n_expert, n_tokens]
++            } break;
++        case LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX_WEIGHT:
++            {
++                probs = logits; // [n_expert, n_tokens]
++            } break;
++        case LLAMA_EXPERT_GATING_FUNC_TYPE_SQRT_SOFTPLUS:
++            {
++                probs = ggml_sqrt(ctx0, ggml_softplus(ctx0, logits)); // [n_expert, n_tokens]
++            } break;
++        default:
++            GGML_ABORT("fatal error");
++    }
++    cb(probs, "ffn_moe_probs", il);
++
++    // add experts selection bias - introduced in DeepSeek V3
++    // leave probs unbiased as it's later used to get expert weights
++    ggml_tensor * selection_probs = probs;
++    if (exp_probs_b != nullptr) {
++        selection_probs = ggml_add(ctx0, probs, exp_probs_b);
++        cb(selection_probs, "ffn_moe_probs_biased", il);
++    }
++
++    // llama4 doesn't have exp_probs_b, and sigmoid is only used after top_k
++    // see: https://github.com/meta-llama/llama-models/blob/699a02993512fb36936b1b0741e13c06790bcf98/models/llama4/moe.py#L183-L198
++    if (arch == LLM_ARCH_LLAMA4) {
++        selection_probs = logits;
++    }
++
++    if (arch == LLM_ARCH_GROVEMOE) {
++        selection_probs = ggml_sigmoid(ctx0, logits); // [n_expert, n_tokens]
++        cb(selection_probs, "ffn_moe_probs_biased", il);
++    }
++
++    // select top n_group_used expert groups
++    // https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/e815299b0bcbac849fa540c768ef21845365c9eb/modeling_deepseek.py#L440-L457
++    if (hp_n_expert_groups > 1 && n_tokens > 0) {
++        const int64_t n_exp_per_group = n_expert / hp_n_expert_groups;
++
++        // organize experts into n_expert_groups
++        ggml_tensor * selection_groups = ggml_reshape_3d(ctx0, selection_probs, n_exp_per_group, hp_n_expert_groups, n_tokens); // [n_exp_per_group, n_expert_groups, n_tokens]
++
++        ggml_tensor * group_scores = ggml_argsort_top_k(ctx0, selection_groups, 2); // [2, n_expert_groups, n_tokens]
++        group_scores = ggml_get_rows(ctx0, ggml_reshape_4d(ctx0, selection_groups, 1, selection_groups->ne[0], selection_groups->ne[1], selection_groups->ne[2]), group_scores); // [1, 2, n_expert_groups, n_tokens]
++
++        // get top n_group_used expert groups
++        group_scores = ggml_sum_rows(ctx0, ggml_reshape_3d(ctx0, group_scores, group_scores->ne[1], group_scores->ne[2], group_scores->ne[3])); // [1, n_expert_groups, n_tokens]
++        group_scores = ggml_reshape_2d(ctx0, group_scores, group_scores->ne[1], group_scores->ne[2]); // [n_expert_groups, n_tokens]
++
++        ggml_tensor * expert_groups = ggml_argsort_top_k(ctx0, group_scores, hp_n_group_used); // [n_group_used, n_tokens]
++        cb(expert_groups, "ffn_moe_group_topk", il);
++
++        // mask out the other groups
++        selection_probs = ggml_get_rows(ctx0, selection_groups, expert_groups); // [n_exp_per_group, n_group_used, n_tokens]
++        selection_probs = ggml_set_rows(ctx0, ggml_fill(ctx0, selection_groups, -INFINITY), selection_probs, expert_groups); // [n_exp_per_group, n_expert_groups, n_tokens]
++        selection_probs = ggml_reshape_2d(ctx0, selection_probs, n_expert, n_tokens); // [n_expert, n_tokens]
++        cb(selection_probs, "ffn_moe_probs_masked", il);
++    }
++
++    // select experts
++    selected_experts = selected_experts_in;
++    if (selected_experts == nullptr) {
++        selected_experts = ggml_argsort_top_k(ctx0, selection_probs, n_expert_used); // [n_expert_used, n_tokens]
++        cb(selected_experts->src[0], "ffn_moe_argsort", il);
++    }
++    cb(selected_experts, "ffn_moe_topk", il);
++
++    if (arch == LLM_ARCH_GROVEMOE && n_expert != hp_n_expert) {
++        // TODO: Use scalar div instead when/if implemented
++        ggml_tensor * f_sel = ggml_cast(ctx0, selected_experts, GGML_TYPE_F32);
++        selected_experts = ggml_cast(ctx0, ggml_scale(ctx0, f_sel, 1.0f / float(hp_n_group_experts)), GGML_TYPE_I32);
++        probs = ggml_reshape_3d(ctx0, probs, 1, hp_n_expert, n_tokens);
++    } else {
++        probs = ggml_reshape_3d(ctx0, probs, 1, n_expert, n_tokens);
++    }
++
++    weights = ggml_get_rows(ctx0, probs, selected_experts); // [1, n_expert_used, n_tokens]
++    cb(weights, "ffn_moe_weights", il);
++
++
++    if (gating_op == LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX_WEIGHT) {
++        weights = ggml_reshape_2d(ctx0, weights, n_expert_used, n_tokens);
++        weights = ggml_soft_max(ctx0, weights); // [n_expert_used, n_tokens]
++        weights = ggml_reshape_3d(ctx0, weights, 1, n_expert_used, n_tokens);
++        cb(weights, "ffn_moe_weights_softmax", il);
++    }
++
++    if (norm_w) {
++        weights = ggml_reshape_2d(ctx0, weights, n_expert_used, n_tokens);
++
++        ggml_tensor * weights_sum = ggml_sum_rows(ctx0, weights); // [1, n_tokens]
++        cb(weights_sum, "ffn_moe_weights_sum", il);
++
++        // Avoid division by zero, clamp to smallest number representable by F16
++        weights_sum = ggml_clamp(ctx0, weights_sum, 6.103515625e-5, INFINITY);
++        cb(weights_sum, "ffn_moe_weights_sum_clamped", il);
++
++        weights = ggml_div(ctx0, weights, weights_sum); // [n_expert_used, n_tokens]
++        cb(weights, "ffn_moe_weights_norm", il);
++
++        weights = ggml_reshape_3d(ctx0, weights, 1, n_expert_used, n_tokens);
++    }
++    if (w_scale != 0.0f && w_scale != 1.0f) {
++        weights = ggml_scale(ctx0, weights, w_scale);
++        cb(weights, "ffn_moe_weights_scaled", il);
++    }
++    } // if (weights_in == nullptr)  — end of routing (Part A)
++
++    //call early so that topk-moe can be used
++    ggml_build_forward_expand(gf, weights);
++
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon Seam PP1/PP2 (todo-8 / T6, seam §3). At this point the routing
++    // outputs are already named local handles: `selected_experts` (ffn_moe_topk) and
++    // `weights` (ffn_moe_weights_norm) — PP1 is capture-only (routing untouched).
++    // `cur` is still the entry activation [n_embd, n_tokens] (the reshape below is
++    // after this branch). For an intercepted (mode,head,pass) tuple, replace the
++    // entire local routed-expert block with ONE GGML_OP_CUSTOM seam node (hld D1/D3).
++    if (ff_model != nullptr) {
++        const bool layer_is_ghost =
++            (down_exps    && ff::is_ghost_tensor(*ff_model, down_exps))    ||
++            (up_exps      && ff::is_ghost_tensor(*ff_model, up_exps))      ||
++            (gate_exps    && ff::is_ghost_tensor(*ff_model, gate_exps))    ||
++            (gate_up_exps && ff::is_ghost_tensor(*ff_model, gate_up_exps));
++
++        const ff::GraphDecision dec = ff::seam_build_decision(
++            *ff_model, il, (ff::ff_pass_type) ff_pass, layer_is_ghost);
++
++        if (dec == ff::GraphDecision::SEAM_NODE) {
++            // S1 hazard row (hld D6): weight_before_ffn (LLAMA4-only) reorders the
++            // weighting so w·FFN(x) != FFN(w·x); v0 archs never hit this — abort
++            // defensively rather than intercept incorrect semantics.
++            if (weight_before_ffn) {
++                LLAMA_LOG_ERROR("ff: [seam_weight_before_ffn] layer %d: "
++                    "intercept on a weight-before-ffn arch is unsupported in v0\n", il);
++                throw std::runtime_error("ff: [seam_weight_before_ffn] layer "
++                    + std::to_string(il));
++            }
++
++            ff::SeamArchParams ap;
++            ap.n_layers         = (int) n_layer;
++            ap.n_routed_experts = (int) n_expert;
++            ap.router_top_k     = (int) selected_experts->ne[0];
++            ap.hidden_dim       = (int) n_embd;
++            ap.activation_dtype = cur->type;
++
++            ff::SeamCallbackContext * cslot = ff::seam_context_for(
++                *ff_model, il, (ff::ff_pass_type) ff_pass, ap, layer_is_ghost);
++
++            ggml_tensor * seam_out = ff::seam_build_node(
++                ctx0, gf, cur, selected_experts, weights,
++                cur->type, n_embd, n_tokens, cslot, il);
++            // NOTE: deliberately do NOT call cb(seam_out, "ffn_moe_out", il) here. This
++            // is NOT about preserving the node's name.
++            // Per D-049 (seam node identity op+fun not name):
++            // seam-node identity is op+funptr (GGML_OP_CUSTOM && fun==ff_seam_stub_fun
++            // via op_params), NEVER the name — the eval hook and the PP3 sweep both
++            // identify seam nodes by identity, and the arch caller renames moe_out
++            // anyway (e.g. qwen3moe.cpp cb(..., "ffn_moe_out", il)). The reason to skip
++            // cb() is to avoid double-invoking the graph callback (offload/alloc +
++            // naming) on this replacement node; v0 is CPU-only (guardrail) so that cb
++            // is not needed. Logged as a judgment call.
++            return seam_out;   // local routed-expert block below is NEVER built
++        }
++    }
++#endif
++
++    cur = ggml_reshape_3d(ctx0, cur, n_embd, 1, n_tokens);
++
++    if (weight_before_ffn) {
++        // repeat cur to [n_embd, n_expert_used, n_tokens]
++        ggml_tensor * repeated = ggml_repeat_4d(ctx0, cur, n_embd, n_expert_used, n_tokens, 1);
++        cur = ggml_mul(ctx0, repeated, weights);
++        cb(cur, "ffn_moe_weighted", il);
++    }
++
++    ggml_tensor * up = nullptr;
++    ggml_tensor * experts = nullptr;
++
++    if (gate_up_exps) {
++        // merged gate_up path: one mul_mat_id, then split into gate and up views
++        ggml_tensor * gate_up = mm_id(gate_up_exps, cur, selected_experts, up_exps_s); // [n_ff*2, n_expert_used, n_tokens]
++        cb(gate_up, "ffn_moe_gate_up", il);
++
++        if (up_exps_s) {
++            cb(gate_up, "ffn_moe_gate_up_scaled", il);
++        }
++
++        if (gate_up_exps_b) {
++            gate_up = ggml_add_id(ctx0, gate_up, gate_up_exps_b, selected_experts);
++            cb(gate_up, "ffn_moe_gate_up_biased", il);
++        }
++
++        const int64_t n_ff = gate_up->ne[0] / 2;
++        cur = ggml_view_3d(ctx0, gate_up, n_ff, gate_up->ne[1], gate_up->ne[2], gate_up->nb[1], gate_up->nb[2], 0);
++        cb(cur, "ffn_moe_gate", il);
++        up  = ggml_view_3d(ctx0, gate_up, n_ff, gate_up->ne[1], gate_up->ne[2], gate_up->nb[1], gate_up->nb[2], n_ff * gate_up->nb[0]);
++        cb(up, "ffn_moe_up", il);
++    } else {
++        // separate gate and up path
++        up = mm_id(up_exps, cur, selected_experts, up_exps_s); // [n_ff, n_expert_used, n_tokens]
++        cb(up, "ffn_moe_up", il);
++
++        if (up_exps_s) {
++            cb(up, "ffn_moe_up_scaled", il);
++        }
++
++        if (up_exps_b) {
++            up = ggml_add_id(ctx0, up, up_exps_b, selected_experts);
++            cb(up, "ffn_moe_up_biased", il);
++        }
++
++        if (gate_exps) {
++            cur = mm_id(gate_exps, cur, selected_experts, gate_exps_s); // [n_ff, n_expert_used, n_tokens]
++            cb(cur, "ffn_moe_gate", il);
++        } else {
++            cur = up;
++        }
++
++        if (gate_exps_s) {
++            cb(cur, "ffn_moe_gate_scaled", il);
++        }
++
++        if (gate_exps_b) {
++            cur = ggml_add_id(ctx0, cur, gate_exps_b, selected_experts);
++            cb(cur, "ffn_moe_gate_biased", il);
++        }
++    }
++
++    const bool has_gate = gate_exps || gate_up_exps;
++
++    switch (type_op) {
++        case LLM_FFN_SILU:
++            if (gate_exps) {
++                if (il >= 0) {
++                    const float limit = hp_swiglu_clamp_il;
++                    constexpr float eps = 1e-6f;
++                    if (limit > eps) {
++                        up = ggml_clamp(ctx0, up, -limit, limit);
++                        cb(up, "ffn_moe_up_clamped", il);
++
++                        if (arch == LLM_ARCH_DEEPSEEK4) {
++                            cur = ggml_clamp(ctx0, cur, -INFINITY, limit);
++                            cb(cur, "ffn_moe_gate_clamped", il);
++                            cur = ggml_swiglu_split(ctx0, cur, up);
++                        } else {
++                            ggml_tensor * gate_act = ggml_silu(ctx0, cur);
++                            cb(gate_act, "ffn_moe_silu", il);
++                            gate_act = ggml_clamp(ctx0, gate_act, -INFINITY, limit);
++                            cb(gate_act, "ffn_moe_silu_clamped", il);
++                            cur = ggml_mul(ctx0, gate_act, up);
++                        }
++                        cb(cur, "ffn_moe_swiglu_limited", il);
++                        break;
++                    }
++                }
++            }
++
++            if (has_gate) {
++                cur = ggml_swiglu_split(ctx0, cur, up);
++                cb(cur, "ffn_moe_swiglu", il);
++            } else {
++                cur = ggml_silu(ctx0, cur);
++                cb(cur, "ffn_moe_silu", il);
++            } break;
++        case LLM_FFN_GELU:
++            if (has_gate) {
++                cur = ggml_geglu_split(ctx0, cur, up);
++                cb(cur, "ffn_moe_geglu", il);
++            } else {
++                cur = ggml_gelu(ctx0, cur);
++                cb(cur, "ffn_moe_gelu", il);
++            } break;
++        case LLM_FFN_SWIGLU_OAI_MOE:
++            {
++                // TODO: move to hparams?
++                constexpr float alpha = 1.702f;
++                constexpr float limit = 7.0f;
++                cur = ggml_swiglu_oai(ctx0, cur, up, alpha, limit);
++                cb(cur, "ffn_moe_swiglu_oai", il);
++            } break;
++        case LLM_FFN_RELU:
++            if (has_gate) {
++                cur = ggml_reglu_split(ctx0, cur, up);
++                cb(cur, "ffn_moe_reglu", il);
++            } else {
++                cur = ggml_relu(ctx0, cur);
++                cb(cur, "ffn_moe_relu", il);
++            } break;
++        case LLM_FFN_RELU_SQR:
++            if (has_gate) {
++                // TODO: add support for gated squared relu
++                GGML_ABORT("fatal error: gated squared relu not implemented");
++            } else {
++                cur = ggml_relu(ctx0, cur);
++                cur = ggml_sqr(ctx0, cur);
++                cb(cur, "ffn_moe_relu_sqr", il);
++            } break;
++        default:
++            GGML_ABORT("fatal error");
++    }
++
++    experts = mm_id(down_exps, cur, selected_experts, down_exps_s); // [n_embd, n_expert_used, n_tokens]
++    cb(experts, "ffn_moe_down", il);
++
++    if (down_exps_s) {
++        cb(experts, "ffn_moe_down_scaled", il);
++    }
++
++    if (down_exps_b) {
++        experts = ggml_add_id(ctx0, experts, down_exps_b, selected_experts);
++        cb(experts, "ffn_moe_down_biased", il);
++    }
++
++    if (!weight_before_ffn) {
++        experts = ggml_mul(ctx0, experts, weights);
++        cb(experts, "ffn_moe_weighted", il);
++    }
++
++    ggml_build_forward_expand(gf, experts);
++
++    ggml_tensor * cur_experts[LLAMA_MAX_EXPERTS] = { nullptr };
++
++    assert(n_expert_used > 0);
++
++    // order the views before the adds
++    for (uint32_t i = 0; i < hp_n_expert_used; ++i) {
++        cur_experts[i] = ggml_view_2d(ctx0, experts, n_embd, n_tokens, experts->nb[2], i*experts->nb[1]);
++
++        ggml_build_forward_expand(gf, cur_experts[i]);
++    }
++
++    // aggregate experts
++    // note: here we explicitly use hparams.n_expert_used instead of n_expert_used
++    //       to avoid potentially a large number of add nodes during warmup
++    //       ref: https://github.com/ggml-org/llama.cpp/pull/14753
++    ggml_tensor * moe_out = cur_experts[0];
++
++    for (uint32_t i = 1; i < hp_n_expert_used; ++i) {
++        moe_out = ggml_add(ctx0, moe_out, cur_experts[i]);
++
++        ggml_build_forward_expand(gf, moe_out);
++    }
++
++    if (hp_n_expert_used == 1) {
++        // avoid returning a non-contiguous tensor
++        moe_out = ggml_cont(ctx0, moe_out);
++    }
++
++    cb(moe_out, "ffn_moe_out", il);
++
++    return moe_out;
++}
+diff --git a/src/llama-graph-moe.h b/src/llama-graph-moe.h
+new file mode 100644
+index 000000000..074b0befc
+--- /dev/null
++++ b/src/llama-graph-moe.h
+@@ -0,0 +1,116 @@
++#pragma once
++
++// ============================================================================
++// Speedwagon todo-2-20f / SI-035 — build_moe_ffn extracted as a free function.
++//
++// `llm_graph_context::build_moe_ffn` is the fork's ONE multi-branch routed-expert
++// MoE-FFN graph builder (gated separate/fused, per-component biases, per-expert
++// scales, silu/gelu/relu/swiglu_oai/relu_sqr activations, swiglu clamps, and the
++// routing combine). The remote worker (ff::kggml) has, until now, HAND-MIRRORED
++// each of those branches op-for-op — a fresh hand-port per new architecture shape.
++//
++// This header exposes the SAME builder as a free function so the worker can REUSE
++// it ("define once, run both sides of the seam"). SCOPE (todo-2-20f DOWNSCOPE, human
++// ruling 2026-07-16): reuse is a VALIDATED single-family path — the worker engages it
++// for the qwen3moe-family neutral MoE shape (build_reuse_moe_graph gates the reuse
++// SELECTION on a validated-family + shape guard and FAILS LOUD on anything else). It
++// is NOT the universal "coverage fallback for any shape with no hand mirror" the first
++// draft claimed; the TRUE shape-aware universal reuse (arbitrary arch/layout/clamp/
++// scale, auto-engage on an uncovered shape) is deferred to todo-2-20g. The fork's
++// method becomes a thin forwarder onto it; fork behavior is byte-identical (the head
++// always passes weights_in == nullptr, which runs the full routing path as before).
++//
++// Coupling is deliberately SHALLOW (SI-035): the free function touches ggml + the
++// arch/op enums only. It does NOT reach llm_graph_context, the KV cache, attention
++// state, the loader, or the scheduler. `this->cb`, `this->build_lora_mm[_id]` are
++// passed in as std::function callbacks, so the worker links NO llama runtime code
++// (its callbacks are plain ggml_mul_mat[_id] with an empty lora set). The Seam
++// intercept block is compiled only under LLAMA_SPEEDWAGON — the worker builds
++// this TU with the flag OFF, so no ff::seam symbol reaches libffkggml.
++//
++// See _sahltt/SPEC_ISSUES.md SI-035 (first deliberate fork edit; maintainable-patch
++// posture) and _sahltt/todos/todo-2-20/2-20f-plan.md.
++// ============================================================================
++
++#include "llama-graph.h"   // llm_ffn_op_type, llama_expert_gating_func_type, llm_arch, LLAMA_MAX_EXPERTS
++
++#include <cstdint>
++#include <functional>
++
++struct ggml_tensor;
++struct ggml_context;
++struct ggml_cgraph;
++#ifdef LLAMA_SPEEDWAGON
++struct llama_model;
++#endif
++
++// Callbacks that decouple ff_build_moe_ffn from llm_graph_context. The fork forwarder
++// passes lambdas onto its member methods (full LoRA fidelity + the PP3 ghost guard);
++// the worker passes plain-ggml lambdas (empty lora set -> a single ggml_mul_mat[_id]).
++//   ff_moe_cb    — graph tensor-naming callback (this->cb; worker: no-op)
++//   ff_moe_mm    — (lora-aware) matmul     : (w, cur, w_s) -> tensor
++//   ff_moe_mm_id — (lora-aware) matmul_id  : (w, cur, ids, w_s) -> tensor
++using ff_moe_cb    = std::function<void(ggml_tensor *, const char *, int)>;
++using ff_moe_mm    = std::function<ggml_tensor *(ggml_tensor *, ggml_tensor *, ggml_tensor *)>;
++using ff_moe_mm_id = std::function<ggml_tensor *(ggml_tensor *, ggml_tensor *, ggml_tensor *, ggml_tensor *)>;
++
++// The extracted routed-expert MoE-FFN builder. Arguments (after the decoupling
++// callbacks + the hparams fields the body reads) are exactly the fork method's
++// parameters, plus ONE addition: `weights_in`.
++//
++//   weights_in == nullptr  (the FORK): run the full routing path (logits, gating,
++//       expert-group selection, top-k, weight norm/scale) exactly as before, then
++//       the expert-FFN compute. Behavior-identical to the pre-extraction method.
++//   weights_in != nullptr  (the WORKER reuse fallback): the routing already ran on
++//       the head and the final per-assignment weights [1, n_expert_used, n_tokens]
++//       + selected experts arrive over the wire — so Part A is SKIPPED and the
++//       builder runs the expert-FFN compute directly. This is what lets the reused
++//       builder be BYTE-EXACT against the hand mirror (which is exactly Part B).
++//       Requires selected_experts_in != nullptr.
++ggml_tensor * ff_build_moe_ffn(
++        ggml_context * ctx0,
++        ggml_cgraph  * gf,
++        const ff_moe_cb    & cb,
++        const ff_moe_mm    & mm,
++        const ff_moe_mm_id & mm_id,
++        llm_arch arch,
++        // hparams fields the routing/compute reads (passed explicitly so the free
++        // function needs no llama_hparams — shallow coupling, SI-035):
++        uint32_t hp_n_expert_groups,
++        uint32_t hp_n_group_used,
++        uint32_t hp_n_expert,
++        uint32_t hp_n_group_experts,
++        float    hp_swiglu_clamp_il,   // = hparams.swiglu_clamp_exp[il] (il>=0), else 0
++        uint32_t hp_n_expert_used,
++        // the fork method's own parameters:
++        ggml_tensor * cur,
++        ggml_tensor * gate_inp,
++        ggml_tensor * gate_inp_b,
++        ggml_tensor * up_exps,
++        ggml_tensor * up_exps_b,
++        ggml_tensor * gate_exps,
++        ggml_tensor * gate_exps_b,
++        ggml_tensor * down_exps,
++        ggml_tensor * down_exps_b,
++        ggml_tensor * exp_probs_b,
++            int64_t   n_expert,
++            int64_t   n_expert_used,
++    llm_ffn_op_type   type_op,
++               bool   norm_w,
++              float   w_scale,
++        llama_expert_gating_func_type gating_op,
++                int   il,
++        ggml_tensor * probs_in,
++        ggml_tensor * gate_up_exps,
++        ggml_tensor * gate_up_exps_b,
++        ggml_tensor * up_exps_s,
++        ggml_tensor * gate_exps_s,
++        ggml_tensor * down_exps_s,
++        ggml_tensor * selected_experts_in,
++        ggml_tensor * weights_in            // todo-2-20f worker-reuse bypass (fork: nullptr)
++#ifdef LLAMA_SPEEDWAGON
++        , const llama_model * ff_model
++        , int                 ff_pass
++        , int                 n_layer
++#endif
++        );
+diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
+index 4c86e43c1..65dac19a7 100644
+--- a/src/llama-graph.cpp
++++ b/src/llama-graph.cpp
+@@ -1,4 +1,5 @@
+ #include "llama-graph.h"
++#include "llama-graph-moe.h"   // todo-2-20f / SI-035: ff_build_moe_ffn (extracted body)
+ 
+ #include "llama-impl.h"
+ #include "llama-model.h"
+@@ -13,6 +14,13 @@
+ #include "llama-memory-hybrid-iswa.h"
+ #include "llama-memory-recurrent.h"
+ 
++#ifdef LLAMA_SPEEDWAGON
++// Speedwagon (todo-8 / T6): the Seam patch points consume this out-of-band lib.
++// Guarded — no stock build sees it (the ci.sh flag-off sweeps assert its absence).
++#include "ff/seam.h"
++#include <stdexcept>
++#endif
++
+ #include <cassert>
+ #include <cmath>
+ #include <cstring>
+@@ -1353,6 +1361,10 @@ llm_graph_context::llm_graph_context(const llm_graph_params & params) :
+     samplers         (params.samplers),
+     cb_func          (params.cb),
+     res              (params.res),
++#ifdef LLAMA_SPEEDWAGON
++    ff_pass          (params.ff_pass),
++    ff_model         (params.ff_model),
++#endif
+     ctx0             (res->get_ctx()),
+     gf               (res->get_gf()) {
+         res->set_params(params);
+@@ -1406,6 +1418,20 @@ ggml_tensor * llm_graph_context::build_lora_mm_id(
+           ggml_tensor * cur, // ggml_tensor * b
+           ggml_tensor * ids,
+           ggml_tensor * w_s) const {
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon Seam PP3 Guard 1 (todo-8 / T6, seam §3 / hld D10). build_lora_mm_id
++    // is the chokepoint for EVERY routed-expert mul_mat_id. A ghost weight reaching an
++    // executable node means PP2's intercept decision missed an intercept-mode layer
++    // (e.g. a ghost layer mis-marked `decline`). Fatal at graph BUILD — the ONLY point
++    // that fires before the executor runs (todo-7 traced: full compute otherwise reads
++    // uninitialised ghost storage silently). 4.3.6.
++    if (ff_model != nullptr && w != nullptr && ff::is_ghost_tensor(*ff_model, w)) {
++        LLAMA_LOG_ERROR("ff: [seam_ghost_consumed_build] tensor '%s': a ghost "
++            "routed-expert weight is entering an executable graph node\n", w->name);
++        throw std::runtime_error(std::string("ff: [seam_ghost_consumed_build] ")
++            + w->name);
++    }
++#endif
+     ggml_tensor * res = ggml_mul_mat_id(ctx0, w, cur, ids);
+ 
+     if (w_s) {
+@@ -1812,330 +1838,29 @@ ggml_tensor * llm_graph_context::build_moe_ffn(
+          ggml_tensor * gate_exps_s,
+          ggml_tensor * down_exps_s,
+          ggml_tensor * selected_experts_in) const {
+-    const int64_t n_embd   = cur->ne[0];
+-    const int64_t n_tokens = cur->ne[1];
+-    const bool weight_before_ffn = arch == LLM_ARCH_LLAMA4; // for llama4, we apply the sigmoid-ed weights before the FFN
+-
+-    ggml_tensor * logits = nullptr;
+-
+-    if (probs_in == nullptr) {
+-        logits = build_lora_mm(gate_inp, cur); // [n_expert, n_tokens]
+-        if (gating_op == LLAMA_EXPERT_GATING_FUNC_TYPE_SQRT_SOFTPLUS) {
+-            ggml_mul_mat_set_prec(logits, GGML_PREC_F32);
+-        }
+-        cb(logits, "ffn_moe_logits", il);
+-    } else {
+-        logits = probs_in;
+-    }
+-
+-    if (gate_inp_b) {
+-        logits = ggml_add(ctx0, logits, gate_inp_b);
+-        cb(logits, "ffn_moe_logits_biased", il);
+-    }
+-
+-    ggml_tensor * probs = nullptr;
+-    switch (gating_op) {
+-        case LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX:
+-            {
+-                probs = ggml_soft_max(ctx0, logits); // [n_expert, n_tokens]
+-            } break;
+-        case LLAMA_EXPERT_GATING_FUNC_TYPE_SIGMOID:
+-            {
+-                probs = ggml_sigmoid(ctx0, logits); // [n_expert, n_tokens]
+-            } break;
+-        case LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX_WEIGHT:
+-            {
+-                probs = logits; // [n_expert, n_tokens]
+-            } break;
+-        case LLAMA_EXPERT_GATING_FUNC_TYPE_SQRT_SOFTPLUS:
+-            {
+-                probs = ggml_sqrt(ctx0, ggml_softplus(ctx0, logits)); // [n_expert, n_tokens]
+-            } break;
+-        default:
+-            GGML_ABORT("fatal error");
+-    }
+-    cb(probs, "ffn_moe_probs", il);
+-
+-    // add experts selection bias - introduced in DeepSeek V3
+-    // leave probs unbiased as it's later used to get expert weights
+-    ggml_tensor * selection_probs = probs;
+-    if (exp_probs_b != nullptr) {
+-        selection_probs = ggml_add(ctx0, probs, exp_probs_b);
+-        cb(selection_probs, "ffn_moe_probs_biased", il);
+-    }
+-
+-    // llama4 doesn't have exp_probs_b, and sigmoid is only used after top_k
+-    // see: https://github.com/meta-llama/llama-models/blob/699a02993512fb36936b1b0741e13c06790bcf98/models/llama4/moe.py#L183-L198
+-    if (arch == LLM_ARCH_LLAMA4) {
+-        selection_probs = logits;
+-    }
+-
+-    if (arch == LLM_ARCH_GROVEMOE) {
+-        selection_probs = ggml_sigmoid(ctx0, logits); // [n_expert, n_tokens]
+-        cb(selection_probs, "ffn_moe_probs_biased", il);
+-    }
+-
+-    // select top n_group_used expert groups
+-    // https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/e815299b0bcbac849fa540c768ef21845365c9eb/modeling_deepseek.py#L440-L457
+-    if (hparams.n_expert_groups > 1 && n_tokens > 0) {
+-        const int64_t n_exp_per_group = n_expert / hparams.n_expert_groups;
+-
+-        // organize experts into n_expert_groups
+-        ggml_tensor * selection_groups = ggml_reshape_3d(ctx0, selection_probs, n_exp_per_group, hparams.n_expert_groups, n_tokens); // [n_exp_per_group, n_expert_groups, n_tokens]
+-
+-        ggml_tensor * group_scores = ggml_argsort_top_k(ctx0, selection_groups, 2); // [2, n_expert_groups, n_tokens]
+-        group_scores = ggml_get_rows(ctx0, ggml_reshape_4d(ctx0, selection_groups, 1, selection_groups->ne[0], selection_groups->ne[1], selection_groups->ne[2]), group_scores); // [1, 2, n_expert_groups, n_tokens]
+-
+-        // get top n_group_used expert groups
+-        group_scores = ggml_sum_rows(ctx0, ggml_reshape_3d(ctx0, group_scores, group_scores->ne[1], group_scores->ne[2], group_scores->ne[3])); // [1, n_expert_groups, n_tokens]
+-        group_scores = ggml_reshape_2d(ctx0, group_scores, group_scores->ne[1], group_scores->ne[2]); // [n_expert_groups, n_tokens]
+-
+-        ggml_tensor * expert_groups = ggml_argsort_top_k(ctx0, group_scores, hparams.n_group_used); // [n_group_used, n_tokens]
+-        cb(expert_groups, "ffn_moe_group_topk", il);
+-
+-        // mask out the other groups
+-        selection_probs = ggml_get_rows(ctx0, selection_groups, expert_groups); // [n_exp_per_group, n_group_used, n_tokens]
+-        selection_probs = ggml_set_rows(ctx0, ggml_fill(ctx0, selection_groups, -INFINITY), selection_probs, expert_groups); // [n_exp_per_group, n_expert_groups, n_tokens]
+-        selection_probs = ggml_reshape_2d(ctx0, selection_probs, n_expert, n_tokens); // [n_expert, n_tokens]
+-        cb(selection_probs, "ffn_moe_probs_masked", il);
+-    }
+-
+-    // select experts
+-    ggml_tensor * selected_experts = selected_experts_in;
+-    if (selected_experts == nullptr) {
+-        selected_experts = ggml_argsort_top_k(ctx0, selection_probs, n_expert_used); // [n_expert_used, n_tokens]
+-        cb(selected_experts->src[0], "ffn_moe_argsort", il);
+-    }
+-    cb(selected_experts, "ffn_moe_topk", il);
+-
+-    if (arch == LLM_ARCH_GROVEMOE && n_expert != hparams.n_expert) {
+-        // TODO: Use scalar div instead when/if implemented
+-        ggml_tensor * f_sel = ggml_cast(ctx0, selected_experts, GGML_TYPE_F32);
+-        selected_experts = ggml_cast(ctx0, ggml_scale(ctx0, f_sel, 1.0f / float(hparams.n_group_experts)), GGML_TYPE_I32);
+-        probs = ggml_reshape_3d(ctx0, probs, 1, hparams.n_expert, n_tokens);
+-    } else {
+-        probs = ggml_reshape_3d(ctx0, probs, 1, n_expert, n_tokens);
+-    }
+-
+-    ggml_tensor * weights = ggml_get_rows(ctx0, probs, selected_experts); // [1, n_expert_used, n_tokens]
+-    cb(weights, "ffn_moe_weights", il);
+-
+-
+-    if (gating_op == LLAMA_EXPERT_GATING_FUNC_TYPE_SOFTMAX_WEIGHT) {
+-        weights = ggml_reshape_2d(ctx0, weights, n_expert_used, n_tokens);
+-        weights = ggml_soft_max(ctx0, weights); // [n_expert_used, n_tokens]
+-        weights = ggml_reshape_3d(ctx0, weights, 1, n_expert_used, n_tokens);
+-        cb(weights, "ffn_moe_weights_softmax", il);
+-    }
+-
+-    if (norm_w) {
+-        weights = ggml_reshape_2d(ctx0, weights, n_expert_used, n_tokens);
+-
+-        ggml_tensor * weights_sum = ggml_sum_rows(ctx0, weights); // [1, n_tokens]
+-        cb(weights_sum, "ffn_moe_weights_sum", il);
+-
+-        // Avoid division by zero, clamp to smallest number representable by F16
+-        weights_sum = ggml_clamp(ctx0, weights_sum, 6.103515625e-5, INFINITY);
+-        cb(weights_sum, "ffn_moe_weights_sum_clamped", il);
+-
+-        weights = ggml_div(ctx0, weights, weights_sum); // [n_expert_used, n_tokens]
+-        cb(weights, "ffn_moe_weights_norm", il);
+-
+-        weights = ggml_reshape_3d(ctx0, weights, 1, n_expert_used, n_tokens);
+-    }
+-    if (w_scale != 0.0f && w_scale != 1.0f) {
+-        weights = ggml_scale(ctx0, weights, w_scale);
+-        cb(weights, "ffn_moe_weights_scaled", il);
+-    }
+-
+-    //call early so that topk-moe can be used
+-    ggml_build_forward_expand(gf, weights);
+-
+-    cur = ggml_reshape_3d(ctx0, cur, n_embd, 1, n_tokens);
+-
+-    if (weight_before_ffn) {
+-        // repeat cur to [n_embd, n_expert_used, n_tokens]
+-        ggml_tensor * repeated = ggml_repeat_4d(ctx0, cur, n_embd, n_expert_used, n_tokens, 1);
+-        cur = ggml_mul(ctx0, repeated, weights);
+-        cb(cur, "ffn_moe_weighted", il);
+-    }
+-
+-    ggml_tensor * up = nullptr;
+-    ggml_tensor * experts = nullptr;
+-
+-    if (gate_up_exps) {
+-        // merged gate_up path: one mul_mat_id, then split into gate and up views
+-        ggml_tensor * gate_up = build_lora_mm_id(gate_up_exps, cur, selected_experts, up_exps_s); // [n_ff*2, n_expert_used, n_tokens]
+-        cb(gate_up, "ffn_moe_gate_up", il);
+-
+-        if (up_exps_s) {
+-            cb(gate_up, "ffn_moe_gate_up_scaled", il);
+-        }
+-
+-        if (gate_up_exps_b) {
+-            gate_up = ggml_add_id(ctx0, gate_up, gate_up_exps_b, selected_experts);
+-            cb(gate_up, "ffn_moe_gate_up_biased", il);
+-        }
+-
+-        const int64_t n_ff = gate_up->ne[0] / 2;
+-        cur = ggml_view_3d(ctx0, gate_up, n_ff, gate_up->ne[1], gate_up->ne[2], gate_up->nb[1], gate_up->nb[2], 0);
+-        cb(cur, "ffn_moe_gate", il);
+-        up  = ggml_view_3d(ctx0, gate_up, n_ff, gate_up->ne[1], gate_up->ne[2], gate_up->nb[1], gate_up->nb[2], n_ff * gate_up->nb[0]);
+-        cb(up, "ffn_moe_up", il);
+-    } else {
+-        // separate gate and up path
+-        up = build_lora_mm_id(up_exps, cur, selected_experts, up_exps_s); // [n_ff, n_expert_used, n_tokens]
+-        cb(up, "ffn_moe_up", il);
+-
+-        if (up_exps_s) {
+-            cb(up, "ffn_moe_up_scaled", il);
+-        }
+-
+-        if (up_exps_b) {
+-            up = ggml_add_id(ctx0, up, up_exps_b, selected_experts);
+-            cb(up, "ffn_moe_up_biased", il);
+-        }
+-
+-        if (gate_exps) {
+-            cur = build_lora_mm_id(gate_exps, cur, selected_experts, gate_exps_s); // [n_ff, n_expert_used, n_tokens]
+-            cb(cur, "ffn_moe_gate", il);
+-        } else {
+-            cur = up;
+-        }
+-
+-        if (gate_exps_s) {
+-            cb(cur, "ffn_moe_gate_scaled", il);
+-        }
+-
+-        if (gate_exps_b) {
+-            cur = ggml_add_id(ctx0, cur, gate_exps_b, selected_experts);
+-            cb(cur, "ffn_moe_gate_biased", il);
+-        }
+-    }
+-
+-    const bool has_gate = gate_exps || gate_up_exps;
+-
+-    switch (type_op) {
+-        case LLM_FFN_SILU:
+-            if (gate_exps) {
+-                if (il >= 0) {
+-                    const float limit = hparams.swiglu_clamp_exp[il];
+-                    constexpr float eps = 1e-6f;
+-                    if (limit > eps) {
+-                        up = ggml_clamp(ctx0, up, -limit, limit);
+-                        cb(up, "ffn_moe_up_clamped", il);
+-
+-                        if (arch == LLM_ARCH_DEEPSEEK4) {
+-                            cur = ggml_clamp(ctx0, cur, -INFINITY, limit);
+-                            cb(cur, "ffn_moe_gate_clamped", il);
+-                            cur = ggml_swiglu_split(ctx0, cur, up);
+-                        } else {
+-                            ggml_tensor * gate_act = ggml_silu(ctx0, cur);
+-                            cb(gate_act, "ffn_moe_silu", il);
+-                            gate_act = ggml_clamp(ctx0, gate_act, -INFINITY, limit);
+-                            cb(gate_act, "ffn_moe_silu_clamped", il);
+-                            cur = ggml_mul(ctx0, gate_act, up);
+-                        }
+-                        cb(cur, "ffn_moe_swiglu_limited", il);
+-                        break;
+-                    }
+-                }
+-            }
+-
+-            if (has_gate) {
+-                cur = ggml_swiglu_split(ctx0, cur, up);
+-                cb(cur, "ffn_moe_swiglu", il);
+-            } else {
+-                cur = ggml_silu(ctx0, cur);
+-                cb(cur, "ffn_moe_silu", il);
+-            } break;
+-        case LLM_FFN_GELU:
+-            if (has_gate) {
+-                cur = ggml_geglu_split(ctx0, cur, up);
+-                cb(cur, "ffn_moe_geglu", il);
+-            } else {
+-                cur = ggml_gelu(ctx0, cur);
+-                cb(cur, "ffn_moe_gelu", il);
+-            } break;
+-        case LLM_FFN_SWIGLU_OAI_MOE:
+-            {
+-                // TODO: move to hparams?
+-                constexpr float alpha = 1.702f;
+-                constexpr float limit = 7.0f;
+-                cur = ggml_swiglu_oai(ctx0, cur, up, alpha, limit);
+-                cb(cur, "ffn_moe_swiglu_oai", il);
+-            } break;
+-        case LLM_FFN_RELU:
+-            if (has_gate) {
+-                cur = ggml_reglu_split(ctx0, cur, up);
+-                cb(cur, "ffn_moe_reglu", il);
+-            } else {
+-                cur = ggml_relu(ctx0, cur);
+-                cb(cur, "ffn_moe_relu", il);
+-            } break;
+-        case LLM_FFN_RELU_SQR:
+-            if (has_gate) {
+-                // TODO: add support for gated squared relu
+-                GGML_ABORT("fatal error: gated squared relu not implemented");
+-            } else {
+-                cur = ggml_relu(ctx0, cur);
+-                cur = ggml_sqr(ctx0, cur);
+-                cb(cur, "ffn_moe_relu_sqr", il);
+-            } break;
+-        default:
+-            GGML_ABORT("fatal error");
+-    }
+-
+-    experts = build_lora_mm_id(down_exps, cur, selected_experts, down_exps_s); // [n_embd, n_expert_used, n_tokens]
+-    cb(experts, "ffn_moe_down", il);
+-
+-    if (down_exps_s) {
+-        cb(experts, "ffn_moe_down_scaled", il);
+-    }
+-
+-    if (down_exps_b) {
+-        experts = ggml_add_id(ctx0, experts, down_exps_b, selected_experts);
+-        cb(experts, "ffn_moe_down_biased", il);
+-    }
+-
+-    if (!weight_before_ffn) {
+-        experts = ggml_mul(ctx0, experts, weights);
+-        cb(experts, "ffn_moe_weighted", il);
+-    }
+-
+-    ggml_build_forward_expand(gf, experts);
+-
+-    ggml_tensor * cur_experts[LLAMA_MAX_EXPERTS] = { nullptr };
+-
+-    assert(n_expert_used > 0);
+-
+-    // order the views before the adds
+-    for (uint32_t i = 0; i < hparams.n_expert_used; ++i) {
+-        cur_experts[i] = ggml_view_2d(ctx0, experts, n_embd, n_tokens, experts->nb[2], i*experts->nb[1]);
+-
+-        ggml_build_forward_expand(gf, cur_experts[i]);
+-    }
+-
+-    // aggregate experts
+-    // note: here we explicitly use hparams.n_expert_used instead of n_expert_used
+-    //       to avoid potentially a large number of add nodes during warmup
+-    //       ref: https://github.com/ggml-org/llama.cpp/pull/14753
+-    ggml_tensor * moe_out = cur_experts[0];
+-
+-    for (uint32_t i = 1; i < hparams.n_expert_used; ++i) {
+-        moe_out = ggml_add(ctx0, moe_out, cur_experts[i]);
+-
+-        ggml_build_forward_expand(gf, moe_out);
+-    }
+-
+-    if (hparams.n_expert_used == 1) {
+-        // avoid returning a non-contiguous tensor
+-        moe_out = ggml_cont(ctx0, moe_out);
+-    }
+-
+-    cb(moe_out, "ffn_moe_out", il);
+-
+-    return moe_out;
++    // todo-2-20f / SI-035 — thin forwarder onto the extracted free function
++    // ff_build_moe_ffn (llama-graph-moe.{h,cpp}). The body of this builder now lives
++    // there so the remote worker can REUSE it as a coverage fallback. The head always
++    // passes weights_in == nullptr, so the routing path runs exactly as before and
++    // fork behavior is byte-identical. The member callbacks below carry full LoRA
++    // fidelity (and the PP3 ghost guard inside build_lora_mm_id).
++    return ff_build_moe_ffn(
++        ctx0, gf,
++        [this](ggml_tensor * t, const char * name, int il_) { this->cb(t, name, il_); },
++        [this](ggml_tensor * w, ggml_tensor * c, ggml_tensor * w_s) { return this->build_lora_mm(w, c, w_s); },
++        [this](ggml_tensor * w, ggml_tensor * c, ggml_tensor * ids, ggml_tensor * w_s) { return this->build_lora_mm_id(w, c, ids, w_s); },
++        arch,
++        hparams.n_expert_groups, hparams.n_group_used, hparams.n_expert,
++        hparams.n_group_experts, (il >= 0 ? hparams.swiglu_clamp_exp[il] : 0.0f), hparams.n_expert_used,
++        cur, gate_inp, gate_inp_b, up_exps, up_exps_b, gate_exps, gate_exps_b,
++        down_exps, down_exps_b, exp_probs_b, n_expert, n_expert_used,
++        type_op, norm_w, w_scale, gating_op, il,
++        probs_in, gate_up_exps, gate_up_exps_b, up_exps_s, gate_exps_s, down_exps_s,
++        selected_experts_in, /* weights_in (head: full routing) */ nullptr
++#ifdef LLAMA_SPEEDWAGON
++        , ff_model, ff_pass, n_layer
++#endif
++    );
+ }
+ 
+ // input embeddings with optional lora
+diff --git a/src/llama-graph.h b/src/llama-graph.h
+index 4b5b75c63..028afac44 100644
+--- a/src/llama-graph.h
++++ b/src/llama-graph.h
+@@ -701,6 +701,17 @@ struct llm_graph_params {
+ 
+     llm_graph_result * res;
+ 
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon (todo-8 / T6): pass type is an EXPLICIT graph-build input (seam §6
++    // — NOTHING infers it from n_tokens), and ff_model gives build_moe_ffn access to
++    // the out-of-band ghost/seam registries. ff_pass participates in allow_reuse
++    // (hld D4) so a prefill graph is never silently reused for a decode pass. Stored
++    // as int (ff::ff_pass_type: 0=PREFILL, 1=DECODE) to keep this internal header free
++    // of the ff/seam.h include. Guarded — absent in stock builds.
++    int                 ff_pass  = 0;
++    const llama_model * ff_model = nullptr;
++#endif
++
+     // return true if the "other" params would result in a graph with the same topology as with the current params
+     //   having the same topology allows us to reuse the graph in some cases
+     bool allow_reuse(const llm_graph_params & other) const {
+@@ -762,6 +773,16 @@ struct llm_graph_params {
+             return false;
+         }
+ 
++#ifdef LLAMA_SPEEDWAGON
++        // Speedwagon (hld D4): pass type is a topology key. A same-shape prefill
++        // graph must NOT be reused for a decode pass (head_prefill_local builds local
++        // FFN nodes for prefill, the seam node for decode — §6). Stock has no pass
++        // concept, so this guarded comparison keeps reuse enabled AND pass-correct.
++        if (ff_pass != other.ff_pass) {
++            return false;
++        }
++#endif
++
+         return
+             cparams.embeddings              == other.cparams.embeddings              &&
+             cparams.embeddings_nextn        == other.cparams.embeddings_nextn        &&
+@@ -913,6 +934,12 @@ struct llm_graph_context {
+ 
+     llm_graph_result * res;
+ 
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon (todo-8 / T6): pass type + model handle threaded into build_moe_ffn.
++    const int                 ff_pass  = 0;
++    const llama_model * const ff_model = nullptr;
++#endif
++
+     ggml_context * ctx0 = nullptr;
+     ggml_cgraph  * gf   = nullptr;
+ 
+diff --git a/src/llama-model-loader.cpp b/src/llama-model-loader.cpp
+index 55554735d..b555b32be 100644
+--- a/src/llama-model-loader.cpp
++++ b/src/llama-model-loader.cpp
+@@ -558,6 +558,16 @@ llama_model_loader::llama_model_loader(
+         get_key(llm_kv(LLM_KV_GENERAL_ARCHITECTURE), arch_name, false);
+         llm_kv = LLM_KV(llm_arch_from_string(arch_name));
+ 
++#ifdef LLAMA_SPEEDWAGON
++        // Speedwagon file-kind decision tree + metadata validation (ghost §3
++        // steps 2a-2g, 3a). MUST run before the weights_map loop below: a §5.7
++        // ghost offset trips the stock bounds check inside llama_tensor_weight's
++        // ctor. Fatals here propagate to llama_model_load's catch (error + nullptr).
++        ff_ghost = ff::parse_and_validate(metadata, fname, arch_name);
++        for (const auto & w : ff_ghost.meta.warnings) { LLAMA_LOG_WARN("%s\n", w.c_str()); }
++        for (const auto & n : ff_ghost.meta.notices)  { LLAMA_LOG_DEBUG("%s\n", n.c_str()); }
++#endif
++
+         files.emplace_back(new llama_file(fname.c_str(), "rb", use_direct_io));
+         contexts.emplace_back(ctx);
+ 
+@@ -584,9 +594,19 @@ llama_model_loader::llama_model_loader(
+             if (weights_map.find(tensor_name) != weights_map.end()) {
+                 throw std::runtime_error(format("invalid model: tensor '%s' is duplicated", ggml_get_name(cur)));
+             }
++#ifdef LLAMA_SPEEDWAGON
++            const bool ff_is_ghost = ff_ghost.active() && ff::is_ghost_name(ff_ghost, tensor_name);
++            // Ghost bytes are absent from the file — keep the printed file-size/BPW honest.
++            if (!ff_is_ghost) {
++                n_elements += ggml_nelements(cur);
++                n_bytes    += ggml_nbytes(cur);
++            }
++            weights_map.emplace(tensor_name, llama_tensor_weight(files.back().get(), 0, metadata, cur, ff_is_ghost));
++#else
+             n_elements += ggml_nelements(cur);
+             n_bytes    += ggml_nbytes(cur);
+             weights_map.emplace(tensor_name, llama_tensor_weight(files.back().get(), 0, metadata, cur));
++#endif
+         }
+         uint16_t n_split = 0;
+         get_key(llm_kv(LLM_KV_SPLIT_COUNT), n_split, false);
+@@ -684,6 +704,14 @@ llama_model_loader::llama_model_loader(
+         get_key(llm_kv(LLM_KV_GENERAL_ARCHITECTURE), arch_name, false);
+         llm_kv = LLM_KV(llm_arch_from_string(arch_name));
+ 
++#ifdef LLAMA_SPEEDWAGON
++        // file* entry path (no fname): treat per the ".gguf" decision-tree rows —
++        // file_kind is authoritative, extension unknown (spec OQ3 / hld D3 #3).
++        ff_ghost = ff::parse_and_validate(metadata, /*fname=*/std::string(), arch_name);
++        for (const auto & w : ff_ghost.meta.warnings) { LLAMA_LOG_WARN("%s\n", w.c_str()); }
++        for (const auto & n : ff_ghost.meta.notices)  { LLAMA_LOG_DEBUG("%s\n", n.c_str()); }
++#endif
++
+         files.emplace_back(new llama_file(file));
+         contexts.emplace_back(ctx);
+ 
+@@ -694,9 +722,18 @@ llama_model_loader::llama_model_loader(
+             if (weights_map.find(tensor_name) != weights_map.end()) {
+                 throw std::runtime_error(format("invalid model: tensor '%s' is duplicated", ggml_get_name(cur)));
+             }
++#ifdef LLAMA_SPEEDWAGON
++            const bool ff_is_ghost = ff_ghost.active() && ff::is_ghost_name(ff_ghost, tensor_name);
++            if (!ff_is_ghost) {
++                n_elements += ggml_nelements(cur);
++                n_bytes    += ggml_nbytes(cur);
++            }
++            weights_map.emplace(tensor_name, llama_tensor_weight(files.back().get(), 0, metadata, cur, ff_is_ghost));
++#else
+             n_elements += ggml_nelements(cur);
+             n_bytes    += ggml_nbytes(cur);
+             weights_map.emplace(tensor_name, llama_tensor_weight(files.back().get(), 0, metadata, cur));
++#endif
+         }
+     } else {
+         get_key(llm_kv(LLM_KV_GENERAL_ARCHITECTURE), arch_name, false);
+@@ -1256,6 +1293,32 @@ struct ggml_tensor * llama_model_loader::create_tensor(
+     }
+ 
+     ggml_tensor * t_meta = get_tensor_meta(tn.str().c_str());
++#ifdef LLAMA_SPEEDWAGON
++    if (ff_ghost.active() && ff::is_ghost_name(ff_ghost, tn.str())) {
++        // Ghost tensor (ghost §3 step 5): build a graph-visible but STORAGE-LESS
++        // descriptor in a dedicated no_alloc ghost context. It never enters buft
++        // selection (offload exclusion, ghost §2.9) and never gets a backend
++        // buffer (the ghost context is not in ml.ctx_map). Dims are still validated
++        // against the architecture's expectation via check_tensor_dims.
++        const struct ggml_tensor * cur = check_tensor_dims(tn.str(), ne, !(flags & TENSOR_NOT_REQUIRED));
++        if (cur == NULL) {
++            return NULL;
++        }
++        if (!ff_ghost_ctx) {
++            const size_t n = ff_ghost.ghost_names.size() + 1;
++            struct ggml_init_params gp = {
++                /*.mem_size   =*/ n * ggml_tensor_overhead(),
++                /*.mem_buffer =*/ nullptr,
++                /*.no_alloc   =*/ true,
++            };
++            ff_ghost_ctx.reset(ggml_init(gp));
++        }
++        struct ggml_tensor * tensor = ggml_dup_tensor(ff_ghost_ctx.get(), cur);
++        ggml_set_name(tensor, ggml_get_name(cur));
++        n_created++; // keep done_getting_tensors honest (ghost §2.10 / hld D3 #4)
++        return tensor;
++    }
++#endif
+     ggml_backend_buffer_type_t buft = buft_for_tensor(t_meta);
+     if (buft == nullptr) {
+         return nullptr; // return type is ggml_tensor *
+@@ -1366,8 +1429,26 @@ void llama_model_loader::init_mappings(bool prefetch, llama_mlocks * mlock_mmaps
+ 
+     // compute the total size of all tensors for progress reporting
+     for (const auto & it : weights_map) {
++#ifdef LLAMA_SPEEDWAGON
++        // Ghosts have no backing bytes: excluding them keeps size_data == the real
++        // tensor-data extent, so load_all_data's size_done >= size_data finalizes
++        // (ghost §3 step 4 / hld D3 #5). Also record the extent for stats/4.2.2.
++        if (ff_ghost.active() && ff::is_ghost_name(ff_ghost, it.first)) {
++            continue;
++        }
++#endif
+         size_data += ggml_nbytes(it.second.tensor);
+     }
++#ifdef LLAMA_SPEEDWAGON
++    if (ff_ghost.active()) {
++        size_t extent = 0;
++        for (const auto & it : weights_map) {
++            if (ff::is_ghost_name(ff_ghost, it.first)) { continue; }
++            extent = std::max(extent, it.second.offs + ggml_nbytes(it.second.tensor));
++        }
++        ff_ghost.real_data_extent = extent;
++    }
++#endif
+ }
+ 
+ void llama_model_loader::get_mapping_range(size_t * first, size_t * last, void ** addr, int idx, ggml_context * ctx) const {
+diff --git a/src/llama-model-loader.h b/src/llama-model-loader.h
+index c476026d3..b87fbab24 100644
+--- a/src/llama-model-loader.h
++++ b/src/llama-model-loader.h
+@@ -9,6 +9,12 @@
+ 
+ #include "ggml-cpp.h"
+ 
++#ifdef LLAMA_SPEEDWAGON
++// Speedwagon v0 ghost-tensor loader support (todo-7 / T5). Header-only forward
++// surface; the implementation is the zmq-free ff_ghost lib linked into libllama.
++#include "ff/ghost.h"
++#endif
++
+ #include <cstddef>
+ #include <cstring>
+ #include <map>
+@@ -36,13 +42,27 @@ struct llama_model_loader {
+ 
+         ggml_tensor * tensor;
+ 
+-        llama_tensor_weight(const llama_file * file, uint16_t idx, const struct gguf_context * gguf_ctx, ggml_tensor * tensor) : idx(idx), tensor(tensor) {
++        llama_tensor_weight(const llama_file * file, uint16_t idx, const struct gguf_context * gguf_ctx, ggml_tensor * tensor
++#ifdef LLAMA_SPEEDWAGON
++                            // Speedwagon ghost tensors (todo-7): storage-less weights whose
++                            // backing bytes are intentionally absent from the file (ghost §3 step
++                            // 5). Their offset is alignment-checked in ff::parse_and_validate, NOT
++                            // range-checked here (ghost §2.7). Guarded default keeps the flag-off
++                            // ctor byte-identical to stock.
++                            , bool ff_storageless = false
++#endif
++        ) : idx(idx), tensor(tensor) {
+             const int tensor_idx = gguf_find_tensor(gguf_ctx,  ggml_get_name(tensor));
+             if (tensor_idx < 0) {
+                 throw std::runtime_error(format("tensor '%s' not found in the model", ggml_get_name(tensor)));
+             }
+ 
+             offs = gguf_get_data_offset(gguf_ctx) + gguf_get_tensor_offset(gguf_ctx, tensor_idx);
++#ifdef LLAMA_SPEEDWAGON
++            if (ff_storageless) {
++                return; // ghost: no backing bytes exist; skip the file-bounds check (ghost §3 step 5).
++            }
++#endif
+             if (offs + ggml_nbytes(tensor) < offs || offs + ggml_nbytes(tensor) > file->size()) {
+                 throw std::runtime_error(format("tensor '%s' data is not within the file bounds, model is corrupted or incomplete", ggml_get_name(tensor)));
+             }
+@@ -119,6 +139,16 @@ struct llama_model_loader {
+     ggml_backend_buffer_type_t first_moved_from_buft = nullptr;
+     ggml_backend_buffer_type_t first_moved_to_buft = nullptr;
+ 
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon ghost state (todo-7). Built in the ctor by ff::parse_and_validate
++    // BEFORE the weights_map loop (ghost offsets trip the stock bounds check inside
++    // that loop). ff_ghost_ctx holds the storage-less ghost ggml_tensor descriptors,
++    // created in create_tensor and moved into the model in load_tensors so they
++    // outlive the loader (ghost §2.8 walkability). Guarded — no flag-off footprint.
++    ff::GhostState    ff_ghost;
++    ggml_context_ptr  ff_ghost_ctx;
++#endif
++
+     llama_model_loader(
+         struct gguf_context * metadata,
+         llama_model_set_tensor_data_t set_tensor_data,
+diff --git a/src/llama-model.cpp b/src/llama-model.cpp
+index e07f6e986..ef66acfdf 100644
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -18,6 +18,12 @@
+ 
+ #include "models/models.h"
+ 
++#ifdef LLAMA_SPEEDWAGON
++// Speedwagon (todo-8 / T6): ff::release_seam_state in ~llama_model (ff/ghost.h for
++// release_ghost_state arrives via llama-model-loader.h).
++#include "ff/seam.h"
++#endif
++
+ #include "ggml.h"
+ #include "ggml-cpp.h"
+ 
+@@ -1019,6 +1025,15 @@ llama_model::llama_model(const llama_model_params & params) : params(params), pi
+ }
+ 
+ llama_model::~llama_model() {
++#ifdef LLAMA_SPEEDWAGON
++    // Speedwagon teardown order (todo-8 / T6, seam §3 PP4): Seam state must not
++    // outlive the model — release it (plan + eval-hook registry entry) BEFORE the
++    // ghost state. Both are safe/no-op for a stock load that registered nothing.
++    ff::release_seam_state(*this);
++    // Drop any out-of-band ghost state for this model (no stale registry entry
++    // after free; hld D2). Safe/no-op for a stock load that registered nothing.
++    ff::release_ghost_state(*this);
++#endif
+     for (auto * lora : loras) {
+         delete lora;
+     }
+@@ -1492,6 +1507,34 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
+             tensors_by_name.emplace_back(ggml_get_name(cur), cur);
+         }
+     }
++#ifdef LLAMA_SPEEDWAGON
++    // Ghost tensors live in a dedicated no_alloc context OUTSIDE ml.ctx_map (so the
++    // buffer-creation loop below never allocates a backend buffer for them). Make
++    // them walkable in the tensor-name map so the Seam can introspect them
++    // (ghost §2.8). They stay storage-less: data == nullptr, no buffer.
++    if (ml.ff_ghost.active() && ml.ff_ghost_ctx) {
++        for (auto * cur = ggml_get_first_tensor(ml.ff_ghost_ctx.get()); cur != NULL; cur = ggml_get_next_tensor(ml.ff_ghost_ctx.get(), cur)) {
++            tensors_by_name.emplace_back(ggml_get_name(cur), cur);
++        }
++        // Transfer ownership of the ghost context to the OUT-OF-BAND GhostState —
++        // it is moved into the registry before this load returns and released from
++        // ~llama_model. NOTE (review-2 Bug 3): this is NOT the same lifecycle
++        // pimpl->ctxs_bufs would have given it. ctxs_bufs is populated ABOVE the
++        // no_alloc early return (:~1642), so on a fit-probe load the model owns those
++        // buffers; the ghost publish, by contrast, must be duplicated across that
++        // early return (see the no_alloc branch below) or the ghost ctx is freed with
++        // the loader while tensors_by_name still points into it (use-after-free).
++        // It must NOT enter pimpl->ctxs_bufs: memory_breakdown() asserts exactly one
++        // dummy buffer per ctxs_bufs entry when hparams.no_alloc (the llama-cli
++        // common_fit_params memory probe), and a ghost ctx has ZERO buffers — that
++        // GGML_ASSERT(bufs.size() == 1) at llama-model.cpp was Bug-1 (gap-fix-1).
++        // Out-of-band ownership also keeps ghost bytes out of the fit estimate
++        // (ghosts are the bulk of the model). The raw descriptor pointers already
++        // pushed into tensors_by_name stay valid — moving the ggml_context_ptr does
++        // not relocate the underlying context.
++        ml.ff_ghost.ghost_ctx = std::move(ml.ff_ghost_ctx);
++    }
++#endif
+ 
+     ml.init_mappings(true, use_mlock ? &pimpl->mlock_mmaps : nullptr);
+     pimpl->mappings.reserve(ml.mappings.size());
+@@ -1612,6 +1655,24 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
+     }
+ 
+     if (ml.no_alloc) {
++#ifdef LLAMA_SPEEDWAGON
++        // Fit-probe (common_fit_params) load: stock returns here with no tensor data
++        // read and only dummy buffers. The ghost descriptors, however, are already in
++        // tensors_by_name and owned by ml.ff_ghost.ghost_ctx (published above). Publish
++        // the ghost state to the out-of-band registry NOW — unconditionally across this
++        // early return — so the ghost ggml_context outlives the loader. Without this,
++        // ~llama_model_loader frees ghost_ctx while the model's tensors_by_name still
++        // aliases it: a use-after-free on the default llama-cli fit-probe of every
++        // valid ghost head (review-2 Bug 3). post_load_validate runs with no_alloc=true
++        // so its §5.5 non-ghost-storage leg (which false-fires when the probe leaves
++        // every weight storage-less) is skipped; the ghost §5.4/§5.6 invariants and the
++        // descriptor-map population still run. release_ghost_state in ~llama_model keeps
++        // discarded probe models leak-free.
++        if (ml.ff_ghost.active()) {
++            ff::post_load_validate(ml.ff_ghost, tensors_by_name, /*no_alloc=*/true);
++            ff::register_ghost_state(*static_cast<const llama_model *>(this), std::move(ml.ff_ghost));
++        }
++#endif
+         return true;
+     }
+ 
+@@ -1628,6 +1689,16 @@ bool llama_model_base::load_tensors(llama_model_loader & ml) {
+         }
+     }
+ 
++#ifdef LLAMA_SPEEDWAGON
++    if (ml.ff_ghost.active()) {
++        // ghost §5: cross-check storage invariants over every loaded weight
++        // (fatal on violation), then publish the ghost state out-of-band for the
++        // Seam (T6). Registry is keyed by the llama_model * (hld D2).
++        ff::post_load_validate(ml.ff_ghost, tensors_by_name);
++        ff::register_ghost_state(*static_cast<const llama_model *>(this), std::move(ml.ff_ghost));
++    }
++#endif
++
+     return true;
+ }
+ 
+@@ -2696,6 +2767,10 @@ int32_t llama_model_n_expert(const struct llama_model * model) {
+     return model->hparams.n_expert;
+ }
+ 
++int32_t llama_model_n_expert_used(const struct llama_model * model) {
++    return model->hparams.n_expert_used;
++}
++
+ int32_t llama_model_n_devices(const struct llama_model * model) {
+     return (int32_t)model->devices.size();
+ }
+diff --git a/tools/cli/cli.cpp b/tools/cli/cli.cpp
+index d974a4019..0b4cadddc 100644
+--- a/tools/cli/cli.cpp
++++ b/tools/cli/cli.cpp
+@@ -9,6 +9,17 @@
+ #include "server-context.h"
+ #include "server-task.h"
+ 
++#ifdef LLAMA_SPEEDWAGON
++// Speedwagon v0 (todo-2-32, D-278 (reusable ff_provision unit)): the seam CONTROL/PROVISIONING hook. The seam COMPUTE
++// (ghost loader + eval-callback) already rides libllama; this frontend only needs to arm the
++// live-ghost override before the model load and provision the seam (zmq Dispatcher + plan-sync)
++// after it. ff_provision is executable-side (this TU compiles into _ff_llama-cli, which links
++// it); libllama stays ZeroMQ-free. Env-driven so the upstream arg parser is untouched — the
++// `ff run` wrapper sets FF_*.
++#include "ff/provision.h"
++#include "llama.h"          // llama_get_model
++#endif
++
+ #include <array>
+ #include <atomic>
+ #include <algorithm>
+@@ -408,6 +419,26 @@ int llama_cli(int argc, char ** argv) {
+     SetConsoleCtrlHandler(reinterpret_cast<PHANDLER_ROUTINE>(console_ctrl_handler), true);
+ #endif
+ 
++#ifdef LLAMA_SPEEDWAGON
++    // FF pre-load: arm the live-ghost override + spin the plan-sync control thread (env-driven).
++    // v0 single-slot: force n_parallel=1 (concurrent inference is a later wave). Warmup MUST be
++    // off — a ghost head warmup decode would hit the planless [seam_no_plan] abort before the
++    // seam is provisioned (the eval hook is (re)installed per real decode once the seam is in).
++    const bool ff_engaged = ff::provision::wants_provisioning(ff::provision::config_from_env());
++    if (ff_engaged) {
++        params.n_parallel = 1;
++        params.warmup     = false;
++        std::string ff_err;
++        if (!ff::provision::frontend_pre_load(params.model.path, &ff_err)) {
++            console::error("frankenfence: %s\n", ff_err.c_str());
++            return 1;
++        }
++        if (ff::provision::frontend_force_non_mmap()) {
++            params.use_mmap = false;   // §C2 (D-166 (forces non-mmap)): a live HEAD_GHOST must load non-mmap
++        }
++    }
++#endif
++
+     console::log("\nLoading model... "); // followed by loading animation
+     console::spinner::start();
+     if (!ctx_cli.ctx_server.load_model(params)) {
+@@ -416,6 +447,22 @@ int llama_cli(int argc, char ** argv) {
+         return 1;
+     }
+ 
++#ifdef LLAMA_SPEEDWAGON
++    // FF post-load: provision the seam on the freshly loaded ghost head, BEFORE the inference
++    // thread (start_loop) runs any decode. Every subsequent decode's graph build re-installs the
++    // eval hook (seam_hook_needed), so the seam fires per-token for the whole chat session.
++    if (ff_engaged) {
++        std::string ff_err;
++        llama_model * ff_model = const_cast<llama_model *>(
++            llama_get_model(ctx_cli.ctx_server.get_llama_context()));
++        if (!ff_model || !ff::provision::frontend_post_load(ff_model, &ff_err)) {
++            console::spinner::stop();
++            console::error("frankenfence: %s\n", ff_err.empty() ? "seam provisioning failed" : ff_err.c_str());
++            return 1;
++        }
++    }
++#endif
++
+     ctx_cli.defaults.sampling = params.sampling;
+ 
+     console::spinner::stop();
+diff --git a/tools/cli/main.cpp b/tools/cli/main.cpp
+index cb7d795b6..d3388e669 100644
+--- a/tools/cli/main.cpp
++++ b/tools/cli/main.cpp
+@@ -1,5 +1,22 @@
+ int llama_cli(int argc, char ** argv);
+ 
++#ifdef LLAMA_SPEEDWAGON
++// Speedwagon v0 scaffolding (todo-1). This guarded block proves the
++// LLAMA_SPEEDWAGON definition threads into the CLI executable TU and that
++// ff_core (and, through it, statically-linked ZeroMQ) is genuinely linked into
++// the llama-cli binary. It is NOT a seam/ghost patch point — those land in T5/T6.
++// The call is behind an env-var check so default CLI behavior/output is byte-for-byte
++// unchanged even in a flag-on build; the reference keeps ff::build_info() linked.
++#include "ff/build_info.h"
++#include <cstdio>
++#include <cstdlib>
++#endif
++
+ int main(int argc, char ** argv) {
++#ifdef LLAMA_SPEEDWAGON
++    if (std::getenv("FF_BUILD_INFO")) {
++        std::fprintf(stderr, "%s\n", ff::build_info());
++    }
++#endif
+     return llama_cli(argc, argv);
+ }
+diff --git a/tools/server/server.cpp b/tools/server/server.cpp
+index eafef86ba..0ac65360a 100644
+--- a/tools/server/server.cpp
++++ b/tools/server/server.cpp
+@@ -12,6 +12,19 @@
+ #include "llama.h"
+ #include "log.h"
+ 
++#ifdef LLAMA_SPEEDWAGON
++// Speedwagon v0 (todo-2-32 STEP 2, D-278 (reusable ff_provision unit)): the seam CONTROL/PROVISIONING hook for the
++// long-lived server frontend `_ff_llama-server` (`ff chat` / `ff serve`). The seam COMPUTE
++// (ghost loader + eval-callback) already rides libllama; this frontend only arms the
++// live-ghost override before the model load, provisions the seam (zmq Dispatcher + plan-sync)
++// after it and BEFORE start_loop() runs any request decode, and tears the seam down on the
++// shutdown path (F2). ff_provision is executable-side (this TU compiles into _ff_llama-server,
++// which links it); libllama stays ZeroMQ-free. Env-driven (FF_*) so the upstream arg parser is
++// untouched — the `ff chat`/`ff serve` wrappers set the envs. Stock `llama-server` compiles
++// this same server.cpp WITHOUT the define (via llama-server-impl) and stays byte-honest stock.
++#include "ff/provision.h"
++#endif
++
+ #include <atomic>
+ #include <clocale>
+ #include <exception>
+@@ -374,6 +387,13 @@ int llama_server(int argc, char ** argv) {
+             g_stream_sessions.stop_gc();
+             ctx_http.stop();
+             ctx_server.terminate();
++#ifdef LLAMA_SPEEDWAGON
++            // F2 (todo-2-32 STEP 2): tear the seam down AFTER the decode loop has stopped
++            // (ctx_server.terminate()) and BEFORE llama_backend_free() + process exit — closes
++            // the Dispatcher/telemetry sockets and joins the plan-sync control thread so the
++            // process_context static destructor's zmq_ctx_term has nothing open to block on.
++            ff::provision::frontend_teardown();
++#endif
+             llama_backend_free();
+         };
+ 
+@@ -391,6 +411,29 @@ int llama_server(int argc, char ** argv) {
+             });
+         }
+ 
++#ifdef LLAMA_SPEEDWAGON
++        // FF pre-load: arm the live-ghost override + spin the plan-sync control thread
++        // (env-driven). v0 single-slot: force n_parallel=1 (concurrent inference is a later
++        // wave). Warmup MUST be off — a ghost-head warmup decode would hit the planless
++        // [seam_no_plan] abort before the seam is provisioned (F1). The seam is installed in
++        // FF post-load below, BEFORE start_loop() runs any request decode.
++        const bool ff_engaged = ff::provision::wants_provisioning(ff::provision::config_from_env());
++        if (ff_engaged) {
++            params.n_parallel = 1;
++            params.warmup     = false;
++            std::string ff_err;
++            if (!ff::provision::frontend_pre_load(params.model.path, &ff_err)) {
++                SRV_ERR("frankenfence: %s\n", ff_err.c_str());
++                clean_up();
++                if (ctx_http.thread.joinable()) { ctx_http.thread.join(); }
++                return 1;
++            }
++            if (ff::provision::frontend_force_non_mmap()) {
++                params.use_mmap = false;   // §C2 (D-166 (forces non-mmap)): a live HEAD_GHOST must load non-mmap
++            }
++        }
++#endif
++
+         if (!ctx_server.load_model(params)) {
+             clean_up();
+             if (ctx_http.thread.joinable()) {
+@@ -400,6 +443,24 @@ int llama_server(int argc, char ** argv) {
+             return 1;
+         }
+ 
++#ifdef LLAMA_SPEEDWAGON
++        // FF post-load: provision the seam on the freshly loaded ghost head, BEFORE start_loop()
++        // processes any request (no decode has run yet). Every subsequent decode's graph build
++        // re-installs the eval hook (seam_hook_needed), so the seam fires per-token for the whole
++        // server session. Blocks until the pushed plan is PROVISIONED (ack-after-provision, D5).
++        if (ff_engaged) {
++            std::string ff_err;
++            llama_model * ff_model = const_cast<llama_model *>(
++                llama_get_model(ctx_server.get_llama_context()));
++            if (!ff_model || !ff::provision::frontend_post_load(ff_model, &ff_err)) {
++                SRV_ERR("frankenfence: %s\n", ff_err.empty() ? "seam provisioning failed" : ff_err.c_str());
++                clean_up();
++                if (ctx_http.thread.joinable()) { ctx_http.thread.join(); }
++                return 1;
++            }
++        }
++#endif
++
+         routes.update_meta(ctx_server);
+         ctx_http.is_ready.store(true);
+ 

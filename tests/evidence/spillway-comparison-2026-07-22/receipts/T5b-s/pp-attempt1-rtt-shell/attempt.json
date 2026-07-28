@@ -1,0 +1,10 @@
+{
+  "schema": "t5b-s-excluded-attempt-v1",
+  "group": "pp",
+  "accepted": false,
+  "model_launch_reached": false,
+  "reason": "RTT helper compound local declaration expanded label before assignment under set -u; head stopped before RPC discovery and server launch",
+  "cleanup_proved": true,
+  "orchestration_rc_was_misleading": true,
+  "recorded_at_epoch": 1784749553.0384586
+}

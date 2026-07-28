@@ -1,0 +1,11 @@
+
+
+def unique_ratio(text):
+    """Return the ratio of unique words to total words.
+    
+    If the text is empty or contains no words, return 0.0.
+    """
+    tokens = tokenize(text)
+    if not tokens:
+        return 0.0
+    return

@@ -1,0 +1,6 @@
+todo-2-8 SPILLWAY (stock llama.cpp built-in RPC) — decode ms/tok, honest numbers
+reps counted = non-warmup, rc==0, per_token_ms present
+
+local     n=7 mean=47.75 +/- 1.04 ms/tok  (20.94 tok/s)  range[45.83,49.13]  reps=[47.44, 45.83, 49.13, 47.46, 47.77, 48.18, 48.44]
+matched   n=7 mean=1289.13 +/- 22.03 ms/tok  (0.78 tok/s)  range[1267.47,1331.32]  reps=[1280.26, 1331.32, 1303.12, 1276.25, 1291.1, 1274.37, 1267.47]
+all40     n=7 mean=57.44 +/- 16.98 ms/tok  (17.41 tok/s)  range[48.54,95.81]  reps=[51.48, 48.54, 95.81, 52.36, 51.25, 52.71, 49.96]

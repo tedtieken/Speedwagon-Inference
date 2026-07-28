@@ -1,0 +1,3 @@
+0.10.992.506 I load_tensors:        CUDA0 model buffer size = 12601.03 MiB
+0.10.992.507 I load_tensors:        CUDA1 model buffer size = 11952.00 MiB
+0.10.992.508 I load_tensors: RPC0[expert-box.example:50052] model buffer size = 102288.00 MiB

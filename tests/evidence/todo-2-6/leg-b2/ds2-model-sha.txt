@@ -1,0 +1,1 @@
+5d33e5f045c7a03351c319aafc8afdad94b69d07bb68f36dc9bb5af340b343a4  /path/to/scratch/models/DeepSeek-V2-Lite-Chat.Q4_K_M.gguf

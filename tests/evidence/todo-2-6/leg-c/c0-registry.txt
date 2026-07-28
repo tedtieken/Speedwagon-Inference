@@ -1,0 +1,19 @@
+# V-c0 build proof + registry (todo-2-6 leg c) — 2026-07-12T23:39:27Z
+## pin
+64bf7a99d98be85b769e4bd50106649011357c3b
+## toolchain: user-space glslc (OQ-3 default — apt-get download glslc+libshaderc1+spirv-headers, dpkg -x, no root)
+shaderc 2026.1-1
+## ldd
+	libggml.so.0 => /home/user/ffseam-2-6/build-vulkan/bin/libggml.so.0 (0x000072821f6f2000)
+	libggml-cpu.so.0 => /home/user/ffseam-2-6/build-vulkan/bin/libggml-cpu.so.0 (0x000072821f52d000)
+	libggml-base.so.0 => /home/user/ffseam-2-6/build-vulkan/bin/libggml-base.so.0 (0x000072821f459000)
+	libggml-vulkan.so.0 => /home/user/ffseam-2-6/build-vulkan/bin/libggml-vulkan.so.0 (0x000072821bc00000)
+	libvulkan.so.1 => /usr/lib/x86_64-linux-gnu/libvulkan.so.1 (0x000072821ef11000)
+## registry
+ggml_vulkan: Found 2 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 3090 (NVIDIA) | uma: 0 | fp16: 1 | bf16: 1 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+ggml_vulkan: 1 = Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+ggml device registry: 3 device(s)
+  [0] name=Vulkan0 type=1 desc="NVIDIA GeForce RTX 3090" mem free/total = 24098 / 24576 MiB
+  [1] name=Vulkan1 type=2 desc="Radeon 8060S Graphics (RADV STRIX_HALO)" mem free/total = 96682 / 96986 MiB
+  [2] name=CPU type=0 desc="AMD RYZEN AI MAX+ 395 w/ Radeon 8060S" mem free/total = 62901 / 62901 MiB

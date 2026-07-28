@@ -1,0 +1,5 @@
+ggml_cuda: load_cfg repack=0 device=CUDA0 (FF_KGGML_REPACK=<unset>; repack N/A-by-construction on device lanes, D-b4)
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24126 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
+ggml_cuda: weights resident on device=CUDA0 nbytes_resident=9527361536
+ff-worker: serving Node 'gcuda-worker' (box 'dev-box')

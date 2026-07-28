@@ -1,0 +1,84 @@
+T5 EVIDENCE MANIFEST
+====================
+
+Campaign: R720 397B explicit-hotness T5
+Date: 2026-07-21
+Verdict: PASS
+
+Topology
+--------
+60 MoE layers, 512 routed experts/layer, top-10.
+Per layer: GPU0 hottest 16; GPU1 next-hot 28; R720 RAM 234; worker-box RAM 234.
+CPU remainder split: alternating post-GPU hotness ranks, exact 50/50 cardinality.
+Total static ownership: 30,720 unique layer/expert pairs, no gaps or overlaps.
+
+Hosts
+-----
+a-second-box: user@expert-box.example, 2x Tesla V100 PCIe 16 GB, 247 GiB RAM.
+worker-box: user@expert-box.example, CPU-only worker, 247 GiB RAM, direct 1 GbE eno1 route.
+
+Provenance
+----------
+ffseam revision staged: b438b4fc946f5eb0be793d8bed155099267df1bb
+llama.cpp upstream pin: 152d337fadb93c2a099653c4072d5512c92c5bfd
+ff-head SHA-256: 335c917da17d3477642771a0767d9cc43a8316ad174d6eb088063516e5300caa
+libffkggml.so SHA-256: 702e299b1023591259a77b9d860abafe927f0e928ead7dc4fae9ba272d1fbbe3
+swarm SHA-256: 155364849815b3b48de90207aec5ac019c1db077dcb1433d33c7693e569158cd
+roster SHA-256: 019b5d2fe36bc3124fca3571dbb5f8c6cbcb613672d3ad8d12dd264cdfb47790
+head-t5.gguf_ff SHA-256: 5d7ee074ad43f4cf82f7d0d9d65294456275587ec624521a59cd3019c00f1644
+shard manifest SHA-256: 36137dc050f363d9f00be925df616ba3c7317f5948b8f3c7fa0d9df60dd496d7
+
+Primary files
+-------------
+CAMPAIGN_SUMMARY.txt       Human closeout and interpretation.
+COMMANDS.txt               Reproducible staging/build/launch/run ledger.
+MANIFEST.txt               This file.
+swarm.yaml                 Exact executed topology.
+swarm-a-second-box-t5.yaml         Named copy of exact executed topology.
+roster.json                Full ranked roster and four-lane membership.
+coverage.tsv               Preserved T2 routing coverage prediction.
+summary.json               Machine-readable independent closeout.
+results.tsv                Compact measured performance table.
+summarize.py               Independent raw-evidence validator/summarizer.
+run_cells.sh               Current-CLI measured runner with per-cell gates.
+    [correction 2026-07-23] not shipped: LAN-orchestration runner embedding raw private worker endpoints (an ssh remote-drive to a private LAN address), pruned by the D-228 LAN-driver exclusion rule.
+launch_worker.sh            Four-node production Receiver launcher.
+ff_worker_witness.py       Evidence-only compute/residency wrapper.
+restamp_head.py            C8 swarm-hash restamper used for head-t5.
+verify_shards.py           Full manifest/shard verifier.
+restamp.log                Exact C8 and head hashes.
+    [correction 2026-07-23] not shipped: log-class receipt — the `.log` extension is gitignored transient run noise (never force-added for T5), so the committed-HEAD export never carries it.
+build-provenance.sha256    R720 binary/config/roster hashes.
+SOURCE_REVISION.txt        Staged source revision witness.
+
+Raw run evidence
+----------------
+run/doctor.json            Live schema/head/C8/worker/Builder preflight at n_ubatch=512.
+run/smoke/                 Accepted four-token smoke.
+run/pp512-warmup/          Excluded warmup.
+run/pp512-r1..r5/          Five measured native pp512 cells.
+run/tg32-warmup/           Excluded warmup.
+run/tg32-r1..r5/           Five measured tg32 cells.
+run/*.stats.json           Final cumulative R720 worker witnesses.
+worker/worker-box-*.json       Final remote worker and integrity witnesses.
+run/final-a-second-box.txt         Final resident process/GPU/RAM/network snapshot.
+worker/final-worker-box.txt    Final remote process/RAM/network snapshot.
+run/post-shutdown-a-second-box.txt Post-shutdown R720 resource witness.
+worker/post-shutdown-worker-box.txt Post-shutdown remote resource witness.
+run/shard-verification-a-second-box.json Full 30,720-file post-run integrity result.
+worker/shard-verification-worker-box.json Full 30,720-file post-run integrity result.
+
+Acceptance totals
+-----------------
+Accepted cells: 13 (smoke + 2 warmups + 10 measured).
+Expected/observed assignments: 1,960,800 / 1,960,800.
+All accepted events successful; retry_count=0; wire mode; drops=0.
+All four worker failure counters: 0.
+All four worker cache_stats: null.
+Measured pp512 token hashes identical across r1..r5.
+Measured tg32 token hashes identical across r1..r5.
+Post-run shard mismatches: 0 on both hosts.
+
+Known evidence note
+-------------------
+The pre-acceptance --prompt-file newline failure was overwritten by the accepted smoke directory; its cause and disposition are retained in CAMPAIGN_SUMMARY.txt. No performance cell was accepted from that attempt.

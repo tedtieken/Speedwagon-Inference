@@ -1,0 +1,6 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24126 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
+ff-worker-cpp: ggml loaded 1664 experts over 26 layers, hidden=2048 inter=1408 buffer=plain repack_available=false device=CUDA0 resident~9527.4MB
+ff-kggml: NOTE num_threads=8 is a CPU-only knob; IGNORED on device 'CUDA0' (D-b1, declared)
+ff-worker-cpp: READY mode=ggml name=ipcG hidden=2048 mgmt=ipc:///tmp/fft26-ipc/m.sock reop=ipc:///tmp/fft26-ipc/r.sock
+ff-worker-cpp: STOP

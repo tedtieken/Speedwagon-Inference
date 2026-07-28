@@ -1,0 +1,10 @@
+PING expert-box.example (expert-box.example) 56(84) bytes of data.
+64 bytes from expert-box.example: icmp_seq=1 ttl=64 time=0.307 ms
+64 bytes from expert-box.example: icmp_seq=2 ttl=64 time=0.279 ms
+64 bytes from expert-box.example: icmp_seq=3 ttl=64 time=0.315 ms
+64 bytes from expert-box.example: icmp_seq=4 ttl=64 time=0.318 ms
+64 bytes from expert-box.example: icmp_seq=5 ttl=64 time=0.284 ms
+
+--- expert-box.example ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4133ms
+rtt min/avg/max/mdev = 0.279/0.300/0.318/0.016 ms

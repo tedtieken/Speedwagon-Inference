@@ -1,0 +1,2 @@
+{"label":"before_head_stop","epoch_ns":1784748962650932164,"pid":0,"net":{"rx_bytes":824161102723,"tx_bytes":976941915778,"rx_packets":670753878,"tx_packets":682934479,"rx_errors":0,"tx_errors":0,"rx_dropped":166358,"tx_dropped":0}}
+{"label":"after_head_stop","epoch_ns":1784748962697996351,"pid":0,"net":{"rx_bytes":824161102783,"tx_bytes":976941915778,"rx_packets":670753879,"tx_packets":682934479,"rx_errors":0,"tx_errors":0,"rx_dropped":166358,"tx_dropped":0}}

@@ -1,0 +1,21 @@
+{
+  "label": "r5",
+  "ok": true,
+  "errors": [],
+  "tokens": [
+    220
+  ],
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 512,
+    "prompt_ms": 67633.259,
+    "prompt_per_token_ms": 132.096208984375,
+    "prompt_per_second": 7.570239961377581,
+    "predicted_n": 1,
+    "predicted_ms": 0.001,
+    "predicted_per_token_ms": 0.001,
+    "predicted_per_second": 1000000.0
+  },
+  "stop": true,
+  "stopped_eos": null
+}

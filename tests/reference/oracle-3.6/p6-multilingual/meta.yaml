@@ -1,0 +1,25 @@
+{
+  "n_generated": 64,
+  "n_predict": 64,
+  "name": "p6-multilingual",
+  "prompt_tokens": 82,
+  "request_params": {
+    "cache_prompt": false,
+    "ignore_eos": true,
+    "n_probs": 5,
+    "post_sampling_probs": false,
+    "return_tokens": true,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "run_tag": "A",
+  "stop_reason": "limit",
+  "timings_ms": {
+    "client_wall_ms": 2761.1,
+    "predicted_ms": 2253.888,
+    "prompt_ms": 476.744
+  },
+  "tokens_sha256": "c683aa9bb2f6ecb1d236fa08891d50f1820592d4d09d137ef8073d3e417ce566"
+}

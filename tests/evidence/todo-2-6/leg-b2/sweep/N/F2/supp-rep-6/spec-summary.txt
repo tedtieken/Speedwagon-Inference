@@ -1,0 +1,2 @@
+SPEC_SUMMARY mode=replay spec_k=2 n_passes=3 n_tokens=6 n_drafted_passes=3 mean_accepted=0.6667 tainted_at=5
+SPEC_TAINT tainted_at=5 clean_prefix=5 (batch-shape flip vs replay source; B-3)

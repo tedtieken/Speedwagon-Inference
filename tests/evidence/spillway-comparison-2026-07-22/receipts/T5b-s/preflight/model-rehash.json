@@ -1,0 +1,80 @@
+{
+  "schema": "t5b-s-model-rehash-v1",
+  "finalized_at_epoch": 1784748934.1148233,
+  "part_elapsed_s_sum": 1029.3882657909999,
+  "parts": [
+    {
+      "name": "Qwen3.5-397B-A17B-Q4_K_M-00001-of-00007.gguf",
+      "size_bytes": 38737563232,
+      "expected_size_bytes": 38737563232,
+      "sha256": "4ae82c0459d8ca039a738f922222a27211b5daaafcf17a9524875ea281aaa168",
+      "expected_sha256": "4ae82c0459d8ca039a738f922222a27211b5daaafcf17a9524875ea281aaa168",
+      "elapsed_s": 167.45784442703007,
+      "ok": true
+    },
+    {
+      "name": "Qwen3.5-397B-A17B-Q4_K_M-00002-of-00007.gguf",
+      "size_bytes": 39320725216,
+      "expected_size_bytes": 39320725216,
+      "sha256": "09f77641e454535bf77bfe68c3b9e4c542e511d56155994c241da05f508fb708",
+      "expected_sha256": "09f77641e454535bf77bfe68c3b9e4c542e511d56155994c241da05f508fb708",
+      "elapsed_s": 169.46360883797752,
+      "ok": true
+    },
+    {
+      "name": "Qwen3.5-397B-A17B-Q4_K_M-00003-of-00007.gguf",
+      "size_bytes": 39950899456,
+      "expected_size_bytes": 39950899456,
+      "sha256": "a931b33c0a4ca8b203833cdf382ad6f389f1a104f46cf5f6c388ab6376e28eaa",
+      "expected_sha256": "a931b33c0a4ca8b203833cdf382ad6f389f1a104f46cf5f6c388ab6376e28eaa",
+      "elapsed_s": 172.52860502898693,
+      "ok": true
+    },
+    {
+      "name": "Qwen3.5-397B-A17B-Q4_K_M-00004-of-00007.gguf",
+      "size_bytes": 39319643872,
+      "expected_size_bytes": 39319643872,
+      "sha256": "a1b677f45ab2aa5e3b0e962a32b6861a6a2ef585c4df51285884e357e128c712",
+      "expected_sha256": "a1b677f45ab2aa5e3b0e962a32b6861a6a2ef585c4df51285884e357e128c712",
+      "elapsed_s": 168.4098474130151,
+      "ok": true
+    },
+    {
+      "name": "Qwen3.5-397B-A17B-Q4_K_M-00005-of-00007.gguf",
+      "size_bytes": 39958223232,
+      "expected_size_bytes": 39958223232,
+      "sha256": "6c5eabcce9efd6cd5796fbba5f7984f4fc1cb2973b2877d90caff9da4a0adea1",
+      "expected_sha256": "6c5eabcce9efd6cd5796fbba5f7984f4fc1cb2973b2877d90caff9da4a0adea1",
+      "elapsed_s": 169.7153802610119,
+      "ok": true
+    },
+    {
+      "name": "Qwen3.5-397B-A17B-Q4_K_M-00006-of-00007.gguf",
+      "size_bytes": 39109518656,
+      "expected_size_bytes": 39109518656,
+      "sha256": "9f13bb2364e31763bd40689780a59057db661612535d3e86a0d0e5aa358f9fc0",
+      "expected_sha256": "9f13bb2364e31763bd40689780a59057db661612535d3e86a0d0e5aa358f9fc0",
+      "elapsed_s": 164.47996387298917,
+      "ok": true
+    },
+    {
+      "name": "Qwen3.5-397B-A17B-Q4_K_M-00007-of-00007.gguf",
+      "size_bytes": 4194108128,
+      "expected_size_bytes": 4194108128,
+      "sha256": "bdaeeb2f4e40ef7c1eea0e93e8ef38a3b8af8905c38fe992bb46d0bd5e43baea",
+      "expected_sha256": "bdaeeb2f4e40ef7c1eea0e93e8ef38a3b8af8905c38fe992bb46d0bd5e43baea",
+      "elapsed_s": 17.333015949989203,
+      "ok": true
+    }
+  ],
+  "all_parts_ok": true,
+  "total_bytes": 240590681792,
+  "source_set_algorithm": "sha256 over ordered name:part_sha256\\n lines (campaign b438b4fc ff/split/run.py)",
+  "source_set_sha256": "579a61677f391168fd43726751d7fc59018219351ac61a31b4adc3eee45c5852",
+  "expected_source_set_sha256": "579a61677f391168fd43726751d7fc59018219351ac61a31b4adc3eee45c5852",
+  "source_set_ok": true,
+  "content_id": "sha256:b1f960cb78555b5d511a168f18c8774315c45d7e70eea2686bf9da9dd2a8dc88",
+  "origin": "UNAVAILABLE: no repository record found beside local or NAS source; bytes bound by verified part/source-set hashes",
+  "attempt1_note": "All part rows were valid; final assertion failed because the receipt command encoded the aggregate line separator as literal backslash-n. This finalizer applies the authoritative newline algorithm without rereading model bytes.",
+  "raw_attempt_log": "/home/user/spillway397/evidence/T5b-s/preflight/model-rehash-attempt1.log"
+}

@@ -1,0 +1,7 @@
+# V-c0 isolation K-sweep, Vulkan1 (8060S RADV), gate22 L10 x64, k=8, 200 reps — 2026-07-12T23:40:10Z
+sweep device=Vulkan1 repack_available=0 nbytes_resident=130547712 reps=200 k=8
+  K=1  per-call us: p50=138.4 mean=143.3 p95=172.7 min=132.8 max=215.2
+  K=2  per-call us: p50=242.3 mean=256.0 p95=290.2 min=232.9 max=424.3
+  K=4  per-call us: p50=498.2 mean=499.6 p95=521.3 min=466.5 max=553.1
+  K=8  per-call us: p50=856.3 mean=859.2 p95=881.1 min=828.8 max=921.0
+  K=16 per-call us: p50=1834.9 mean=1836.7 p95=1871.2 min=1797.3 max=1917.2

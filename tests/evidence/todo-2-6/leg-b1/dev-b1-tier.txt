@@ -1,0 +1,65 @@
+# todo-2-6 leg (b) V-b1 dev-side evidence — 2026-07-12T22:15:52Z
+## V-b1.4/V-b1.2 device-independent cells (dev box; CUDA cells SKIP-declared here, run on the-reference-workstation)
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /path/to/speedwagon/python/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /path/to/speedwagon/python
+configfile: pyproject.toml
+collecting ... collected 40 items
+
+tests/test_ggml_cuda.py::test_registry_resolves_ggml_cuda PASSED         [  2%]
+tests/test_ggml_cuda.py::test_swarm_ggml_cuda_lane_with_device_id_validates PASSED [  5%]
+tests/test_ggml_cuda.py::test_swarm_device_id_still_rejected_on_cpu_kinds PASSED [  7%]
+tests/test_ggml_cuda.py::test_swarm_unknown_kind_stays_fail_closed PASSED [ 10%]
+tests/test_ggml_cuda.py::test_builder_98_round_trips_ggml_cuda PASSED    [ 12%]
+tests/test_ggml_cuda.py::test_import_safe_and_kind PASSED                [ 15%]
+tests/test_ggml_cuda.py::test_device_string_derivation PASSED            [ 17%]
+tests/test_ggml_cuda.py::test_fp32_lane_assertion_inherited PASSED       [ 20%]
+tests/test_ggml_cuda.py::test_unknown_device_fails_structurally PASSED   [ 22%]
+tests/test_ggml_cuda.py::test_cuda_load_describe_footprint SKIPPED (...) [ 25%]
+tests/test_ggml_cuda.py::test_cuda_compute_parity_vs_cpu_envelope SKIPPED [ 27%]
+tests/test_ggml_cuda.py::test_cuda_determinism_5x_byte_exact SKIPPED     [ 30%]
+tests/test_ggml_cuda.py::test_cuda_fail_fast_cells SKIPPED (DECLARED...) [ 32%]
+tests/test_ggml_cpu_backend.py::test_import_does_not_dlopen PASSED       [ 35%]
+tests/test_ggml_cpu_backend.py::test_fp32_lane_assertion PASSED          [ 37%]
+tests/test_ggml_cpu_backend.py::test_load_and_describe PASSED            [ 40%]
+tests/test_ggml_cpu_backend.py::test_activation_crosscheck_mismatch_raises PASSED [ 42%]
+tests/test_ggml_cpu_backend.py::test_activation_crosscheck_silu_matches PASSED [ 45%]
+tests/test_ggml_cpu_backend.py::test_ds2_loads_under_product_repack_default PASSED [ 47%]
+tests/test_ggml_cpu_backend.py::test_compute_writes_into_caller_owned_out_no_alloc PASSED [ 50%]
+tests/test_ggml_cpu_backend.py::test_compute_deterministic PASSED        [ 52%]
+tests/test_ggml_cpu_backend.py::test_load_missing_shard_raises PASSED    [ 55%]
+tests/test_ggml_cpu_backend.py::test_compute_structural_violation_raises PASSED [ 57%]
+tests/test_ggml_cpu_backend.py::test_compute_abi_boundary_guards PASSED  [ 60%]
+tests/test_ggml_cpu_backend.py::test_double_load_raises PASSED           [ 62%]
+tests/test_pytorch_cuda.py::test_u0_registry_resolves PASSED             [ 65%]
+tests/test_pytorch_cuda.py::test_u0_swarm_cuda_lane_with_device_id_validates PASSED [ 67%]
+tests/test_pytorch_cuda.py::test_u0_swarm_cuda_lane_without_device_id_validates PASSED [ 70%]
+tests/test_pytorch_cuda.py::test_u0_device_id_on_cpu_lane_rejects PASSED [ 72%]
+tests/test_pytorch_cuda.py::test_u0_device_id_negative_on_cuda_lane_rejects PASSED [ 75%]
+tests/test_pytorch_cuda.py::test_u0_other_reserved_fields_still_rejected_on_cuda_lane[tier] PASSED [ 77%]
+tests/test_pytorch_cuda.py::test_u0_other_reserved_fields_still_rejected_on_cuda_lane[vram_budget_mb] PASSED [ 80%]
+tests/test_pytorch_cuda.py::test_u0_other_reserved_fields_still_rejected_on_cuda_lane[priority] PASSED [ 82%]
+tests/test_pytorch_cuda.py::test_u0_builder_98_accepts_matching_and_rejects_mismatch PASSED [ 85%]
+tests/test_pytorch_cuda.py::test_u1_load_guard_names_torch_build PASSED  [ 87%]
+tests/test_pytorch_cuda.py::test_u2_load_describe_footprint SKIPPED      [ 90%]
+tests/test_pytorch_cuda.py::test_u3_golden_compare_vs_cpu SKIPPED (D...) [ 92%]
+tests/test_pytorch_cuda.py::test_u4_determinism_repeat_compute SKIPPED   [ 95%]
+tests/test_pytorch_cuda.py::test_u5_out_buffer_discipline SKIPPED (D...) [ 97%]
+tests/test_pytorch_cuda.py::test_u6_pass_blindness_batch1_and_batch64 SKIPPED [100%]
+
+======================== 31 passed, 9 skipped in 1.41s =========================
+
+## V-b1.1 ctest cells (hermetic U-DEV + facade U-DEV-ABI)
+1/2 Test #108: test-ff-kggml-topology ...........   Passed    0.01 sec
+2/2 Test #109: test-ff-ffkggml-capi .............   Passed    0.09 sec
+100% tests passed, 0 tests failed out of 2
+
+## V-b1.3 G-BYTE CPU-path regression (byte-exact, engine==engine): test-ff-kggml byteident
+ok: payload sized
+ok: U-2 handler==independent replay n_tokens=17 threads=16
+ok: U-2 thread-count invariance n_tokens=17 threads=16
+RECORD: plain-vs-repack max|delta| n_tokens=17 = 3.216e-05 (byte-equal=false)
+byteident: PASS (0 failures)
+
+## V-b1.3 supplement: U-DEV-1 nullptr/CPU == legacy BIT-EXACT + U-FACADE facade==direct bit-identity (inside the ctest cells above)

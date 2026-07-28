@@ -1,0 +1,36 @@
+# PERF n>=5 (todo-2-15 iteration 2, review-1 gap-fix action 4) — the per-token-TESTED
+# number re-measured at the row's required sample discipline. Quiet box (post-gate),
+# stationary config = the E-STRANGER-matched invocation.
+config:
+  swarm: /path/to/scratch/swarms/gate21-ggml.yaml   # backend: ggml_cpu, fp32
+  split: gate21-ggml (layers 10,25 intercept, 256 experts, prefill-local, same-box ipc)
+  invocation: "ff run --prefill-local --ctx-size 4096 --n-batch 2048 --n-ubatch 512
+    --threads 16 --threads-batch 16 --intercept-timeout-ms 60000
+    --prompt-file p1-basic.txt --n-predict 8"
+  worker: packaged ff-worker --from-swarm (GgmlCpuBackend, persistent across reps)
+reps:
+  - {rc: 0, decode_ms: 664.089, per_token_ms: 83.011}
+  - {rc: 0, decode_ms: 698.728, per_token_ms: 87.341}
+  - {rc: 0, decode_ms: 700.066, per_token_ms: 87.508}
+  - {rc: 0, decode_ms: 631.708, per_token_ms: 78.964}
+  - {rc: 0, decode_ms: 680.482, per_token_ms: 85.060}
+decode_per_token_ms:
+  n: 5
+  mean: 84.38
+  stdev: 3.54        # sample (n-1); population 3.17
+  range: [78.96, 87.51]
+  tok_per_s_mean: 11.85
+determinism:
+  tokens_md5: 13363fc2646ae7202f09d2a58b9eac88
+  note: >-
+    all 5 reps produced byte-identical tokens, equal to the committed E-STRANGER
+    tokens.txt (and to the reviewer's independent re-run) — greedy decode through the
+    productized ggml_cpu worker is run-to-run stable.
+context: >-
+  The iteration-1 single-run number (94.5 ms/tok) and the reviewer's independent re-run
+  (87.2) sit at/above this sample's upper range — consistent with those runs sharing the
+  box with other work (the ~8% spread review-1 F3 predicted is real; this n=5 is the
+  honest estimate). Config caveat unchanged: 2-layer intercept, same-box ipc — NOT
+  comparable to the all-40-remote T23/inc-2 ~8.6 tok/s headline. The load-bearing PERF
+  result remains the E-MARSHAL per-layer equivalence (productized == C++ direct within
+  noise); this file closes the n>=5 sample-discipline gap for the per-token-TESTED row.

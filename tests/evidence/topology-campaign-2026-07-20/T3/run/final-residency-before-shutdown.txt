@@ -1,0 +1,24 @@
+2026-07-20T18:07:36,884165096+00:00
+NVIDIA_APPS
+GPU-ff74c968-aafb-5716-1d59-1bc443cc2d45, 1348199, 12558 MiB
+NVIDIA_GPUS
+0, 9 MiB, 16136 MiB, 0 %
+1, 12567 MiB, 3578 MiB, 0 %
+PROCESSES
+    PID   RSS    VSZ NLWP STAT     ELAPSED
+1341103 216579312 220502036 49 Sl    28:59
+1348199 664392 59672304 51 Sl        18:04
+CPU_STATUS
+VmRSS:	216579312 kB
+VmSwap:	       0 kB
+Threads:	49
+Cpus_allowed_list:	0-31
+Mems_allowed_list:	0-1
+GPU_LOG_CONTRACT
+ggml_cuda: load_cfg repack=0 device=CUDA1 (FF_KGGML_REPACK=<unset>; repack N/A-by-construction on device lanes, D-b4)
+ggml_cuda: weights resident on device=CUDA1 nbytes_resident=12799180800
+ff-worker-stats: serving Node 'a-second-box-gpu' (box 'a-second-box-box')
+CPU_LOG_CONTRACT
+ggml_cpu: load_cfg repack=1 device=CPU (FF_KGGML_REPACK=<unset>)
+ggml_cpu: residency mode=prefault drop=False witness={"requested":"prefault","effective":"prefault","n_buffers":1,"eligible_bytes":221242982400,"prefaulted_bytes":221242982400,"locked_bytes":0,"vmlck_kb":0,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":9.88553e+06}
+ff-worker-stats: serving Node 'a-second-box-cpu' (box 'a-second-box-box')

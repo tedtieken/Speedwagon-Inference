@@ -1,0 +1,25 @@
+{
+  "n_generated": 64,
+  "n_predict": 64,
+  "name": "p5-code",
+  "prompt_tokens": 185,
+  "request_params": {
+    "cache_prompt": false,
+    "ignore_eos": true,
+    "n_probs": 5,
+    "post_sampling_probs": false,
+    "return_tokens": true,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "run_tag": "mtp",
+  "stop_reason": "limit",
+  "timings_ms": {
+    "client_wall_ms": 2391.1,
+    "predicted_ms": 1347.064,
+    "prompt_ms": 1013.197
+  },
+  "tokens_sha256": "1857084e908d9b90806e0661aecaccfed0f4e25b83c248813c69f9d9f6b6350d"
+}

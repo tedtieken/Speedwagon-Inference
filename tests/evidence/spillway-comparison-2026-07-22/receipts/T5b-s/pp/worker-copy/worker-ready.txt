@@ -1,0 +1,5 @@
+2026-07-22T19:46:13,020308304+00:00
+    PID    PPID STAT     ELAPSED NLWP   RSS    VSZ CMD
+ 222404  222400 S          00:00    1  6488  10016 /home/user/spillway397/b9867-cpu/bin/ggml-rpc-server -H expert-box.example -p 50052 -d CPU -t 16
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                     
+LISTEN 0      1      expert-box.example:50052      0.0.0.0:*    users:(("ggml-rpc-server",pid=222404,fd=3))

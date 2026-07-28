@@ -1,0 +1,4 @@
+{"model":"3.5","round":1,"rc":0,"n_tok":256,"intercepts":10200,"err_frames":0,"per_token_ms":135.313,"guard_ok":1}
+{"model":"3.6","round":1,"rc":0,"n_tok":256,"intercepts":10239,"err_frames":0,"per_token_ms":119.922,"guard_ok":1}
+{"model":"3.5","round":2,"rc":0,"n_tok":256,"intercepts":10200,"err_frames":0,"per_token_ms":145.585,"guard_ok":1}
+{"model":"3.6","round":2,"rc":0,"n_tok":256,"intercepts":10240,"err_frames":0,"per_token_ms":116.481,"guard_ok":1}

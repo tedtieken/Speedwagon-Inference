@@ -1,0 +1,27 @@
+2026-07-22T18:06:17,805367873+00:00
+a-second-box
+Linux 7.0.0-22-generic x86_64 GNU/Linux
+cell=T5a-s capacity-matched whole-layer striped remainder; worker wire/no-cache/no-swap
+group=tg ctx=512 n_predict=32 repetitions=5 excluded_warmups=1 rpc=expert-box.example:50052
+gpu0_rule=^blk\.(29|38)\.ffn_(gate|up|down)_exps\.weight$=CUDA0
+gpu1_rule=^blk\.(3|27|57)\.ffn_(gate|up|down)_exps\.weight$=CUDA1
+cpu_rule=^blk\.(2|4|5|7|8|10|11|12|15|16|17|20|21|24|25|28|30|31|32|33|37|40|41|43|44|46|50|51)\.ffn_(gate|up|down)_exps\.weight$=CPU
+rpc_rule=^blk\.(0|1|6|9|13|14|18|19|22|23|26|34|35|36|39|42|45|47|48|49|52|53|54|55|56|58|59)\.ffn_(gate|up|down)_exps\.weight$=RPC0[expert-box.example:50052]
+source_commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+10d9f853283bd6aa4ec4ec4b1eed88ab74020baeda842cffcbdc880d4c38e200  /home/user/spillway397/b9867-cuda/bin/llama-server
+670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf  /home/user/qwen397b-run/prompts/pp1.txt
+72197b2f71617936267cea8e8e72d618e22dedd6f6dee6d504b217974ea4bd90  /home/user/spillway397/evidence/T5a-s/tensor-ownership.json
+34f4d48b3e8f5ec8f5787ea87b785641bb793a910fea523bf928bbdf9cd9f711  /home/user/spillway397/evidence/model-provenance.json
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024  4622106624  4444667904    13770752 258670403584 261218406400
+Swap:     8589930496  2822787072  5767143424
+pswpin 51093073
+pswpout 62986808
+pgmajfault 8341285
+0, Tesla V100-PCIE-16GB, 5, 16140, 0, 0
+1, Tesla V100-PCIE-16GB, 5, 16140, 0, 0
+expert-box.example dev eno1 src expert-box.example uid 1000 
+    cache 
+	Speed: 1000Mb/s
+	Duplex: Full
+	Link detected: yes

@@ -1,0 +1,72 @@
+=== todo-2-20g gap-fix-1 PN-8 gate — bash scripts/ci.sh (canonical, un-narrowable) ===
+date: 2026-07-16T22:41:33Z  git HEAD: 3e5dee240a2b1a3cd07ed73693a008aee504be41
+(rerun after the first gap-fix-1 gate caught 7 python failures: G1 fallout in synthetic-shard writers
+ + 2 bare dref cites — fixed in 3e5dee2; this is the clean-HEAD gate)
+
+=== Frankenfence CI (repo=/path/to/speedwagon, jobs=20, ccache=/path/to/speedwagon/.ccache) ===
+PASS: stage-1 pin+mirror — b9867=152d337fadb93c2a099653c4072d5512c92c5bfd, fork clean, mirror byte-equal to live (HEAD 9d47ea629)
+=== SIGPIPE-safety scan (61 candidate files) ===
+scanned 55 pipefail script(s); 6 non-pipefail skipped; 4 site(s) suppressed via '# sigpipe-safe:'; 0 un-annotated risky site(s)
+PASS: no un-annotated SIGPIPE-hazard pipe sites.
+PASS: stage-1b sigpipe-safety — no un-annotated SIGPIPE-hazard sites; scanner self-test (positive + forced-FAIL negative) green
+=== cited-path-is-tracked scan (72 source(s); committed evidence md (git show HEAD:…); 5646 tracked HEAD blobs) ===
+PASS: every enforced citation resolves to a tracked HEAD blob.
+PASS: stage-1c cited-path — every evidence-md citation resolves to a tracked HEAD blob; self-test (positive + forced-FAIL negative + fork-path-excluded) green
+PASS: stage-1d ff_kill — self-match-proof kill guard self-test green (regex self-match refusal + metachar-bypass + bracket-false-refusal + positive kill + ipc-dir)
+PASS: stage-1e F3-state-machine — one-shared-retry-budget self-test green (truncated->mismatch->healthy FAILS at 2 attempts; no third attempt)
+PASS: stage-2 build-off — built llama-cli + llama-completion (F1)
+PASS: stage-3 purity — off build stock (HEAD 9d47ea629), zmq+FF-free; head_ghost fails clean (exit 1), prefill/stray load
+PASS: stage-4 build-on — built the ff-tests umbrella (llama-cli/completion + all ff test targets + ff-head)
+PASS: stage-5 flag-on — zmq in cli x9, zmq-free .so, _ZN2ff x52 in libllama (positive control), ctest -L ff green
+PASS: stage-5a — head_ghost fit-probe clears ctxs_bufs invariant AND planless generation aborts loudly ([seam_no_plan], decode failed)
+PASS: stage-5b F2/F3/ZD — head_prefill_local BOS-gen exit 0; toy source byte-identical; all-decline==stock zero-drift
+[ci-sentinel] repack-OFF parity (head --no-repack + worker FF_KGGML_REPACK=0)
+[ci-sentinel] gate21-ggml split, layers 10+25 intercepted -> real ggml_cpu worker over REOP
+[ci-sentinel] p2-medium generated 64 tokens; telemetry_events=126 (real REOP dispatch on layers 10+25)
+[ci-sentinel] BYTE-EXACT: p2-medium repack-off tokens == committed R-off reference (seam numerically invisible same-CPU)
+PASS: stage-5c repack-off sentinel — p2-medium repack-off tokens byte-identical to committed R-off reference (real dispatch, layers 10+25)
+[cores-cell] topology: 20 logical cores; threads/core=1
+[cores-cell] swarm=/path/to/scratch/swarms/gate21-ggml.yaml n_predict=64 prompt=p4-longdecode.txt
+[cores-cell] cell B0-naive: head=off worker=off omp=none (warmups=1 reps=1)
+/path/to/speedwagon/tests/integration/coresidency_cell.sh: line 86: 982941 Killed                  bash -lc "cd '${REPO_ROOT}/python' && exec env ${wenv} uv run --frozen ff-worker --from-swarm '${swarm}' --as '${LOCAL_NODE}'" > "${wlog}" 2>&1
+[cores-cell]   B0-naive warmup1: rc=0 per_token_ms=105.380
+[cores-cell]   B0-naive rep1: rc=0 per_token_ms=104.496
+[cores-cell] cell B1-floor: head=floor worker=floor omp=none (warmups=1 reps=1)
+[cores-cell]   B1-floor warmup1: rc=0 per_token_ms=52.368
+[cores-cell]   B1-floor rep1: rc=0 per_token_ms=52.515
+todo-2-11 co-located evidence — honest numbers (ms/tok), re-measured
+expected cells this run: ['B0-naive', 'B1-floor']; declared reps/cell=1
+
+B0-naive         n=1 mean=104.496 +/- 0.0  range[104.496,104.496]  reps=[104.496]
+B1-floor         n=1 mean=52.515 +/- 0.0  range[52.515,52.515]  reps=[52.515]
+B2-tuned         NO DATA  [DECLARED-NOT-RUN: out of scope this invocation]
+B3-passive       NO DATA  [DECLARED-NOT-RUN: out of scope this invocation]
+B4-remote-ctrl   NO DATA  [DECLARED-NOT-RUN: out of scope this invocation]
+
+SENTINEL loose band floor<=1.15*naive: 52.515 <= 120.17 => PASS
+INVARIANT B4 remote no-pin: DECLARED-NOT-RUN (B4 out of scope this invocation; remote-safety also proven by test_never_constrain_remote unit test)
+DISJOINT(transcript) B1-floor/rep1: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+DISJOINT(transcript) B1-floor/warmup1: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/rep1: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/warmup1: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+
+VERDICT {"floor_holds": true, "tuned_beats_naive": null, "tuned_le_floor": null, "passive_net": null, "b4_no_pin": null, "disjointness_transcript": true, "disjointness_observed_supplementary": true}
+GATE PASS
+[cores-cell] GATE PASS — every EXPECTED cell produced data, tier-1 floor held, B4/witness honest
+PASS: stage-5d co-residency sentinel — B1-floor within 1.15x of B0-naive (disjoint pin never regresses)
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+........................................................................ [ 44%]
+........................................................................ [ 53%]
+........................................................................ [ 61%]
+.sss.sssssss.....ssss.......sssss....................................... [ 70%]
+..................sssss................................................. [ 79%]
+........................................................................ [ 88%]
+........................................................................ [ 97%]
+......................                                                   [100%]
+790 passed, 24 skipped in 108.12s (0:01:48)
+PASS: stage-6 python — uv run --frozen pytest green
+=== CI PASSED (declared-skips: 0) ===
+GATE_RC=0

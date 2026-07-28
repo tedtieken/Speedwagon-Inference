@@ -1,0 +1,76 @@
+{
+  "dist_len": 64,
+  "dist_token": 4690,
+  "dist_top5": {
+    "field": "logit",
+    "note": "gap comparable to the reference gap",
+    "rec": {
+      "i": 11,
+      "tok": 4690,
+      "top": [
+        {
+          "id": 4690,
+          "logit": 22.0995
+        },
+        {
+          "id": 53566,
+          "logit": 22.0903
+        },
+        {
+          "id": 78666,
+          "logit": 21.0384
+        },
+        {
+          "id": 28486,
+          "logit": 20.2713
+        },
+        {
+          "id": 85188,
+          "logit": 19.8326
+        }
+      ]
+    }
+  },
+  "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+  "first_divergent_position": 11,
+  "name": "p2-medium",
+  "ref_len": 64,
+  "ref_token": 53566,
+  "ref_top1_margin": 0.0014017820358276367,
+  "ref_top5": {
+    "field": "logprob",
+    "note": "top1-vs-runner-up gap == logit gap",
+    "rec": {
+      "i": 11,
+      "tok": 53566,
+      "top": [
+        {
+          "id": 53566,
+          "logprob": -1.0674251317977905,
+          "piece": " backbone"
+        },
+        {
+          "id": 4690,
+          "logprob": -1.0688269138336182,
+          "piece": " bed"
+        },
+        {
+          "id": 78666,
+          "logprob": -1.9868566989898682,
+          "piece": " cornerstone"
+        },
+        {
+          "id": 28486,
+          "logprob": -2.648620843887329,
+          "piece": " invisible"
+        },
+        {
+          "id": 85188,
+          "logprob": -3.0691874027252197,
+          "piece": " foundational"
+        }
+      ]
+    }
+  },
+  "reference": "B-samebox"
+}

@@ -1,0 +1,102 @@
+# V-b0c op-support probe on CUDA0 (D-b2 standalone; E-b1 gate) — 2026-07-12T22:15:27Z
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24126 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
+probe 3.5  (Q4_K,Q4_K,Q6_K) act=silu on CUDA0:
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node SWIGLU                   src(f32,f32) -> SUPPORTED
+    node MUL_MAT_ID               src(q6_K,f32,i32) -> SUPPORTED
+    node MUL                      src(f32,f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node ADD                      src(f32,f32) -> SUPPORTED
+    node CONT                     src(f32) -> SUPPORTED
+  => ALL-SUPPORTED
+probe 3.5  (Q4_K,Q4_K,Q6_K) act=gelu on CUDA0:
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node GEGLU                    src(f32,f32) -> SUPPORTED
+    node MUL_MAT_ID               src(q6_K,f32,i32) -> SUPPORTED
+    node MUL                      src(f32,f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node ADD                      src(f32,f32) -> SUPPORTED
+    node CONT                     src(f32) -> SUPPORTED
+  => ALL-SUPPORTED
+probe 3.5  (Q4_K,Q4_K,Q6_K) act=relu on CUDA0:
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node REGLU                    src(f32,f32) -> SUPPORTED
+    node MUL_MAT_ID               src(q6_K,f32,i32) -> SUPPORTED
+    node MUL                      src(f32,f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node ADD                      src(f32,f32) -> SUPPORTED
+    node CONT                     src(f32) -> SUPPORTED
+  => ALL-SUPPORTED
+probe DS2  (Q4_K,Q4_K,Q8_0) act=silu on CUDA0:
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node SWIGLU                   src(f32,f32) -> SUPPORTED
+    node MUL_MAT_ID               src(q8_0,f32,i32) -> SUPPORTED
+    node MUL                      src(f32,f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node ADD                      src(f32,f32) -> SUPPORTED
+    node CONT                     src(f32) -> SUPPORTED
+  => ALL-SUPPORTED
+probe DS2  (Q4_K,Q4_K,Q8_0) act=gelu on CUDA0:
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node GEGLU                    src(f32,f32) -> SUPPORTED
+    node MUL_MAT_ID               src(q8_0,f32,i32) -> SUPPORTED
+    node MUL                      src(f32,f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node ADD                      src(f32,f32) -> SUPPORTED
+    node CONT                     src(f32) -> SUPPORTED
+  => ALL-SUPPORTED
+probe DS2  (Q4_K,Q4_K,Q8_0) act=relu on CUDA0:
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node MUL_MAT_ID               src(q4_K,f32,i32) -> SUPPORTED
+    node REGLU                    src(f32,f32) -> SUPPORTED
+    node MUL_MAT_ID               src(q8_0,f32,i32) -> SUPPORTED
+    node MUL                      src(f32,f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node ADD                      src(f32,f32) -> SUPPORTED
+    node CONT                     src(f32) -> SUPPORTED
+  => ALL-SUPPORTED
+probe fp32 (F32,F32,F32) act=silu on CUDA0:
+    node MUL_MAT_ID               src(f32,f32,i32) -> SUPPORTED
+    node MUL_MAT_ID               src(f32,f32,i32) -> SUPPORTED
+    node SWIGLU                   src(f32,f32) -> SUPPORTED
+    node MUL_MAT_ID               src(f32,f32,i32) -> SUPPORTED
+    node MUL                      src(f32,f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node ADD                      src(f32,f32) -> SUPPORTED
+    node CONT                     src(f32) -> SUPPORTED
+  => ALL-SUPPORTED
+probe fp32 (F32,F32,F32) act=gelu on CUDA0:
+    node MUL_MAT_ID               src(f32,f32,i32) -> SUPPORTED
+    node MUL_MAT_ID               src(f32,f32,i32) -> SUPPORTED
+    node GEGLU                    src(f32,f32) -> SUPPORTED
+    node MUL_MAT_ID               src(f32,f32,i32) -> SUPPORTED
+    node MUL                      src(f32,f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node ADD                      src(f32,f32) -> SUPPORTED
+    node CONT                     src(f32) -> SUPPORTED
+  => ALL-SUPPORTED
+probe fp32 (F32,F32,F32) act=relu on CUDA0:
+    node MUL_MAT_ID               src(f32,f32,i32) -> SUPPORTED
+    node MUL_MAT_ID               src(f32,f32,i32) -> SUPPORTED
+    node REGLU                    src(f32,f32) -> SUPPORTED
+    node MUL_MAT_ID               src(f32,f32,i32) -> SUPPORTED
+    node MUL                      src(f32,f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node VIEW                     src(f32) -> SUPPORTED
+    node ADD                      src(f32,f32) -> SUPPORTED
+    node CONT                     src(f32) -> SUPPORTED
+  => ALL-SUPPORTED

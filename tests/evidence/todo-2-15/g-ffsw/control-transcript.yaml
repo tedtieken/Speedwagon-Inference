@@ -1,0 +1,9 @@
+{"gate": "2.1-ggml", "pass": 1, "prompts": {
+  "p1-basic": {"accepted_line": "ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED", "hello_seen": "True"},
+  "p2-medium": {"accepted_line": "ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED", "hello_seen": "True"},
+  "p3-longprefill": {"accepted_line": "ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED", "hello_seen": "True"},
+  "p4-longdecode": {"accepted_line": "ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED", "hello_seen": "True"},
+  "p5-code": {"accepted_line": "ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED", "hello_seen": "True"},
+  "p6-multilingual": {"accepted_line": "ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED", "hello_seen": "True"},
+  "p7-repeat": {"accepted_line": "ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED", "hello_seen": "True"},
+  "p8-bos": {"accepted_line": "ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED", "hello_seen": "True"}}}

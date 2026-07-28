@@ -1,0 +1,3 @@
+cell=B0-naive rep=warmup1 rc=0 per_token_ms=108.416
+HEAD ff run: co-residency policy=off node=dev-head: policy=off, legacy behavior (no pin)
+WORKER ff-worker: co-residency policy=off node=dev-worker: policy=off, legacy behavior (no pin)

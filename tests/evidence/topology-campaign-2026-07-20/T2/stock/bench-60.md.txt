@@ -1,0 +1,9 @@
+| model                          |       size |     params | backend    | ngl |  n_cpu_moe |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | ---------: | --------------: | -------------------: |
+| qwen35moe 397B.A17B Q4_K - Medium | 224.06 GiB |   396.35 B | CUDA       |  99 |         60 |           pp512 |         10.41 ± 0.80 |
+| qwen35moe 397B.A17B Q4_K - Medium | 224.06 GiB |   396.35 B | CUDA       |  99 |         60 |            tg32 |          4.96 ± 0.12 |
+
+build: db4c3fb0e (9868)
+=== ncmoe58/57 err (OOM) ===
+/home/user/overnight-campaign/repo/cpp/ff_llama.cpp/ggml/src/ggml-cuda/ggml-cuda.cu:104: CUDA error
+/home/user/overnight-campaign/build-cuda/bin/libggml-base.so.0(ggml_abort+0x166) [0x7c7146d476a6]

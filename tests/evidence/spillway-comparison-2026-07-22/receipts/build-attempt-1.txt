@@ -1,0 +1,1 @@
+initial_build_failure=ninja unknown target rpc-server; cause GGML_RPC not enabled

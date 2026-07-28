@@ -1,0 +1,79 @@
+EXACT COMMAND/ENVIRONMENT RECORD
+
+Stock command recovered from /home/user/topo-campaign/T2/stock_bench.sh:
+
+CUDA_VISIBLE_DEVICES=0 \
+LD_LIBRARY_PATH=/home/user/overnight-campaign/build-cuda/bin:${LD_LIBRARY_PATH:-} \
+/home/user/overnight-campaign/build-cuda/bin/llama-bench \
+  -m /home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00001-of-00007.gguf \
+  -ngl 99 --n-cpu-moe 60 -t 16 -p 512 -n 32 -r 3 -o md
+
+Remote code-content verification run before inference:
+
+for pkg in ff ff_backends ff_worker; do
+  rsync -ain --delete --exclude='__pycache__/' \
+    /path/to/speedwagon/python/$pkg/ \
+    user@expert-box.example:/home/user/qwen397b-run/repo/python/$pkg/
+done
+
+The dry runs reported directory timestamp differences only, no file-content changes.
+
+Worker launch used for all preserved seam cells:
+
+RUN=/home/user/qwen397b-run
+BIN=$RUN/repo/cpp/ff_llama.cpp/build-cuda/bin
+VENV=$RUN/venv/bin
+EV=/home/user/topo-campaign/T2/ours-fixed
+
+env \
+  FF_KGGML_LIB=$BIN/libffkggml.so \
+  LD_LIBRARY_PATH=$BIN:${LD_LIBRARY_PATH:-} \
+  FF_KCACHE_PHASE_TRACE=1 \
+  FF_CO_RESIDENCY_POLICY=off \
+  STATS_OUT=$EV/ours.stats.json \
+  CUDA_VISIBLE_DEVICES='' \
+  $VENV/python $RUN/ff_worker_stats.py \
+    /home/user/topo-campaign/T2/swarm-a-second-box-cpu.yaml a-second-box-worker \
+    >$EV/worker.log 2>&1 </dev/null &
+
+No FF_KCACHE_LAYER_BYTES or FF_KCACHE_RAM_BUDGET_BYTES was set.
+
+Corrected seam head command template:
+
+CUDA_VISIBLE_DEVICES=0 OMP_WAIT_POLICY=passive \
+/home/user/qwen397b-run/venv/bin/ff run \
+  --config /home/user/topo-campaign/T2/swarm-a-second-box-cpu.yaml \
+  --ff-head /home/user/qwen397b-run/repo/cpp/ff_llama.cpp/build-cuda/bin/ff-head \
+  --prompt-tokens "$(</home/user/qwen397b-run/prompts/PP_FILE)" \
+  --n-predict N_PREDICT --n-ubatch 512 --ctx-size CTX \
+  --threads 16 --threads-batch 16 \
+  --co-residency-policy off --omp-wait-policy passive \
+  --ack-timeout-ms 3600000 --ready-wait-ms 3600000 \
+  --intercept-timeout-ms 600000 --n-gpu-layers 99 \
+  --tokens-out CELL_DIR/tokens.txt \
+  --events-out CELL_DIR/events.jsonl \
+  >CELL_DIR/run.out 2>CELL_DIR/run.err
+
+Cell substitutions:
+- smoke: PP_FILE=pp1.txt, N_PREDICT=4, CTX=512
+- pp512: PP_FILE=pp512.txt, N_PREDICT=1, CTX=640, repetitions=3
+- tg32: PP_FILE=pp1.txt, N_PREDICT=32, CTX=512, repetitions=3
+
+GPU sampling wrapped every cell:
+
+while :; do
+  printf '%s,' "$(date -Ins)"
+  nvidia-smi \
+    --query-gpu=index,memory.used,utilization.gpu,utilization.memory \
+    --format=csv,noheader,nounits | tr '\n' ';'
+  printf '\n'
+  sleep 1
+done >CELL_DIR/gpu.csv
+
+The pre-correction diagnostic command was identical except --n-gpu-layers 60. Those runs are preserved under seam/diagnostic-ngl60 and excluded from the matched result.
+
+The profiled repetition additionally ran:
+
+pidstat -u -t -p WORKER_PID 1 >CELL_DIR/worker-pidstat.txt
+
+The executable hashes used are recorded in seam/shared-worker/binary-sha256.txt.

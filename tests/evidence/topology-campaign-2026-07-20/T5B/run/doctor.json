@@ -1,0 +1,83 @@
+{
+  "checks": [
+    {
+      "code": "config.schema",
+      "remediation": null,
+      "status": "PASS",
+      "subject": "/home/user/topo-campaign/T5B/swarm.yaml",
+      "summary": "swarm.yaml v0 valid, 2 box(es)"
+    },
+    {
+      "code": "model.head",
+      "remediation": null,
+      "status": "PASS",
+      "subject": "/mnt/storage/head-t5b.gguf_ff",
+      "summary": "split head, kind=head_ghost, n_layers=60"
+    },
+    {
+      "code": "c8.sha",
+      "remediation": null,
+      "status": "PASS",
+      "subject": "/home/user/topo-campaign/T5B/swarm.yaml",
+      "summary": "head/swarm.yaml sha256 match (575bb3b1d18e)"
+    },
+    {
+      "code": "model.source",
+      "remediation": null,
+      "status": "PASS",
+      "subject": "/mnt/storage/head-t5b.gguf_ff",
+      "summary": "head/model artifact present"
+    },
+    {
+      "code": "worker.a-second-box-box",
+      "remediation": null,
+      "status": "PASS",
+      "subject": "ipc:///tmp/ffq/t5b-gpu1-m.sock",
+      "summary": "described OK (node a-second-box-gpu1-hottest)"
+    },
+    {
+      "code": "worker.a-second-box-box",
+      "remediation": null,
+      "status": "PASS",
+      "subject": "ipc:///tmp/ffq/t5b-gpu2-m.sock",
+      "summary": "described OK (node a-second-box-gpu2-next)"
+    },
+    {
+      "code": "worker.a-second-box-box",
+      "remediation": null,
+      "status": "PASS",
+      "subject": "ipc:///tmp/ffq/t5b-warm-m.sock",
+      "summary": "described OK (node a-second-box-cpu-warm)"
+    },
+    {
+      "code": "worker.worker-box-box",
+      "remediation": null,
+      "status": "PASS",
+      "subject": "tcp://expert-box.example:5901",
+      "summary": "described OK (node worker-box-cpu-cold)"
+    },
+    {
+      "code": "plan.preflight",
+      "remediation": null,
+      "status": "PASS",
+      "subject": "/home/user/topo-campaign/T5B/swarm.yaml",
+      "summary": "Builder validation passed \u2014 placement is admissible (n_ubatch=512)"
+    },
+    {
+      "code": "split.integrity",
+      "remediation": "run `ff split-verify --manifest <manifest.yaml>` to verify shards",
+      "status": "SKIP",
+      "subject": "/home/user/topo-campaign/T5B/swarm.yaml",
+      "summary": "not run (expensive; opt in with --manifest PATH or --deep)"
+    }
+  ],
+  "config": "/home/user/topo-campaign/T5B/swarm.yaml",
+  "counts": {
+    "FAIL": 0,
+    "PASS": 9,
+    "SKIP": 1,
+    "WARN": 0
+  },
+  "doctor_schema_version": 1,
+  "overall": "pass"
+}

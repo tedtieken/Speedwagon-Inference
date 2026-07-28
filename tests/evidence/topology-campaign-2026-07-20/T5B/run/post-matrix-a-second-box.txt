@@ -1,0 +1,24 @@
+2026-07-21T16:48:17,152632131+00:00
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024 114452230144  2341801984    37916672 151624019968 151388282880
+Swap:     8589930496  2710106112  5879824384
+GPU-cdbd55eb-c541-753f-ed71-d14a4dd6e3c4, 2088992, 7382 MiB
+GPU-ff74c968-aafb-5716-1d59-1bc443cc2d45, 2089391, 12608 MiB
+0, 7391 MiB, 8754 MiB, 0 %
+1, 12617 MiB, 3528 MiB, 0 %
+    PID   RSS    VSZ NLWP STAT     ELAPSED COMMAND
+2088992 774748 54570344 51 Sl        27:12 /home/user/qwen397b-run/venv/bin/python /home/user/topo-campaign/T5B/ff_worker_witness.py /home/user/topo-campaign/T5B/swarm.yaml a-second-box-gpu1-hottest
+    PID   RSS    VSZ NLWP STAT     ELAPSED COMMAND
+2089391 779576 59717724 51 Sl        26:41 /home/user/qwen397b-run/venv/bin/python /home/user/topo-campaign/T5B/ff_worker_witness.py /home/user/topo-campaign/T5B/swarm.yaml a-second-box-gpu2-next
+    PID   RSS    VSZ NLWP STAT     ELAPSED COMMAND
+2089822 105071156 108889344 49 Sl    26:09 /home/user/qwen397b-run/venv/bin/python /home/user/topo-campaign/T5B/ff_worker_witness.py /home/user/topo-campaign/T5B/swarm.yaml a-second-box-cpu-warm
+expert-box.example dev eno1 src expert-box.example uid 1000 
+    cache 
+rx_bytes=811869329411
+rx_packets=543394454
+rx_dropped=117332
+rx_errors=0
+tx_bytes=13742142786
+tx_packets=46079435
+tx_dropped=0
+tx_errors=0

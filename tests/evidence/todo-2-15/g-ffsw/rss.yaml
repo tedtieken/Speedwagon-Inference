@@ -1,0 +1,8 @@
+{
+  "head_rss_kb_max": 36520032,
+  "local_worker_rss_kb_max": 1352900,
+  "samples": 52,
+  "sample_interval_s": 4,
+  "strix_worker_rss": null,
+  "note": "steady-state max RSS over the gate; head is per-prompt (reloads 21.4 GB from page cache each prompt), workers persist"
+}

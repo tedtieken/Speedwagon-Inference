@@ -1,0 +1,297 @@
+{
+  "schema": "t5b-s-pp-checkpoint-v1",
+  "status": "PASS",
+  "source_parts_sha256": "7/7 PASS",
+  "placement_sha256": "f85600e41737cdf614e76971899a942b0000b67e59c23fc4139daf2f2652d1b2",
+  "ownership_sha256": "3279dbfeb447173db8a7142cdfbffd39a3aace77fd73ed2f22554aa10cf8c845",
+  "coverage": {
+    "expected": 180,
+    "observed": 180,
+    "unique": 180,
+    "gaps": 0,
+    "overlaps": 0
+  },
+  "target_bytes": {
+    "gpu0_hbm2": 7313817600,
+    "gpu1_hbm2": 12799180800,
+    "r720_cpu_ram": 106964582400,
+    "dl380p_cpu_ram": 106964582400
+  },
+  "achieved_bytes": {
+    "gpu0_hbm2": 7801405440,
+    "gpu1_hbm2": 12532580352,
+    "r720_cpu_ram": 107558731776,
+    "dl380p_cpu_ram": 106149445632
+  },
+  "signed_delta_bytes": {
+    "gpu0_hbm2": 487587840,
+    "gpu1_hbm2": -266600448,
+    "r720_cpu_ram": 594149376,
+    "dl380p_cpu_ram": -815136768
+  },
+  "warmup_rate": 10.275866679540936,
+  "measured_rates": [
+    8.746763398580885,
+    10.341380273720176,
+    9.390302513547391,
+    9.88443760358992,
+    10.568508560925409
+  ],
+  "n": 5,
+  "mean_tok_s": 9.786278470072757,
+  "sample_sd_tok_s": 0.7360444424329511,
+  "tokens": [
+    220
+  ],
+  "tokens_stable": true,
+  "cache_n": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "load_elapsed_s": 1292.971388449,
+  "load_head_net_delta": {
+    "rx_bytes": 950015506,
+    "tx_bytes": 110996892819,
+    "rx_packets": 14355554,
+    "tx_packets": 73322490,
+    "rx_errors": 0,
+    "tx_errors": 0,
+    "rx_dropped": 663,
+    "tx_dropped": 0
+  },
+  "request_head_net_delta": {
+    "warmup": {
+      "rx_bytes": 239099901,
+      "tx_bytes": 272368076,
+      "rx_packets": 190317,
+      "tx_packets": 194633,
+      "rx_errors": 0,
+      "tx_errors": 0,
+      "rx_dropped": 25,
+      "tx_dropped": 0
+    },
+    "r1": {
+      "rx_bytes": 239123176,
+      "tx_bytes": 272366418,
+      "rx_packets": 190371,
+      "tx_packets": 194574,
+      "rx_errors": 0,
+      "tx_errors": 0,
+      "rx_dropped": 30,
+      "tx_dropped": 0
+    },
+    "r2": {
+      "rx_bytes": 239018977,
+      "tx_bytes": 272368952,
+      "rx_packets": 189094,
+      "tx_packets": 194625,
+      "rx_errors": 0,
+      "tx_errors": 0,
+      "rx_dropped": 24,
+      "tx_dropped": 0
+    },
+    "r3": {
+      "rx_bytes": 239033586,
+      "tx_bytes": 272370560,
+      "rx_packets": 189273,
+      "tx_packets": 194588,
+      "rx_errors": 0,
+      "tx_errors": 0,
+      "rx_dropped": 28,
+      "tx_dropped": 0
+    },
+    "r4": {
+      "rx_bytes": 239127349,
+      "tx_bytes": 272363967,
+      "rx_packets": 190735,
+      "tx_packets": 194569,
+      "rx_errors": 0,
+      "tx_errors": 0,
+      "rx_dropped": 26,
+      "tx_dropped": 0
+    },
+    "r5": {
+      "rx_bytes": 239107781,
+      "tx_bytes": 272362171,
+      "rx_packets": 190484,
+      "tx_packets": 194532,
+      "rx_errors": 0,
+      "tx_errors": 0,
+      "rx_dropped": 24,
+      "tx_dropped": 0
+    }
+  },
+  "worker_aligned": {
+    "load": {
+      "start_offset_s": 0.889530613,
+      "end_offset_s": -0.46253002,
+      "net_delta": {
+        "rx_bytes": 111290379239,
+        "tx_bytes": 1005979278,
+        "rx_packets": 73326066,
+        "tx_packets": 14351385,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 661,
+        "tx_dropped": 0
+      },
+      "cpu_ticks": 53518
+    },
+    "warmup": {
+      "start_offset_s": -0.388449293,
+      "end_offset_s": -0.048769699,
+      "net_delta": {
+        "rx_bytes": 272832271,
+        "tx_bytes": 239552854,
+        "rx_packets": 194511,
+        "tx_packets": 189955,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 26,
+        "tx_dropped": 0
+      },
+      "cpu_ticks": 24526
+    },
+    "r1": {
+      "start_offset_s": 0.254595725,
+      "end_offset_s": -0.114813153,
+      "net_delta": {
+        "rx_bytes": 267630201,
+        "tx_bytes": 237699961,
+        "rx_packets": 187770,
+        "tx_packets": 185185,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 29,
+        "tx_dropped": 0
+      },
+      "cpu_ticks": 38573
+    },
+    "r2": {
+      "start_offset_s": -0.10855048,
+      "end_offset_s": 0.546098959,
+      "net_delta": {
+        "rx_bytes": 272407612,
+        "tx_bytes": 239115816,
+        "rx_packets": 194191,
+        "tx_packets": 188394,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 25,
+        "tx_dropped": 0
+      },
+      "cpu_ticks": 24595
+    },
+    "r3": {
+      "start_offset_s": 0.568246571,
+      "end_offset_s": 0.205242855,
+      "net_delta": {
+        "rx_bytes": 271100438,
+        "tx_bytes": 238024111,
+        "rx_packets": 193154,
+        "tx_packets": 187754,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 27,
+        "tx_dropped": 0
+      },
+      "cpu_ticks": 32466
+    },
+    "r4": {
+      "start_offset_s": 0.438640484,
+      "end_offset_s": 0.851061605,
+      "net_delta": {
+        "rx_bytes": 273016577,
+        "tx_bytes": 239721348,
+        "rx_packets": 194674,
+        "tx_packets": 190490,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 26,
+        "tx_dropped": 0
+      },
+      "cpu_ticks": 28060
+    },
+    "r5": {
+      "start_offset_s": 0.847004845,
+      "end_offset_s": 0.57047911,
+      "net_delta": {
+        "rx_bytes": 272400294,
+        "tx_bytes": 239214898,
+        "rx_packets": 194132,
+        "tx_packets": 189793,
+        "rx_errors": 0,
+        "tx_errors": 0,
+        "rx_dropped": 24,
+        "tx_dropped": 0
+      },
+      "cpu_ticks": 22547
+    }
+  },
+  "worker_samples": 824,
+  "worker_max_rss_kb": 104276084,
+  "worker_max_swap_kb": 0,
+  "head_max_vmswap_kb": 0,
+  "p100_samples": [
+    "0, 5, 16265, 0"
+  ],
+  "runtime_model_buffers": {
+    "CUDA0_MiB": 13129.03,
+    "CUDA1_MiB": 11952.0,
+    "RPC0_MiB": 101232.0,
+    "RPC0_bytes": 106149445632
+  },
+  "rtt": {
+    "pre-run": {
+      "label": "pre-run",
+      "epoch_ns": 1784749582855134539,
+      "command": "ping -n -c 10 -W 1 expert-box.example",
+      "rc": 0,
+      "informational_nonblocking": true,
+      "transmitted": 10,
+      "received": 10,
+      "packet_loss_percent": 0.0,
+      "min_ms": 0.231,
+      "mean_ms": 0.301,
+      "max_ms": 0.344,
+      "mdev_ms": 0.033
+    },
+    "post-run": {
+      "label": "post-run",
+      "epoch_ns": 1784751225158848677,
+      "command": "ping -n -c 10 -W 1 expert-box.example",
+      "rc": 0,
+      "informational_nonblocking": true,
+      "transmitted": 10,
+      "received": 10,
+      "packet_loss_percent": 0.0,
+      "min_ms": 0.288,
+      "mean_ms": 0.311,
+      "max_ms": 0.353,
+      "mdev_ms": 0.017
+    }
+  },
+  "return_codes": {
+    "head": 0,
+    "worker_expected_term": 143
+  },
+  "cleanup": {
+    "ports_closed": true,
+    "head_process_absent": true,
+    "head_gpu_used_mib": [
+      5,
+      5
+    ],
+    "worker_p100_used_mib": 5
+  },
+  "comparison": {
+    "speedwagon_T5B_pp_mean_tok_s": 18.190660317639722,
+    "stock_vs_speedwagon_percent": -46.2016315010683
+  },
+  "granularity_caveat": "capacity-matched whole-layer stock/RPC placement versus Speedwagon expert-ID placement within every layer",
+  "created_at_epoch": 1784751540.7053459
+}

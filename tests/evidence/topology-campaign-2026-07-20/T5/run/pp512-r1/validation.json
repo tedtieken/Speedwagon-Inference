@@ -1,0 +1,11 @@
+{
+  "all_success": true,
+  "assignment_count": true,
+  "drops_zero": true,
+  "event_count": true,
+  "no_retries": true,
+  "rc_zero": true,
+  "session_complete": true,
+  "token_count": true,
+  "wire_mode": true
+}

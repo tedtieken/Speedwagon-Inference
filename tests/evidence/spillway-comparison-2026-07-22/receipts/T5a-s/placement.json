@@ -1,0 +1,633 @@
+{
+  "schema": "t5a-s-whole-layer-placement-v1",
+  "trace": "/path/to/speedwagon/.claude/worktrees/si42/tests/evidence/topology-campaign-2026-07-20/T2/seam/matched-ngl99/tg32-r1/events.jsonl",
+  "trace_sha256": "e58333062d956ab10a110b6b3538f405a0ae4a82b3815f3216f1281be2428e63",
+  "layer_bytes_source_sha256": "29b6940463fc3f23ae0d8af4e479f070f5823efcbeab7e83761858f30843197a",
+  "targets": {
+    "gpu0_hbm2": 7313817600,
+    "gpu1_hbm2": 12799180800,
+    "r720_cpu_ram": 106964582400,
+    "dl380p_cpu_ram": 106964582400
+  },
+  "achieved": {
+    "gpu0_hbm2": 7247757312,
+    "gpu1_hbm2": 12532580352,
+    "r720_cpu_ram": 107005083648,
+    "dl380p_cpu_ram": 107256741888
+  },
+  "signed_delta": {
+    "gpu0_hbm2": -66060288,
+    "gpu1_hbm2": -266600448,
+    "r720_cpu_ram": 40501248,
+    "dl380p_cpu_ram": 292159488
+  },
+  "abs_error_sum": 665321472,
+  "max_abs_error": 292159488,
+  "ordered_abs_errors": [
+    66060288,
+    266600448,
+    40501248,
+    292159488
+  ],
+  "total_bytes": 234042163200,
+  "conservation_ok": true,
+  "size_classes": {
+    "small_bytes": 3623878656,
+    "large_bytes": 4177526784,
+    "small_layers": 30,
+    "large_layers": 30
+  },
+  "optimizer": {
+    "method": "dynamic program in deterministic hotness order",
+    "gpu0_layer_count_bound": 4,
+    "gpu1_layer_count_bound": 6,
+    "bound_proof": {
+      "candidate_abs_error_sum": 665321472,
+      "any_gpu0_ge_5_min_gpu0_error": 10805575680,
+      "any_gpu1_ge_6_min_gpu1_error": 8944091136,
+      "globally_safe": true
+    },
+    "objective": [
+      "min sum absolute four-tier byte errors",
+      "min max absolute tier error",
+      "min ordered absolute error vector GPU0,GPU1,local,remote",
+      "lexicographically prefer hotter layers on GPU0, then GPU1, then local/remote under fixed alternation"
+    ],
+    "hotness_key": [
+      "top16 captured assignment mass descending",
+      "top44 captured assignment mass descending",
+      "complete expert-frequency vector descending",
+      "expert ID ascending",
+      "layer ID ascending"
+    ],
+    "remainder_rule": "sort non-VRAM layers by hotness; rank 0 local, rank 1 remote, alternating local-first"
+  },
+  "state_counts": {
+    "gpu0_small": 2,
+    "gpu0_large": 0,
+    "gpu1_small": 0,
+    "gpu1_large": 3,
+    "local_small": 18,
+    "local_large": 10,
+    "remote_small": 10,
+    "remote_large": 17
+  },
+  "owners": {
+    "gpu0_layers": [
+      29,
+      38
+    ],
+    "gpu1_layers": [
+      3,
+      27,
+      57
+    ],
+    "local_layers": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11,
+      12,
+      15,
+      16,
+      17,
+      20,
+      21,
+      24,
+      25,
+      28,
+      30,
+      31,
+      32,
+      33,
+      37,
+      40,
+      41,
+      43,
+      44,
+      46,
+      50,
+      51
+    ],
+    "remote_layers": [
+      0,
+      1,
+      6,
+      9,
+      13,
+      14,
+      18,
+      19,
+      22,
+      23,
+      26,
+      34,
+      35,
+      36,
+      39,
+      42,
+      45,
+      47,
+      48,
+      49,
+      52,
+      53,
+      54,
+      55,
+      56,
+      58,
+      59
+    ]
+  },
+  "hotness_order": [
+    {
+      "rank": 0,
+      "layer": 29,
+      "bytes": 3623878656,
+      "top16_mass": 190,
+      "top44_mass": 274,
+      "owner": "0"
+    },
+    {
+      "rank": 1,
+      "layer": 3,
+      "bytes": 4177526784,
+      "top16_mass": 184,
+      "top44_mass": 251,
+      "owner": "1"
+    },
+    {
+      "rank": 2,
+      "layer": 27,
+      "bytes": 4177526784,
+      "top16_mass": 182,
+      "top44_mass": 262,
+      "owner": "1"
+    },
+    {
+      "rank": 3,
+      "layer": 38,
+      "bytes": 3623878656,
+      "top16_mass": 181,
+      "top44_mass": 267,
+      "owner": "0"
+    },
+    {
+      "rank": 4,
+      "layer": 28,
+      "bytes": 3623878656,
+      "top16_mass": 179,
+      "top44_mass": 255,
+      "owner": "L"
+    },
+    {
+      "rank": 5,
+      "layer": 36,
+      "bytes": 4177526784,
+      "top16_mass": 175,
+      "top44_mass": 255,
+      "owner": "R"
+    },
+    {
+      "rank": 6,
+      "layer": 31,
+      "bytes": 3623878656,
+      "top16_mass": 174,
+      "top44_mass": 258,
+      "owner": "L"
+    },
+    {
+      "rank": 7,
+      "layer": 26,
+      "bytes": 3623878656,
+      "top16_mass": 173,
+      "top44_mass": 259,
+      "owner": "R"
+    },
+    {
+      "rank": 8,
+      "layer": 24,
+      "bytes": 4177526784,
+      "top16_mass": 172,
+      "top44_mass": 251,
+      "owner": "L"
+    },
+    {
+      "rank": 9,
+      "layer": 39,
+      "bytes": 4177526784,
+      "top16_mass": 171,
+      "top44_mass": 262,
+      "owner": "R"
+    },
+    {
+      "rank": 10,
+      "layer": 25,
+      "bytes": 3623878656,
+      "top16_mass": 170,
+      "top44_mass": 254,
+      "owner": "L"
+    },
+    {
+      "rank": 11,
+      "layer": 34,
+      "bytes": 3623878656,
+      "top16_mass": 167,
+      "top44_mass": 262,
+      "owner": "R"
+    },
+    {
+      "rank": 12,
+      "layer": 32,
+      "bytes": 3623878656,
+      "top16_mass": 167,
+      "top44_mass": 247,
+      "owner": "L"
+    },
+    {
+      "rank": 13,
+      "layer": 55,
+      "bytes": 4177526784,
+      "top16_mass": 165,
+      "top44_mass": 254,
+      "owner": "R"
+    },
+    {
+      "rank": 14,
+      "layer": 40,
+      "bytes": 3623878656,
+      "top16_mass": 165,
+      "top44_mass": 246,
+      "owner": "L"
+    },
+    {
+      "rank": 15,
+      "layer": 23,
+      "bytes": 3623878656,
+      "top16_mass": 164,
+      "top44_mass": 251,
+      "owner": "R"
+    },
+    {
+      "rank": 16,
+      "layer": 2,
+      "bytes": 4177526784,
+      "top16_mass": 162,
+      "top44_mass": 257,
+      "owner": "L"
+    },
+    {
+      "rank": 17,
+      "layer": 45,
+      "bytes": 4177526784,
+      "top16_mass": 162,
+      "top44_mass": 253,
+      "owner": "R"
+    },
+    {
+      "rank": 18,
+      "layer": 30,
+      "bytes": 4177526784,
+      "top16_mass": 162,
+      "top44_mass": 249,
+      "owner": "L"
+    },
+    {
+      "rank": 19,
+      "layer": 56,
+      "bytes": 4177526784,
+      "top16_mass": 161,
+      "top44_mass": 252,
+      "owner": "R"
+    },
+    {
+      "rank": 20,
+      "layer": 37,
+      "bytes": 3623878656,
+      "top16_mass": 158,
+      "top44_mass": 254,
+      "owner": "L"
+    },
+    {
+      "rank": 21,
+      "layer": 35,
+      "bytes": 3623878656,
+      "top16_mass": 156,
+      "top44_mass": 252,
+      "owner": "R"
+    },
+    {
+      "rank": 22,
+      "layer": 21,
+      "bytes": 4177526784,
+      "top16_mass": 156,
+      "top44_mass": 243,
+      "owner": "L"
+    },
+    {
+      "rank": 23,
+      "layer": 42,
+      "bytes": 4177526784,
+      "top16_mass": 155,
+      "top44_mass": 250,
+      "owner": "R"
+    },
+    {
+      "rank": 24,
+      "layer": 46,
+      "bytes": 3623878656,
+      "top16_mass": 153,
+      "top44_mass": 262,
+      "owner": "L"
+    },
+    {
+      "rank": 25,
+      "layer": 22,
+      "bytes": 3623878656,
+      "top16_mass": 153,
+      "top44_mass": 249,
+      "owner": "R"
+    },
+    {
+      "rank": 26,
+      "layer": 20,
+      "bytes": 3623878656,
+      "top16_mass": 151,
+      "top44_mass": 234,
+      "owner": "L"
+    },
+    {
+      "rank": 27,
+      "layer": 57,
+      "bytes": 4177526784,
+      "top16_mass": 150,
+      "top44_mass": 229,
+      "owner": "1"
+    },
+    {
+      "rank": 28,
+      "layer": 52,
+      "bytes": 4177526784,
+      "top16_mass": 148,
+      "top44_mass": 239,
+      "owner": "R"
+    },
+    {
+      "rank": 29,
+      "layer": 33,
+      "bytes": 4177526784,
+      "top16_mass": 147,
+      "top44_mass": 243,
+      "owner": "L"
+    },
+    {
+      "rank": 30,
+      "layer": 49,
+      "bytes": 3623878656,
+      "top16_mass": 147,
+      "top44_mass": 237,
+      "owner": "R"
+    },
+    {
+      "rank": 31,
+      "layer": 50,
+      "bytes": 3623878656,
+      "top16_mass": 146,
+      "top44_mass": 244,
+      "owner": "L"
+    },
+    {
+      "rank": 32,
+      "layer": 53,
+      "bytes": 4177526784,
+      "top16_mass": 146,
+      "top44_mass": 240,
+      "owner": "R"
+    },
+    {
+      "rank": 33,
+      "layer": 41,
+      "bytes": 3623878656,
+      "top16_mass": 146,
+      "top44_mass": 223,
+      "owner": "L"
+    },
+    {
+      "rank": 34,
+      "layer": 47,
+      "bytes": 3623878656,
+      "top16_mass": 144,
+      "top44_mass": 238,
+      "owner": "R"
+    },
+    {
+      "rank": 35,
+      "layer": 43,
+      "bytes": 3623878656,
+      "top16_mass": 140,
+      "top44_mass": 242,
+      "owner": "L"
+    },
+    {
+      "rank": 36,
+      "layer": 54,
+      "bytes": 4177526784,
+      "top16_mass": 139,
+      "top44_mass": 237,
+      "owner": "R"
+    },
+    {
+      "rank": 37,
+      "layer": 44,
+      "bytes": 3623878656,
+      "top16_mass": 139,
+      "top44_mass": 230,
+      "owner": "L"
+    },
+    {
+      "rank": 38,
+      "layer": 48,
+      "bytes": 4177526784,
+      "top16_mass": 138,
+      "top44_mass": 226,
+      "owner": "R"
+    },
+    {
+      "rank": 39,
+      "layer": 17,
+      "bytes": 3623878656,
+      "top16_mass": 135,
+      "top44_mass": 232,
+      "owner": "L"
+    },
+    {
+      "rank": 40,
+      "layer": 18,
+      "bytes": 4177526784,
+      "top16_mass": 134,
+      "top44_mass": 241,
+      "owner": "R"
+    },
+    {
+      "rank": 41,
+      "layer": 51,
+      "bytes": 4177526784,
+      "top16_mass": 134,
+      "top44_mass": 229,
+      "owner": "L"
+    },
+    {
+      "rank": 42,
+      "layer": 1,
+      "bytes": 4177526784,
+      "top16_mass": 134,
+      "top44_mass": 215,
+      "owner": "R"
+    },
+    {
+      "rank": 43,
+      "layer": 16,
+      "bytes": 3623878656,
+      "top16_mass": 133,
+      "top44_mass": 223,
+      "owner": "L"
+    },
+    {
+      "rank": 44,
+      "layer": 19,
+      "bytes": 3623878656,
+      "top16_mass": 133,
+      "top44_mass": 222,
+      "owner": "R"
+    },
+    {
+      "rank": 45,
+      "layer": 4,
+      "bytes": 4177526784,
+      "top16_mass": 132,
+      "top44_mass": 208,
+      "owner": "L"
+    },
+    {
+      "rank": 46,
+      "layer": 58,
+      "bytes": 4177526784,
+      "top16_mass": 120,
+      "top44_mass": 203,
+      "owner": "R"
+    },
+    {
+      "rank": 47,
+      "layer": 7,
+      "bytes": 3623878656,
+      "top16_mass": 118,
+      "top44_mass": 188,
+      "owner": "L"
+    },
+    {
+      "rank": 48,
+      "layer": 59,
+      "bytes": 4177526784,
+      "top16_mass": 116,
+      "top44_mass": 190,
+      "owner": "R"
+    },
+    {
+      "rank": 49,
+      "layer": 5,
+      "bytes": 4177526784,
+      "top16_mass": 116,
+      "top44_mass": 189,
+      "owner": "L"
+    },
+    {
+      "rank": 50,
+      "layer": 6,
+      "bytes": 4177526784,
+      "top16_mass": 114,
+      "top44_mass": 195,
+      "owner": "R"
+    },
+    {
+      "rank": 51,
+      "layer": 15,
+      "bytes": 4177526784,
+      "top16_mass": 109,
+      "top44_mass": 194,
+      "owner": "L"
+    },
+    {
+      "rank": 52,
+      "layer": 9,
+      "bytes": 4177526784,
+      "top16_mass": 98,
+      "top44_mass": 179,
+      "owner": "R"
+    },
+    {
+      "rank": 53,
+      "layer": 8,
+      "bytes": 3623878656,
+      "top16_mass": 98,
+      "top44_mass": 178,
+      "owner": "L"
+    },
+    {
+      "rank": 54,
+      "layer": 13,
+      "bytes": 3623878656,
+      "top16_mass": 97,
+      "top44_mass": 178,
+      "owner": "R"
+    },
+    {
+      "rank": 55,
+      "layer": 11,
+      "bytes": 3623878656,
+      "top16_mass": 97,
+      "top44_mass": 171,
+      "owner": "L"
+    },
+    {
+      "rank": 56,
+      "layer": 0,
+      "bytes": 4177526784,
+      "top16_mass": 95,
+      "top44_mass": 158,
+      "owner": "R"
+    },
+    {
+      "rank": 57,
+      "layer": 12,
+      "bytes": 4177526784,
+      "top16_mass": 90,
+      "top44_mass": 167,
+      "owner": "L"
+    },
+    {
+      "rank": 58,
+      "layer": 14,
+      "bytes": 3623878656,
+      "top16_mass": 89,
+      "top44_mass": 173,
+      "owner": "R"
+    },
+    {
+      "rank": 59,
+      "layer": 10,
+      "bytes": 3623878656,
+      "top16_mass": 86,
+      "top44_mass": 162,
+      "owner": "L"
+    }
+  ],
+  "directional_bias": {
+    "gpu0_hbm2": "slower",
+    "gpu1_hbm2": "slower",
+    "r720_cpu_ram": "more local capacity",
+    "dl380p_cpu_ram": "more remote capacity"
+  }
+}

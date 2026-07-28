@@ -1,0 +1,28 @@
+The following Python module implements a small utility for analysing text.
+
+import re
+from collections import Counter
+
+
+def tokenize(text):
+    """Split text into lowercase word tokens."""
+    return re.findall(r"[a-z0-9']+", text.lower())
+
+
+def word_frequencies(text):
+    counts = Counter()
+    for token in tokenize(text):
+        counts[token] += 1
+    return counts
+
+
+def top_words(text, n=10):
+    freqs = word_frequencies(text)
+    ranked = sorted(freqs.items(), key=lambda kv: (-kv[1], kv[0]))
+    result = []
+    for word, count in ranked[:n]:
+        result.append((word, count))
+    return result
+
+
+Complete this module by writing a new function that computes the ratio of unique words to total words, handling the empty-input case safely.

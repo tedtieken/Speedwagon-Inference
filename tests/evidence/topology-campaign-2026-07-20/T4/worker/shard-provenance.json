@@ -1,0 +1,75 @@
+{
+  "content_id": "sha256:b1f960cb78555b5d511a168f18c8774315c45d7e70eea2686bf9da9dd2a8dc88",
+  "head_file": {
+    "contains_full_weights_for_intercept_layers": false,
+    "ghost_routed_component_count": 92160,
+    "ghost_routed_expert_count": 30720,
+    "ghost_tensor_name_count": 180,
+    "path": "/home/user/qwen397b-campaign/split/head.gguf_ff",
+    "real_tensor_count": 918,
+    "sha256": "cdf848d06674532507712ef577754227b6a68167ec53c1bd102c69d4fc682ab3",
+    "size_bytes": 6548525024
+  },
+  "manifest_sha256": "36137dc050f363d9f00be925df616ba3c7317f5948b8f3c7fa0d9df60dd496d7",
+  "manifest_shard_bytes": 234077552640,
+  "manifest_shard_count": 30720,
+  "manifest_sidecar": "36137dc050f363d9f00be925df616ba3c7317f5948b8f3c7fa0d9df60dd496d7",
+  "missing_count": 0,
+  "shard_count": 30720,
+  "shard_file_bytes": 234077552640,
+  "size_mismatch_count": 0,
+  "source": {
+    "gguf_arch": "qwen35moe",
+    "gguf_metadata_summary": {
+      "ffn_intermediate_size": 1024,
+      "hidden_size": 4096,
+      "mtp_layers": [],
+      "n_layers": 60,
+      "n_routed_experts_per_layer": 512,
+      "n_shared_experts_per_layer": 0,
+      "pattern": "B",
+      "weight_dtype_or_quant": "q4_k_m"
+    },
+    "parts": [
+      {
+        "name": "Qwen3.5-397B-A17B-Q4_K_M-00001-of-00007.gguf",
+        "sha256": "4ae82c0459d8ca039a738f922222a27211b5daaafcf17a9524875ea281aaa168",
+        "size_bytes": 38737563232
+      },
+      {
+        "name": "Qwen3.5-397B-A17B-Q4_K_M-00002-of-00007.gguf",
+        "sha256": "09f77641e454535bf77bfe68c3b9e4c542e511d56155994c241da05f508fb708",
+        "size_bytes": 39320725216
+      },
+      {
+        "name": "Qwen3.5-397B-A17B-Q4_K_M-00003-of-00007.gguf",
+        "sha256": "a931b33c0a4ca8b203833cdf382ad6f389f1a104f46cf5f6c388ab6376e28eaa",
+        "size_bytes": 39950899456
+      },
+      {
+        "name": "Qwen3.5-397B-A17B-Q4_K_M-00004-of-00007.gguf",
+        "sha256": "a1b677f45ab2aa5e3b0e962a32b6861a6a2ef585c4df51285884e357e128c712",
+        "size_bytes": 39319643872
+      },
+      {
+        "name": "Qwen3.5-397B-A17B-Q4_K_M-00005-of-00007.gguf",
+        "sha256": "6c5eabcce9efd6cd5796fbba5f7984f4fc1cb2973b2877d90caff9da4a0adea1",
+        "size_bytes": 39958223232
+      },
+      {
+        "name": "Qwen3.5-397B-A17B-Q4_K_M-00006-of-00007.gguf",
+        "sha256": "9f13bb2364e31763bd40689780a59057db661612535d3e86a0d0e5aa358f9fc0",
+        "size_bytes": 39109518656
+      },
+      {
+        "name": "Qwen3.5-397B-A17B-Q4_K_M-00007-of-00007.gguf",
+        "sha256": "bdaeeb2f4e40ef7c1eea0e93e8ef38a3b8af8905c38fe992bb46d0bd5e43baea",
+        "size_bytes": 4194108128
+      }
+    ],
+    "path": "/home/user/qwen397b-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00001-of-00007.gguf",
+    "sha256": "579a61677f391168fd43726751d7fc59018219351ac61a31b4adc3eee45c5852",
+    "size_bytes": 240590681792
+  },
+  "split_id": "0aa37bec-bc3a-4f73-89f5-0aa563a530d4"
+}

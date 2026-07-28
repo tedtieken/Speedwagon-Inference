@@ -1,0 +1,18 @@
+# V-b0d/e parity + determinism, gate22 Q4_K/Q6_K shards layer 10 x64 experts — 2026-07-12T22:15:27Z
+# NOTE per-element rel-err inflates on near-zero outputs; abs-scale + cosine in the pytest record
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24126 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
+ggml_backend_cuda_graph_compute: CUDA graph warmup complete
+ggml_backend_cuda_graph_compute: CUDA graph warmup complete
+loaded: 64 pairs layer 10 | cpu dev=CPU | dev dev=CUDA0 nbytes_resident=130547712
+parity n_tokens=1 k=8 CPU(plain) vs CUDA0: n=2048 n_nonzero=2048 | ULP p50=222816 p95=3016926 max=1933974492 | rel-err p50=0.0193 p95=0.238 max=9.43
+parity n_tokens=8 k=8 CPU(plain) vs CUDA0: n=16384 n_nonzero=16384 | ULP p50=217850 p95=2986478 max=1938440508 | rel-err p50=0.0182 p95=0.241 max=172
+determinism: 5x repeat on CUDA0 byte-identical PASS
+
+# fp32 CONTROL (hermetic f32 shards): discriminates kernel-class vs assembly-bug
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 24126 MiB):
+  Device 0: NVIDIA GeForce RTX 3090, compute capability 8.6, VMM: yes, VRAM: 24126 MiB
+loaded: 3 pairs layer 3 | cpu dev=CPU | dev dev=CUDA0 nbytes_resident=864
+parity n_tokens=1 k=2 CPU(plain) vs CUDA0: n=4 n_nonzero=4 | ULP p50=0 p95=2 max=2 | rel-err p50=0 p95=1.55e-07 max=1.55e-07
+parity n_tokens=8 k=2 CPU(plain) vs CUDA0: n=32 n_nonzero=32 | ULP p50=0 p95=4 max=128 | rel-err p50=0 p95=3.82e-07 max=9.16e-06
+determinism: 5x repeat on CUDA0 byte-identical PASS

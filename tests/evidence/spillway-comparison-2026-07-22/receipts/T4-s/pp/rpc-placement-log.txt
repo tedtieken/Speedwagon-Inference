@@ -1,0 +1,1 @@
+0.11.670.058 I load_tensors: RPC0[expert-box.example:50052] model buffer size = 223200.00 MiB

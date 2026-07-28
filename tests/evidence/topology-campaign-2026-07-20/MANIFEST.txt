@@ -1,0 +1,53 @@
+R720 397B TOPOLOGY CAMPAIGN MANIFEST
+===================================
+Date assembled: 2026-07-21
+Status: PRELIMINARY/WIP; low-bound and topology characterization only; no high-bound or blanket-winner claim.
+
+Campaign cells
+--------------
+T1  Degenerate expert-to-work floor. Head on R720 GPU0; one ggml_cuda worker on GPU1; approximately 234 GB of expert weights in R720 host RAM are promoted into a 64 MiB/layer VRAM cache. GREEN is full host-RAM resident; RED constrains the RAM tier to 180 GiB and thrashes.
+    Primary receipt: tests/evidence/todo-2-31/a-second-box-397b/CLOSEOUT.md
+    Raw compact decode receipts: tests/evidence/todo-2-31/a-second-box-397b/green.results.txt and tests/evidence/todo-2-31/a-second-box-397b/red.results.txt
+    Residency receipts: tests/evidence/todo-2-31/a-second-box-397b/stats/green.stats.json and tests/evidence/todo-2-31/a-second-box-397b/stats/red.stats.json
+
+T2  Matched all-local CPU experts. R720 GPU0 performs dense/attention/KV; all routed expert FFNs are resident and computed in R720 system RAM. Stock n_cpu_moe=60 and seam placement are compared with stated harness/arithmetic caveats.
+    Manifest: tests/evidence/topology-campaign-2026-07-20/T2/MANIFEST.txt
+    Derived table: tests/evidence/topology-campaign-2026-07-20/T2/results.tsv
+    Stock receipt: tests/evidence/topology-campaign-2026-07-20/T2/stock/bench-60.md.txt
+
+T3  Fitted static VRAM hot pool plus local RAM complement. R720 GPU0 is the head; top 28 experts/layer are static on GPU1; 484/layer are prefaulted in R720 RAM. No kcache or expert-weight streaming.
+    Initial topology manifest: tests/evidence/topology-campaign-2026-07-20/T3/MANIFEST.txt
+    Initial table: tests/evidence/topology-campaign-2026-07-20/T3/results.tsv
+    Current-code native-batch closeout: tests/evidence/todo-2-39/closeout.json
+    Current-code five-repetition receipt: tests/evidence/todo-2-39/real/final-production/final-summary.json
+    Note: the initial T3 pp512 result used n_ubatch=1 around SI-048. The current comparator is the later native n_batch=n_ubatch=512 rerun, not the constrained initial pp row.
+
+T4  Remote all-RAM CPU experts. R720 GPU0 head; all 60x512 experts prefaulted and computed on the worker-box CPU; direct eno1 1 GbE REOP TCP; worker P100 excluded.
+    Manifest: tests/evidence/topology-campaign-2026-07-20/T4/MANIFEST.txt
+    Raw-derived table: tests/evidence/topology-campaign-2026-07-20/T4/results.tsv
+    Machine summary: tests/evidence/topology-campaign-2026-07-20/T4/summary.json
+    Shard witness: tests/evidence/topology-campaign-2026-07-20/T4/worker/shard-hash-verification.txt
+
+T5-A  Striped fitted topology. Per layer: hottest 16 on R720 GPU0 beside the head; next 28 on GPU1; remaining ranks alternate 234 to R720 RAM and 234 to worker-box RAM. This deliberately exercises both CPU locations.
+    Manifest: tests/evidence/topology-campaign-2026-07-20/T5/MANIFEST.txt
+    Closeout: tests/evidence/topology-campaign-2026-07-20/T5/CAMPAIGN_SUMMARY.txt
+    Machine summary: tests/evidence/topology-campaign-2026-07-20/T5/summary.json
+    Table: tests/evidence/topology-campaign-2026-07-20/T5/results.tsv
+    Exact topology and roster: tests/evidence/topology-campaign-2026-07-20/T5/swarm.yaml and tests/evidence/topology-campaign-2026-07-20/T5/roster.json
+
+T5-B  Exact contiguous fitted topology. Per layer, rank 0-15 -> R720 GPU0, 16-43 -> GPU1, 44-277 -> R720 RAM, 278-511 -> worker-box RAM. T5-A remains separate and unchanged.
+    Manifest: tests/evidence/topology-campaign-2026-07-20/T5B/MANIFEST.txt
+    Closeout: tests/evidence/topology-campaign-2026-07-20/T5B/CAMPAIGN_SUMMARY.txt
+    Machine summary: tests/evidence/topology-campaign-2026-07-20/T5B/summary.json
+    Table: tests/evidence/topology-campaign-2026-07-20/T5B/results.tsv
+    Exact topology and roster: tests/evidence/topology-campaign-2026-07-20/T5B/swarm.yaml and tests/evidence/topology-campaign-2026-07-20/T5B/roster.json
+
+Top-level synthesis
+-------------------
+tests/evidence/topology-campaign-2026-07-20/CAMPAIGN_SYNTHESIS.txt is the campaign-wide synthesis. A T4-local historical T1-T4 summary remains as raw provenance but is not the campaign-wide filename.
+
+Verification
+------------
+tests/evidence/397b-combined-results-2026-07-21/verify_packet.py recomputes means/sample SDs and selected deltas, checks locally reproducible topology/roster hashes, and enforces citations in this manifest, the synthesis, and the combined packet.
+[correction 2026-07-23] verify_packet.py is a PRIVATE-REPO recomputation harness and is EXCLUDED from the public release tree (several of its inputs — per-run session trees, the profiling heatmap — live only in the private repository, so a literal run against the shipped subset cannot reach a verdict). Public verification of the shipped artifacts is `sha256sum -c SHIPPED-HASHES.sha256` from the tree root; see REDACTION-NOTE.md.
+tests/evidence/397b-combined-results-2026-07-21/recomputation-receipt.json is its checked-in compact output.

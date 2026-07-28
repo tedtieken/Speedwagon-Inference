@@ -1,0 +1,83 @@
+R720 397B TOPOLOGY CAMPAIGN — T5 CLOSEOUT
+==========================================
+Date: 2026-07-21
+Status: PASS
+
+Question
+--------
+Test explicit fitted hotness across both R720 V100s, then split the remaining experts 50/50 between local R720 RAM and remote worker-box RAM:
+
+- dense head: R720 physical GPU0 (operator "GPU1")
+- hottest 16 experts/layer: same physical GPU0
+- next-hottest 28 experts/layer: R720 physical GPU1 (operator "GPU2")
+- remaining 468 experts/layer: alternating hotness ranks, 234 to R720 RAM and 234 to worker-box RAM
+
+The alternating split is deliberate. The first offline candidate used contiguous warmer/coldest halves; preserved T2 tg32 routing predicted zero decode assignments to the coldest remote half. Alternating the post-GPU ranks preserved exact 50/50 cardinality and exercised both CPU locations: the retained calibration predicted 2,734 local-warm versus 2,680 remote-cold tg32 assignments, and 8,201 versus 8,158 pp512 assignments.
+
+Source and artifacts
+--------------------
+- ffseam source staged to both hosts: b438b4fc946f5eb0be793d8bed155099267df1bb
+- pinned llama.cpp base: 152d337fadb93c2a099653c4072d5512c92c5bfd
+- SI-048 is an ancestor of the staged source.
+- swarm SHA-256: 155364849815b3b48de90207aec5ac019c1db077dcb1433d33c7693e569158cd
+- roster SHA-256: 019b5d2fe36bc3124fca3571dbb5f8c6cbcb613672d3ad8d12dd264cdfb47790
+- restamped head SHA-256: 5d7ee074ad43f4cf82f7d0d9d65294456275587ec624521a59cd3019c00f1644
+- ff-head SHA-256: 335c917da17d3477642771a0767d9cc43a8316ad174d6eb088063516e5300caa
+- libffkggml.so SHA-256 on both hosts: 702e299b1023591259a77b9d860abafe927f0e928ead7dc4fae9ba272d1fbbe3
+
+Resident pools
+--------------
+- GPU0 hottest: 7,313,817,600 described bytes; 7,293 MiB observed before head load.
+- GPU1 next-hot: 12,799,180,800 described bytes; 12,525 MiB observed before inference.
+- R720 warm: 106,964,582,400 described bytes; approximately 105.0 GiB RSS.
+- worker-box cold: 106,964,582,400 described bytes; approximately 104.9 GiB RSS.
+- Cache was disabled/null on all four lanes; no expert streaming or reload cache was used.
+- Minimum measured free VRAM during accepted cells: GPU0 1,898 MiB, GPU1 3,528 MiB. K1=16 therefore fit, but GPU0 fell 150 MiB below the nominal 2 GiB planning reserve.
+
+Accepted matrix
+---------------
+- strict 4-token smoke
+- native pp512 warmup plus 5 measured repetitions, n_batch=n_ubatch=512
+- tg32 warmup plus 5 measured repetitions
+
+Every accepted cell had rc=0, exact token/event/assignment counts, all events successful, no retries, mode=wire, drops=0, and a session-complete marker. Token streams were identical across each five-repetition measured group.
+
+Results
+-------
+- pp512: 17.159 +/- 1.399 tok/s (sample standard deviation, n=5)
+  repetitions: 15.536, 18.296, 16.306, 16.759, 18.896 tok/s
+- tg32: 3.175 +/- 0.058 tok/s (sample standard deviation, n=5)
+  repetitions: 3.114, 3.137, 3.157, 3.256, 3.211 tok/s
+
+Cumulative accepted workload: 1,960,800 assignments exactly.
+- GPU0 hottest: 200,570 assignments
+- GPU1 next-hot: 249,325 assignments
+- R720 warm: 776,100 assignments
+- worker-box cold: 734,805 assignments
+- backend failures: 0 on every lane
+
+Preliminary comparator deltas
+-----------------------------
+These are descriptive topology deltas, not a pure network or component ablation:
+- versus T2 stock (10.41 pp / 4.96 tg): +64.83% pp, -35.98% tg
+- versus T2 seam all-local CPU (13.789 / 3.007): +24.44% pp, +5.60% tg
+- versus final T3 fitted (15.534 / 4.910): +10.46% pp, -35.33% tg
+- versus T4 remote all-RAM (10.957 / 2.131): +56.60% pp, +49.01% tg
+
+Interpretation
+--------------
+T5 improves native prefill over every retained T2-T4 comparator and modestly improves decode over the T2 all-local seam cell. It does not recover T3/stock-like decode: routing roughly half of the post-GPU tail to a remote Sandy Bridge worker over 1 GbE reintroduces a substantial latency/intercept cost. This is not a pure 1-GbE measurement because T5 simultaneously changes GPU hot-pool size, adds same-GPU head/expert co-residency, and splits CPU work across different machines.
+
+The fitted roster is in-sample. It proves that this explicit placement is executable and resident; it does not prove an out-of-sample placement policy or a blanket seam-vs-stock winner.
+
+Integrity and cleanup
+---------------------
+- Live doctor/Builder passed 9 substantive checks at n_ubatch=512; the optional doctor-integrity check was skipped there because full verification was run separately after the matrix.
+- R720 post-campaign: 30,720/30,720 shards verified, zero mismatches.
+- worker-box post-campaign: 30,720/30,720 shards verified, zero mismatches.
+- Both hosts used manifest SHA-256 36137dc050f363d9f00be925df616ba3c7317f5948b8f3c7fa0d9df60dd496d7.
+- All four persistent workers were shut down cleanly. Both V100s returned to 5 MiB used / 16,140 MiB free.
+
+Retained procedural failure
+---------------------------
+The first smoke attempt used --prompt-file, which preserved the prompt file's trailing newline and tokenized two tokens while the gate expected one. The head loaded successfully and then failed fast before inference. The accepted smoke used the established command-substitution form, which strips the newline and restored the one-token contract. This was an operator invocation error, not a topology or runtime failure.

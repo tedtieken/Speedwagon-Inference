@@ -1,0 +1,21 @@
+2026-07-22T14:31:33,171760695+00:00
+a-second-box
+Linux 7.0.0-22-generic x86_64 GNU/Linux
+cell=T3-s granularity=capacity-matched-whole-layer
+group=pp ctx=640 n_predict=1 repetitions=5 excluded_warmups=1
+source_commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+source_status_rows=0
+gpu_rule=^blk\.(3|27|39)\.ffn_(gate|up|down)_exps\.weight$=CUDA1
+cpu_rule=^blk\.(0|1|2|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|28|29|30|31|32|33|34|35|36|37|38|40|41|42|43|44|45|46|47|48|49|50|51|52|53|54|55|56|57|58|59)\.ffn_(gate|up|down)_exps\.weight$=CPU
+10d9f853283bd6aa4ec4ec4b1eed88ab74020baeda842cffcbdc880d4c38e200  /home/user/spillway397/b9867-cuda/bin/llama-server
+d601ce0ddd3aab7e11a0b3cf88e77d5f75ba999e7f9665b8083df5e41a52bc9b  /home/user/qwen397b-run/prompts/pp512.txt
+26195a649a607e4c658b35ba3b42ce461df6c761a678fac76b5cb59d0071b5ab  /home/user/spillway397/evidence/T3-s/placement.json
+c8aeb54f71b72f926ce29527bc58f5b7dd2baf4d26c469eef4135a785f17b56e  /home/user/spillway397/evidence/T3-s/tensor-ownership.json
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024  4611129344  3046154240    13807616 260079927296 261229383680
+Swap:     8589930496  2825109504  5764820992
+pswpin 51091420
+pswpout 62986715
+pgmajfault 8338626
+0, Tesla V100-PCIE-16GB, 5, 16140, 0, 0
+1, Tesla V100-PCIE-16GB, 5, 16140, 0, 0

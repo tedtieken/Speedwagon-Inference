@@ -1,0 +1,19 @@
+# V-c0 op-support probe on Vulkan1 (8060S RADV) — 2026-07-12T23:39:44Z
+probe 3.5  (Q4_K,Q4_K,Q6_K) act=silu on Vulkan1:
+  => ALL-SUPPORTED
+probe 3.5  (Q4_K,Q4_K,Q6_K) act=gelu on Vulkan1:
+  => ALL-SUPPORTED
+probe 3.5  (Q4_K,Q4_K,Q6_K) act=relu on Vulkan1:
+  => ALL-SUPPORTED
+probe DS2  (Q4_K,Q4_K,Q8_0) act=silu on Vulkan1:
+  => ALL-SUPPORTED
+probe DS2  (Q4_K,Q4_K,Q8_0) act=gelu on Vulkan1:
+  => ALL-SUPPORTED
+probe DS2  (Q4_K,Q4_K,Q8_0) act=relu on Vulkan1:
+  => ALL-SUPPORTED
+probe fp32 (F32,F32,F32) act=silu on Vulkan1:
+  => ALL-SUPPORTED
+probe fp32 (F32,F32,F32) act=gelu on Vulkan1:
+  => ALL-SUPPORTED
+probe fp32 (F32,F32,F32) act=relu on Vulkan1:
+  => ALL-SUPPORTED

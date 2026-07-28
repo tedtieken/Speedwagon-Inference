@@ -1,0 +1,100 @@
+# =============================================================================
+# Speedwagon swarm template: SAME-BOX / ipc://
+# =============================================================================
+# One machine plays both roles: the Head Box (hot path) and one Expert Box
+# (a worker process) live on the same host and talk over Unix-domain sockets
+# (ipc://). This is the topology the quickstart uses and the one to reach for
+# first: no networking, nothing to firewall, and the co-residency core-pinner
+# (see the annotation on `num_threads`) keeps the head and worker off each
+# other's cores automatically.
+#
+# Every value below is annotated. The metadata block is source-derived: run
+# `ff model inspect <your.gguf>` and paste the `metadata:` block it prints (it reads
+# those exact nine fields from the source, plus the layer map). `ff model split`
+# does NOT read this swarm.yaml; it consumes only the source GGUF supplied on the
+# CLI. The Builder cross-checks every field against the reopened head's own metadata
+# and FAILS FAST on any mismatch (naming the offending field).
+# =============================================================================
+
+swarm_version: 1        # wire/schema envelope version — leave at 1 for v0.
+schema_version: 0       # swarm.yaml schema revision — leave at 0 for v0.
+
+model:
+  # A free-form label for this swarm. Convention: <model>@<quant>/<variant>.
+  # It shows up in logs and telemetry; it is not parsed for meaning.
+  identity: mymodel@q4_k_m/same-box
+
+  # Optional provenance; canonical splitting reads the source from its CLI argument.
+  full_model_path: /abs/path/to/model.gguf
+
+  # Resolved deployment paths for one already-verified canonical set.
+  head_path: /abs/path/to/canonical-model/head.gguf_ff
+  shard_root: /abs/path/to/canonical-model
+
+  metadata:
+    # --- NINE fields are cross-checked against the source GGUF (fatal on mismatch,
+    #     naming the offending field): hidden_size, ffn_intermediate_size,
+    #     activation_fn, weight_dtype_or_quant, n_layers, n_routed_experts_per_layer,
+    #     router_top_k, n_shared_experts_per_layer, and moe_layers. Only
+    #     activation_dtype (below) is NOT cross-checked — it is an operational choice,
+    #     not a source fact. ---
+    hidden_size: 1536              # model n_embd (the seam width).
+    ffn_intermediate_size: 768     # per-expert FFN width.
+    activation_fn: relu            # the MoE-FFN activation. Must be a value the
+                                   # arch's b9867 build path actually uses
+                                   # (silu | gelu | relu | relu_sqr | swiglu_oai);
+                                   # derived from the arch, not free choice.
+    weight_dtype_or_quant: q4_k_m  # routed-expert quant tag (lowercased file_type).
+    n_layers: 32                   # trunk block count (excludes any MTP head block).
+    n_routed_experts_per_layer: 32
+    router_top_k: 4                # experts that fire per token.
+    n_shared_experts_per_layer: 0  # shared/always-on experts stay HEAD-LOCAL in v0.
+    # activation_dtype is the REOP wire/compute dtype, an operational choice, not a
+    # source fact. The ggml_cpu fast kernel is fp32-on-the-wire, so use fp32.
+    activation_dtype: fp32
+    # Every layer that carries routed experts. Must equal the source exactly (the
+    # classifier derives this from the tensor set; a mismatch is fatal). For a
+    # fully-MoE model this is 0..n_layers-1; models with dense early layers omit them.
+    moe_layers: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+
+boxes:
+  - name: qs-box                   # a label for the physical machine.
+    nodes:
+      - name: qs-head
+        role: head                 # exactly one head node per swarm in v0.
+
+      - name: qs-worker-0
+        role: worker
+        # ipc:// endpoints. The PARENT DIRECTORY of each .sock must exist before
+        # the worker binds (`mkdir -p /tmp/ff-qs/st`). Three separate sockets:
+        #   management — control/handshake   reop — the hot-path expert dispatch
+        #   preload    — shard preload/warm
+        transport:
+          management: ipc:///tmp/ff-qs/st/m.sock
+          reop:       ipc:///tmp/ff-qs/st/r.sock
+          preload:    ipc:///tmp/ff-qs/st/p.sock
+        lanes:
+          - name: qs-lane-0
+            backend: ggml_cpu      # the measured, deployed default (raw-quantized
+                                   # shards + the head's own ggml-Q4 kernel).
+            # Worker compute threads. NOTE the co-residency cap: when head+worker
+            # share a Box AND all endpoints are ipc://, the launcher pins them onto
+            # DISJOINT physical cores and caps this at the number of cores in the
+            # worker's slice (more threads than pinned cores only ever slows it down).
+            # So on a same-box swarm, don't set this above ~half your physical cores.
+            num_threads: 8
+
+placement:
+  # Canonical sessions require every routed main-stack MoE layer to intercept.
+  # `decline` remains a legacy-only mode; `dense` names genuinely non-MoE layers.
+  rules:
+    - layer_range: [0, 31]         # every MoE layer...
+      mode: intercept              # ...dispatched to the worker.
+      experts:
+        - expert_range: [0, 31]    # all 32 experts of each layer...
+          lane: qs-lane-0          # ...served by this one lane.
+
+operational:
+  # Canonical heads never carry routed expert bytes. Prefill and decode both
+  # dispatch through the same complete bank; true is rejected.
+  prefill_local: false

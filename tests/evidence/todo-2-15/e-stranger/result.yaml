@@ -1,0 +1,44 @@
+# E-STRANGER (todo-2-15 done-test) — README *Using* flow verbatim on a real 3.5 split.
+# Quiet-box, dev (WSL2). The swarm declares backend: ggml_cpu (fp32 activations).
+verdict: PASS
+done_definition: "a stranger following the README Using flow reaches the measured backend"
+flow:
+  step_1_ff_split:
+    swarm: /path/to/scratch/swarms/gate21-ggml.yaml
+    note: "real ff split; head bakes frankenfence.swarm_yaml_sha256 of the ggml swarm"
+    head_swarm_yaml_sha256: dc9214f1e5dfd5ed357dd0fbc5dee60ef98aa  # matches at plan-sync
+    split_id: 0c75e0c5-c968-45f9-b60a-d88b6d1769c3
+  step_2_ff_verify: OK   # describe + Builder validation passed
+  step_3_ff_worker:
+    backend: ggml_cpu
+    load: "repack L10/L25 (q4_K_8x8) — ggml-Q4 kernel, 512 experts across layers 10,25"
+  step_4_ff_run:
+    prompt_file: tests/reference/prompt-set/p1-basic.txt
+    prefill_local: true
+    n_predict: 8
+    rc: 0
+    tokens: [1204, 21265, 682, 2445, 310, 3418, 279, 5629]
+    telemetry_events: 14
+    intercepts: "layers 10,25 dispatched to the ggml_cpu worker over REOP"
+latency:
+  prefill_ms: 1232.722        # 8 prompt tokens, prefill-local
+  decode_ms: 756.093          # 8 decode tokens
+  per_token_ms: 94.512        # ~10.6 tok/s decode
+  config: "gate21-ggml: 2 intercept layers (10,25), same-box ipc, prefill-local"
+config_caveat: >-
+  2-layer intercept (not all-40); NOT comparable to the all-40-remote T23/inc-2 ~8.6 tok/s
+  headline. The load-bearing PERF result is the E-MARSHAL per-layer equivalence (productized
+  compute == C++ direct within noise); this E2E is the done-test witness that tokens flow.
+transcripts: >-
+  worker/verify/ffrun transcripts committed as *-transcript.txt (renamed copies of the
+  transient .log files, per the gitignore C-5 convention — .log is ignored; load-bearing
+  logs are tracked under a non-.log name). Added per review-1 F7.
+scope_correction_2026_07_12: >-
+  (codex-review-1 MATERIAL-1, iteration 3) This done-test demonstrated the
+  SOURCE-BUILD stranger path, not a cold packaged-wheel install: the run used the dev
+  tree's built artifacts (build-ff-on/bin/{ff-head,libffkggml.so}); the Python wheel
+  neither ships nor builds libffkggml.so and there is no CMake install rule. The README
+  Using flow now carries the missing step 0 (source build) so the documented flow matches
+  what this evidence proves; wheel/two-artifact packaging is release scope (rider filed on
+  todo-2-10). Claim as corrected: "a stranger following the README Using flow FROM A
+  SOURCE BUILD reaches the measured backend."

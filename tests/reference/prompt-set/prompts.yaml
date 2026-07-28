@@ -1,0 +1,112 @@
+{
+  "note": "JSON-encoded (a JSON document is valid YAML: yaml.safe_load reads it, and the stdlib oracle_client.py reads it via json.loads). Prompts are frozen for the life of v0. 'prompt_tokens' and text-file 'sha256' are measured/filled on the the-reference-workstation during the oracle run (add_special applied by the server as the completion path applies it) and committed with the artifacts; see tests/reference/README.md.",
+  "prompts": [
+    {
+      "file": "p1-basic.txt",
+      "n_predict": 32,
+      "name": "p1-basic",
+      "prompt_tokens": 8,
+      "regime": {
+        "desc": "very short (<=10 tok)",
+        "kind": "le",
+        "max": 10
+      },
+      "sha256": "d4ce151f21817ceadce6c7b047a09322b363f15de394f3e451a7f2a9a26029d4",
+      "type": "text"
+    },
+    {
+      "file": "p2-medium.txt",
+      "n_predict": 64,
+      "name": "p2-medium",
+      "prompt_tokens": 106,
+      "regime": {
+        "desc": "medium (~100 tok)",
+        "kind": "approx",
+        "target": 100,
+        "tol": 20
+      },
+      "sha256": "c49f77718539f4b9ae376005fdef1418a02e9967402145d0a055ce13b8e4145a",
+      "type": "text"
+    },
+    {
+      "file": "p3-longprefill.txt",
+      "n_predict": 32,
+      "name": "p3-longprefill",
+      "prompt_tokens": 505,
+      "regime": {
+        "desc": "long prefill (~500 tok)",
+        "kind": "approx",
+        "target": 500,
+        "tol": 75
+      },
+      "sha256": "9c27aca02e8bcdf0797264ac2fc03d0d177381ca8a2ee4a6c31a4db0c2ed6c33",
+      "type": "text"
+    },
+    {
+      "file": "p4-longdecode.txt",
+      "n_predict": 256,
+      "name": "p4-longdecode",
+      "prompt_tokens": 17,
+      "regime": {
+        "desc": "short prompt / long decode",
+        "kind": "le",
+        "max": 20
+      },
+      "sha256": "f2e11a8a03ee332148774e861cd63de40f65d8954c4bb12e33e2b48a454f3973",
+      "type": "text"
+    },
+    {
+      "file": "p5-code.txt",
+      "n_predict": 64,
+      "name": "p5-code",
+      "prompt_tokens": 185,
+      "regime": {
+        "desc": "code-heavy Python (~200 tok)",
+        "kind": "approx",
+        "target": 200,
+        "tol": 40
+      },
+      "sha256": "ac5c96c0775ad9278ebb40f17e1bf56075f04987e767697fac220c70493b301f",
+      "type": "text"
+    },
+    {
+      "file": "p6-multilingual.txt",
+      "n_predict": 64,
+      "name": "p6-multilingual",
+      "prompt_tokens": 82,
+      "regime": {
+        "desc": "multilingual mixed CJK + European (~100 tok)",
+        "kind": "approx",
+        "target": 100,
+        "tol": 25
+      },
+      "sha256": "b1b6abc5a57f897bc27f25b7905902143c6d87f76216cab6b45a2eee05f49382",
+      "type": "text"
+    },
+    {
+      "file": "p7-repeat.txt",
+      "n_predict": 32,
+      "name": "p7-repeat",
+      "prompt_tokens": 24,
+      "regime": {
+        "desc": "repeated-token stress",
+        "kind": "none"
+      },
+      "sha256": "89e24d44aa46740342566f219cacf179ac93322d1db710145b2a228156344aa4",
+      "type": "text"
+    },
+    {
+      "file": null,
+      "n_predict": 32,
+      "name": "p8-bos",
+      "prompt_tokens": 1,
+      "regime": {
+        "desc": "BOS-only edge case; prompt = [bos_id] token array",
+        "kind": "none"
+      },
+      "sha256": null,
+      "type": "bos_only"
+    }
+  ],
+  "version": "ffseam-prompts-v1"
+}

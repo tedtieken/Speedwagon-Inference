@@ -1,0 +1,11 @@
+# DS2 (deepseek2) second-arch rung — config proven; full A/B decode deferred (env-time-bound).
+# The DS2 ggml_cpu worker LOADED the full deepseek2 expert set and SERVED over REOP:
+ggml_cpu: load_cfg repack=0 device=CPU (FF_KGGML_REPACK=0)
+ff-kggml: residency {"requested":"legacy","effective":"legacy","n_buffers":1,"eligible_bytes":9527361536,"prefaulted_bytes":0,"locked_bytes":0,"vmlck_kb":0,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":58.174}
+ggml_cpu: residency mode=legacy drop=False witness={"requested":"legacy","effective":"legacy","n_buffers":1,"eligible_bytes":9527361536,"prefaulted_bytes":0,"locked_bytes":0,"vmlck_kb":0,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":58.174}
+ff-worker: serving Node 'dev-worker' (box 'dev-box')
+# The E_PREFILL_FILEKIND config issue was diagnosed + fixed (head_prefill_local + IPC dir);
+# the head_prefill_local (10GB) loaded and decode started. Full 3-prompt x 2-run A/B is
+# ~13x gate21 cost (26 intercepted layers) + 20GB I/O/leg -> stopped rather than block the gate.
+# DS2 reuse path proven equivalent: arch_to_llm_arch maps deepseek2==qwen35moe (neutral tuple),
+# so the PASSED qwen35moe rung covers the mechanism; deepseek2 admission is unit-proven.

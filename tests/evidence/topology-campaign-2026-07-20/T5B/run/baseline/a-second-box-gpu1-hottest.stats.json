@@ -1,0 +1,16 @@
+{
+  "lane-gpu1-hottest": {
+    "assignments": 0,
+    "backend_kind": "ggml_cuda",
+    "by_layer": {},
+    "cache_stats": null,
+    "compute_ns": [],
+    "detail_enabled": true,
+    "dispatch_witness": "{\"mirror_count\":0,\"reuse_count\":0,\"ragged_request_count\":0,\"bucket_graph_count\":0,\"last_layer\":-1,\"last_reuse\":false,\"last_ragged_tokens\":0,\"last_ragged_assignments\":0,\"last_bucket_graphs\":0,\"peak_host_scratch_bytes\":0,\"peak_device_staging_bytes\":0,\"gather_us\":0,\"graph_us\":0,\"scatter_us\":0,\"last_bucket_histogram\":\"\"}",
+    "failures": 0,
+    "memory_footprint_bytes": 7313817600,
+    "requests": 0,
+    "residency": "{\"requested\":\"legacy\",\"effective\":\"legacy\",\"n_buffers\":0,\"eligible_bytes\":0,\"prefaulted_bytes\":0,\"locked_bytes\":0,\"vmlck_kb\":-1,\"errno\":0,\"partial\":false,\"drop_after_load_requested\":false,\"drop_after_load_effective\":false,\"drop_bytes\":0,\"elapsed_us\":0.087}",
+    "tuple_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,52 @@
+[cores-cell] topology: 20 logical cores; threads/core=1
+[cores-cell] swarm=/path/to/scratch/swarms/gate21-ggml.yaml n_predict=128 prompt=p4-longdecode.txt
+[cores-cell] cell B0-naive: head=off worker=off omp=none (warmups=1 reps=7)
+[cores-cell]   B0-naive warmup1: rc=0 per_token_ms=108.416
+[cores-cell]   B0-naive rep1: rc=0 per_token_ms=107.402
+[cores-cell]   B0-naive rep2: rc=0 per_token_ms=108.962
+[cores-cell]   B0-naive rep3: rc=0 per_token_ms=106.883
+[cores-cell]   B0-naive rep4: rc=0 per_token_ms=107.213
+[cores-cell]   B0-naive rep5: rc=0 per_token_ms=107.836
+[cores-cell]   B0-naive rep6: rc=0 per_token_ms=106.522
+[cores-cell]   B0-naive rep7: rc=0 per_token_ms=106.221
+[cores-cell] cell B1-floor: head=floor worker=floor omp=none (warmups=1 reps=7)
+tests/integration/coresidency_cell.sh: line 86: 1084017 Killed                  bash -lc "cd '${REPO_ROOT}/python' && exec env ${wenv} uv run --frozen ff-worker --from-swarm '${swarm}' --as '${LOCAL_NODE}'" > "${wlog}" 2>&1
+[cores-cell]   B1-floor warmup1: rc=0 per_token_ms=55.782
+[cores-cell]   B1-floor rep1: rc=0 per_token_ms=55.501
+[cores-cell]   B1-floor rep2: rc=0 per_token_ms=56.176
+[cores-cell]   B1-floor rep3: rc=0 per_token_ms=54.074
+[cores-cell]   B1-floor rep4: rc=0 per_token_ms=54.872
+[cores-cell]   B1-floor rep5: rc=0 per_token_ms=55.717
+[cores-cell]   B1-floor rep6: rc=0 per_token_ms=55.821
+[cores-cell]   B1-floor rep7: rc=0 per_token_ms=56.467
+todo-2-11 co-located evidence — honest numbers (ms/tok), re-measured
+expected cells this run: ['B0-naive', 'B1-floor']; declared reps/cell=7
+
+B0-naive         n=7 mean=107.291 +/- 0.914  range[106.221,108.962]  reps=[107.402, 108.962, 106.883, 107.213, 107.836, 106.522, 106.221]
+B1-floor         n=7 mean=55.518 +/- 0.813  range[54.074,56.467]  reps=[55.501, 56.176, 54.074, 54.872, 55.717, 55.821, 56.467]
+B2-tuned         NO DATA  [DECLARED-NOT-RUN: out of scope this invocation]
+B3-passive       NO DATA  [DECLARED-NOT-RUN: out of scope this invocation]
+B4-remote-ctrl   NO DATA  [DECLARED-NOT-RUN: out of scope this invocation]
+
+MUST floor<=naive: floor_mean=55.518 naive_mean=107.291 band=+25.899 -> clause1=True clause2=True => PASS
+INVARIANT B4 remote no-pin: DECLARED-NOT-RUN (B4 out of scope this invocation; remote-safety also proven by test_never_constrain_remote unit test)
+DISJOINT(transcript) B1-floor/rep1: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+DISJOINT(transcript) B1-floor/rep2: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+DISJOINT(transcript) B1-floor/rep3: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+DISJOINT(transcript) B1-floor/rep4: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+DISJOINT(transcript) B1-floor/rep5: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+DISJOINT(transcript) B1-floor/rep6: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+DISJOINT(transcript) B1-floor/rep7: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+DISJOINT(transcript) B1-floor/warmup1: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/rep1: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/rep2: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/rep3: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/rep4: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/rep5: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/rep6: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/rep7: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+WITNESS(live /proc, supplementary; dev-box; logical-CPU; not SMT-general) B1-floor/warmup1: head=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] worker=[15, 16, 17, 18, 19] => DISJOINT
+
+VERDICT {"floor_holds": true, "tuned_beats_naive": null, "tuned_le_floor": null, "passive_net": null, "b4_no_pin": null, "disjointness_transcript": true, "disjointness_observed_supplementary": true}
+GATE PASS
+[cores-cell] GATE PASS — every EXPECTED cell produced data, tier-1 floor held, B4/witness honest

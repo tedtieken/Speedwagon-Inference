@@ -1,0 +1,68 @@
+todo-2-8 gap-fix-1 SPILLWAY re-measurement — decode ms/tok, honest numbers
+driver: spillway_besteffort.sh  (-no-cnv on every rep; no mlock either side — stock default
+use_mlock=false, matching the FF transcript use_mlock=0; MLOCK=0 passes NO mlock flag)
+counted = non-warmup, rc==0, per_token_ms present; n_predict=128 (127 timed decodes, eval_runs=127)
+box: Intel Core Ultra 7 265K, 20 phys cores, WSL2 ; stock 152d337f (b9867), build-rpc GGML_RPC=ON
+
+CELL (final, n=7)                     mean +/- sd ms/tok    tok/s   median   range
+local  (-ngl 0, no RPC)               47.82 +/- 1.31        20.91   47.45    [46.22, 49.34]
+all40  (-ngl 99, whole model -> RPC)  49.99 +/- 0.96        20.01   50.08    [48.51, 51.39]
+ngl2   (-ngl 2 -> RPC)                60.68 +/- 2.06        16.48   59.88    [59.30, 65.27]
+       (= blk.39 + the OUTPUT layer: ONE repeating layer + output — see below)
+ngl3   (-ngl 3 -> RPC)                60.09 +/- 3.17        16.64   58.87    [56.34, 65.22]
+       (= blk.38 + blk.39 + the OUTPUT layer: TWO repeating layers + output — the nearest
+        expressible analogue, by repeating-layer count, to "2 layers remote" — see below)
+matched(-ngl 99 -ot blk.10/25->RPC)   1314.42 +/- 26.39     0.76    1305.19  [1291.89, 1369.33]
+       best-effort FORCED placement of the FF shape, CFG=base (see below)
+
+PROMPT PARITY: -no-cnv gives RAW completion of the 17-token prompt (== FF leg). Pass-1's cells
+ran WITHOUT -no-cnv -> a chat template wrapped the prompt into conversation mode ("interactive
+mode on" in the pass-1 witnesses). cnv=0 asserted on every rep here (raw.jsonl "cnv" field).
+
+THE TAIL-SHAPE CELLS (pass-2 R1 + pass-3 item 1 — the closest shapes stock RPC CAN express):
+-ngl N assigns the LAST N contiguous entries of the layer->device map (llama-model.cpp:1282
+i_gpu_start = max(n_layer_all+1-n_gpu_layers,0)); the OUTPUT layer is map entry n_layer_all
+(:1307), so every RPC tail carries the output layer too.
+  -ngl 2 = blk.39 + output layer            (ONE repeating layer + output)   60.68 +/- 2.06, +26.9%
+  -ngl 3 = blk.38 + blk.39 + output layer   (TWO repeating layers + output)  60.09 +/- 3.17, +25.7%
+The ngl3 cell is the nearest expressible analogue, by repeating-layer count, to FF's "2 layers
+remote"; RPC tails always carry the output layer too — a structural difference that favors
+neither side cleanly. Neither cell is the FF shape (wrong layers: contiguous tail not 10+25;
+whole layers not expert-FFN-only; output layer included). Compare: the FF seam at its ACTUAL
+target shape costs +16.10% raw / +17.01% normalized. Story: stock RPC handles shapes it can
+express at moderate cost (all40 +4.5%, tail cells +26-27%); it CANNOT express the FF shape
+(layers 10+25, expert-FFN-only) — forced approximations run 1314+ ms/tok and the KV-un-bleed
+fix crashes.
+
+MATCHED FORCED-PLACEMENT CONFIG SWEEP (probes.jsonl, n=2 each; the FF 2-of-40 expert-FFN shape
+has NO faithful stock-RPC expression — this measures the least-bad forced placement):
+  base       (-ngl 99 -ot 10/25->RPC -ot .*=CPU)        1314.75, 1295.00   -> WORKS, ~1305  [BEST]
+  nkvo       (base + -nkvo, KV forced to CPU)           rc=134 CRASH ("recv failed"/ggml_abort)
+  noop       (base + --no-op-offload)                   1395.74, 1311.44   -> WORKS, ~1354 (worse)
+  nkvo_noop  (base + -nkvo --no-op-offload)             rc=134 CRASH ("recv failed"/ggml_abort)
+  => best NON-CRASHING forced placement = base ~1314 ms/tok. The natural un-bleed fix (-nkvo, keep
+     KV on CPU) CRASHES the RPC backend; -ngl cannot target non-contiguous blocks 10+25
+     (llama-model.cpp:1282 assigns the LAST N layers — the ngl2 cell above measures that nearest
+     expressible tail shape); --no-op-offload does not help. The FF shape is architecturally
+     inexpressible in stock RPC; 1314 is the honest forced-placement number.
+
+DERIVED:
+  FF floor (committed ff/verdict.json) reported 55.518 ms/tok. FF divides elapsed by n_predict=128
+  but times 127 llama_decode calls (first token from prefill logits; ff_head.cpp:788/:822), so the
+  per-decode-normalized value = 55.518 * 128/127 = 55.955 ms/tok. Stock reports eval_time/127
+  already (per-decode), so no normalization on the stock side.
+  Seam cost, FF floor vs stock local:  RAW +16.10%  |  NORMALIZED +17.01%  (both stated inline).
+  ngl3 vs local: +25.7% (nearest expressible 2-repeating-layer analogue); ngl2 vs local: +26.9%.
+  Matched RPC contrast: 1314.42 / 47.82 = 27.5x local ; 1314.42 / 55.518 = 23.7x FF floor.
+  External-validation band: all40 49.99 ~= local 47.82 ~= FF floor 55.5 -> ~20 tok/s same-box
+  compute floor, reproduced with an unforked binary.
+
+CONFOUNDS (named, with direction where provable):
+  - repack: FF leg runs repack-off (D-149 gate21 harness); stock keeps default CPU_REPACK-on q4
+    kernels. Direction: inflates the FF-vs-local delta (part is kernel-path, not seam). -> makes
+    +16-17% an OVER-statement of pure seam cost.
+  - threads: FF head 15 cores + worker 5 (disjoint pinned, todo-2-11); stock 16 threads free on 20.
+    Direction: not cleanly signed (FF has fewer head cores but no oversubscription).
+  - loader: both legs mmap-default with NO mlock (stock default use_mlock=false == FF transcript
+    use_mlock=0 — the parity is the matching defaults, no flag passed either side). Pass-1 stock
+    ran --mlock (mismatch, fixed). Steady-state decode is loader-invariant with model resident+warmup.

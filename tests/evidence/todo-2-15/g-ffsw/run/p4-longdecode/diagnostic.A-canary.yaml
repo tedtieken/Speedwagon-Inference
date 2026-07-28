@@ -1,0 +1,76 @@
+{
+  "dist_len": 256,
+  "dist_token": 13293,
+  "dist_top5": {
+    "field": "logit",
+    "note": "gap comparable to the reference gap",
+    "rec": {
+      "i": 95,
+      "tok": 13293,
+      "top": [
+        {
+          "id": 13293,
+          "logit": 21.5883
+        },
+        {
+          "id": 5312,
+          "logit": 21.3527
+        },
+        {
+          "id": 6408,
+          "logit": 20.8716
+        },
+        {
+          "id": 2197,
+          "logit": 19.9749
+        },
+        {
+          "id": 995,
+          "logit": 19.6486
+        }
+      ]
+    }
+  },
+  "drift_verdict": "small-gap near-tie: v0spec \u00a715 numerical-equivalence premise may be too strong for this quant -> escalate (NOT a pass upgrade)",
+  "first_divergent_position": 95,
+  "name": "p4-longdecode",
+  "ref_len": 256,
+  "ref_token": 5312,
+  "ref_top1_margin": 0.26459312438964844,
+  "ref_top5": {
+    "field": "logprob",
+    "note": "top1-vs-runner-up gap == logit gap",
+    "rec": {
+      "i": 95,
+      "tok": 5312,
+      "top": [
+        {
+          "id": 5312,
+          "logprob": -1.1485280990600586,
+          "piece": " saw"
+        },
+        {
+          "id": 13293,
+          "logprob": -1.413121223449707,
+          "piece": " noticed"
+        },
+        {
+          "id": 6408,
+          "logprob": -1.7154474258422852,
+          "piece": " heard"
+        },
+        {
+          "id": 2197,
+          "logprob": -2.540236473083496,
+          "piece": " met"
+        },
+        {
+          "id": 995,
+          "logprob": -3.314366340637207,
+          "piece": " had"
+        }
+      ]
+    }
+  },
+  "reference": "A-canary"
+}

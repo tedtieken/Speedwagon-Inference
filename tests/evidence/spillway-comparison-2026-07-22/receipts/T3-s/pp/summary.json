@@ -1,0 +1,101 @@
+{
+  "group": "pp",
+  "metric": "prompt_per_second",
+  "repetitions": [
+    {
+      "rep": 1,
+      "tokens": [
+        220
+      ],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 67081.95,
+        "prompt_per_token_ms": 131.01943359375,
+        "prompt_per_second": 7.632455526412098,
+        "predicted_n": 1,
+        "predicted_ms": 0.001,
+        "predicted_per_token_ms": 0.001,
+        "predicted_per_second": 1000000.0
+      }
+    },
+    {
+      "rep": 2,
+      "tokens": [
+        220
+      ],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 67463.793,
+        "prompt_per_token_ms": 131.765220703125,
+        "prompt_per_second": 7.589256062136915,
+        "predicted_n": 1,
+        "predicted_ms": 0.001,
+        "predicted_per_token_ms": 0.001,
+        "predicted_per_second": 1000000.0
+      }
+    },
+    {
+      "rep": 3,
+      "tokens": [
+        220
+      ],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 67141.819,
+        "prompt_per_token_ms": 131.136365234375,
+        "prompt_per_second": 7.62564982041967,
+        "predicted_n": 1,
+        "predicted_ms": 0.001,
+        "predicted_per_token_ms": 0.001,
+        "predicted_per_second": 1000000.0
+      }
+    },
+    {
+      "rep": 4,
+      "tokens": [
+        220
+      ],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 67597.882,
+        "prompt_per_token_ms": 132.02711328125,
+        "prompt_per_second": 7.5742018070921215,
+        "predicted_n": 1,
+        "predicted_ms": 0.001,
+        "predicted_per_token_ms": 0.001,
+        "predicted_per_second": 1000000.0
+      }
+    },
+    {
+      "rep": 5,
+      "tokens": [
+        220
+      ],
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 67633.259,
+        "prompt_per_token_ms": 132.096208984375,
+        "prompt_per_second": 7.570239961377581,
+        "predicted_n": 1,
+        "predicted_ms": 0.001,
+        "predicted_per_token_ms": 0.001,
+        "predicted_per_second": 1000000.0
+      }
+    }
+  ],
+  "values": [
+    7.632455526412098,
+    7.589256062136915,
+    7.62564982041967,
+    7.5742018070921215,
+    7.570239961377581
+  ],
+  "mean": 7.598360635487677,
+  "sample_sd": 0.02900205061350067,
+  "tokens_stable": true
+}

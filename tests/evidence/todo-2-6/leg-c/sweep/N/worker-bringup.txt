@@ -1,0 +1,2 @@
+ff-worker-cpp: READY mode=null name=cellN hidden=2048 mgmt=tcp://0.0.0.0:5755 reop=tcp://0.0.0.0:5756
+load_wall_s=2

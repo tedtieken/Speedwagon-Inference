@@ -1,0 +1,5 @@
+[spillway 02:21:52] REPS=7 WARMUPS=1 MODES='local matched all40' n_predict=256 threads=16
+[spillway 02:21:52] model_sha=ac15eef4c742ff7700cba697238b25832087b67578f213d5ea24c9e3a6dc4457 stock=152d337fadb93c2a099653c4072d5512c92c5bfd
+[spillway 02:22:24]   local/warmup1 rc=0 per_token_ms=48.88 tok_per_s=20.46 runs=255
+[spillway] FATAL: rpc-server never listened on :50621
+tests/evidence/todo-2-8/spillway_cell.sh: line 73: 1046279 Killed                  "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1

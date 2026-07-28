@@ -1,0 +1,91 @@
+EXACT T3 COMMAND/ENVIRONMENT RECORD
+
+Design generation and schema validation:
+
+PYTHONPATH=/path/to/speedwagon/python python3 \
+  tests/evidence/topology-campaign-2026-07-20/T3/design_hot_pool.py \
+  --t2-root tests/evidence/topology-campaign-2026-07-20/T2 \
+  --output-dir tests/evidence/topology-campaign-2026-07-20/T3
+
+PYTHONPATH=/path/to/speedwagon/python python3 -c \
+  'import ff_swarm; ff_swarm.load_swarm("tests/evidence/topology-campaign-2026-07-20/T3/swarm-a-second-box-t3.yaml")'
+
+Remote runtime paths:
+
+RUN=/home/user/qwen397b-run
+BIN=$RUN/repo/cpp/ff_llama.cpp/build-cuda/bin
+VENV=$RUN/venv/bin
+SWARM=/home/user/topo-campaign/T3/swarm-a-second-box-t3.yaml
+EV=/home/user/topo-campaign/T3/run
+
+CPU worker launch:
+
+env \
+  FF_KGGML_LIB=$BIN/libffkggml.so \
+  LD_LIBRARY_PATH=$BIN:${LD_LIBRARY_PATH:-} \
+  FF_KGGML_RESIDENCY=prefault \
+  FF_CO_RESIDENCY_POLICY=off \
+  STATS_OUT=$EV/cpu.stats.json \
+  CUDA_VISIBLE_DEVICES='' \
+  $VENV/python $RUN/ff_worker_stats.py $SWARM a-second-box-cpu \
+  >$EV/cpu.log 2>&1 </dev/null &
+
+GPU worker launch:
+
+env \
+  FF_KGGML_LIB=$BIN/libffkggml.so \
+  LD_LIBRARY_PATH=$BIN:${LD_LIBRARY_PATH:-} \
+  FF_CO_RESIDENCY_POLICY=off \
+  STATS_OUT=$EV/gpu.stats.json \
+  CUDA_VISIBLE_DEVICES=0,1 \
+  $VENV/python $RUN/ff_worker_stats.py $SWARM a-second-box-gpu \
+  >$EV/gpu.log 2>&1 </dev/null &
+
+The launch shell first rejected any inherited environment key beginning FF_KCACHE. No kcache options were passed.
+
+Head command template:
+
+CUDA_VISIBLE_DEVICES=0 OMP_WAIT_POLICY=passive \
+$VENV/ff run \
+  --config $SWARM --ff-head $BIN/ff-head \
+  --prompt-tokens "$(<$RUN/prompts/PROMPT_FILE)" \
+  --n-predict N_PREDICT --n-ubatch N_UBATCH --ctx-size CTX \
+  --threads 16 --threads-batch 16 \
+  --co-residency-policy off --omp-wait-policy passive \
+  --ack-timeout-ms 3600000 --ready-wait-ms 3600000 \
+  --intercept-timeout-ms 600000 --n-gpu-layers 99 \
+  --tokens-out CELL/tokens.txt --events-out CELL/events.jsonl \
+  >CELL/run.out 2>CELL/run.err
+
+Cells:
+- smoke: PROMPT_FILE=pp1.txt, N_PREDICT=4, N_UBATCH=512, CTX=512
+- failed native prefill: PROMPT_FILE=pp512.txt, N_PREDICT=1, N_UBATCH=512, CTX=640
+- constrained prefill r1..r3: PROMPT_FILE=pp512.txt, N_PREDICT=1, N_UBATCH=1, CTX=640
+- decode r1..r6: PROMPT_FILE=pp1.txt, N_PREDICT=32, N_UBATCH=512, CTX=512
+
+Every successful cell was independently checked for rc=0, exact token count, exact event count, SESSION mode=wire, drops=0, and session-complete stdout. The failed native prefill was preserved rather than retried over.
+
+GPU monitoring around every cell:
+
+while :; do
+  printf '%s,' "$(date -Ins)"
+  nvidia-smi \
+    --query-gpu=index,memory.used,utilization.gpu,utilization.memory \
+    --format=csv,noheader,nounits | tr '\n' ';'
+  printf '\n'
+  sleep 1
+done >CELL/gpu.csv
+
+Final residency snapshot:
+
+nvidia-smi --query-compute-apps=gpu_uuid,pid,used_memory --format=csv,noheader
+nvidia-smi --query-gpu=index,memory.used,memory.free,utilization.gpu --format=csv,noheader
+ps -o pid,rss,vsz,nlwp,stat,etime -p CPU_PID,GPU_PID
+grep -E 'VmRSS|VmSwap|Threads|Cpus_allowed_list|Mems_allowed_list' /proc/CPU_PID/status
+
+Runtime hashes:
+- ff-head: 501593c70d8bc044000beba260ed0504863aa207b538f748744eda34d4461beb
+- libffkggml.so: dd6c946890f73547e733fd7e471c442b92f537c31e27b92df2b3d3273ad91f34
+- ff_worker_stats.py: b5e90297e9a239f49982fc95f0bfdc21c8c7178c25d341bb4423206a71b5c7a2
+
+Authoritative executable hashes are also inherited unchanged from T2 evidence. The T3 swarm and head hashes are in MANIFEST.txt and restamp.log.

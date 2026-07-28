@@ -1,0 +1,17 @@
+2026-07-22T20:13:47,221089362+00:00
+rpc_exit=143
+               total        used        free      shared  buff/cache   available
+Mem:     265851711488  3438370816 262850355200    22339584  1103425536 262413340672
+Swap:     8589930496     7417856  8582512640
+Filesystem                           1B-blocks         Used  Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 291997392896 274624233472 2465767424 100% /
+0, Tesla P100-PCIE-16GB, 5, 16265, 0
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+rx_bytes=1078676710986
+tx_bytes=15060808775
+rx_packets=711321123
+tx_packets=142388829
+rx_errors=0
+tx_errors=0
+rx_dropped=14802
+tx_dropped=0

@@ -1,0 +1,35 @@
+2026-07-22T20:19:57,332457325+00:00
+worker-box
+Linux 7.0.0-28-generic x86_64 GNU/Linux
+role=wire-no-cache CPU-only; no -c; CUDA_VISIBLE_DEVICES empty; MemorySwapMax=0
+               total        used        free      shared  buff/cache   available
+Mem:     265851711488  3382038528 262905827328    22327296  1104314368 262469672960
+Swap:     8589930496     7417856  8582512640
+Filesystem                           1B-blocks         Used  Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 291997392896 274624352256 2465648640 100% /
+expert-box.example dev eno1 src expert-box.example uid 1000 
+    cache 
+	Speed: 1000Mb/s
+	Duplex: Full
+	Link detected: yes
+0, Tesla P100-PCIE-16GB, 5, 16265, 0
+adba4b54c5d0c5eade3ac37571761ae25ee34a113832c8b87d771dd54c46540e  /home/user/spillway397/b9867-cpu/bin/ggml-rpc-server
+	linux-vdso.so.1 (0x00007989fe8ca000)
+	libggml.so.0 => /home/user/spillway397/b9867-cpu/bin/libggml.so.0 (0x00007989fe88e000)
+	libggml-base.so.0 => /home/user/spillway397/b9867-cpu/bin/libggml-base.so.0 (0x00007989fe7ba000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007989fe400000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007989fe778000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007989fe000000)
+	libggml-cpu.so.0 => /home/user/spillway397/b9867-cpu/bin/libggml-cpu.so.0 (0x00007989fe281000)
+	libggml-rpc.so.0 => /home/user/spillway397/b9867-cpu/bin/libggml-rpc.so.0 (0x00007989fe756000)
+	libgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00007989fe6f7000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007989fdeda000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007989fe8cc000)
+rx_bytes=1078677228277
+tx_bytes=15061321333
+rx_packets=711323294
+tx_packets=142389792
+rx_errors=0
+tx_errors=0
+rx_dropped=14987
+tx_dropped=0

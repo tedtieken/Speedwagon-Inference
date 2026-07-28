@@ -1,0 +1,39 @@
+swarm_version: 1                 # User-facing version of this Swarm configuration
+schema_version: 0                # Schema structure version; tracks breaking format changes
+
+model:
+  identity: "Qwen3-30B-A3B@q4_k_m"
+  full_model_path: "/models/qwen3-30b-a3b-q4_k_m.gguf"
+  head_path: "/models/qwen3-30b-a3b-q4_k_m-full.gguf_ff"  # full weights, no ghost tensors
+  shard_root: "/models/qwen3-30b-a3b-q4_k_m-shards/"
+  metadata:
+    hidden_size: 4096
+    ffn_intermediate_size: 14336
+    activation_fn: "silu"
+    activation_dtype: "bf16"
+    weight_dtype_or_quant: "q4_k_m"
+    n_layers: 48
+    n_routed_experts_per_layer: 128
+    n_shared_experts_per_layer: 0
+    router_top_k: 8
+    moe_layers: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
+                 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+                 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44,
+                 45, 46, 47]
+
+boxes:
+  - name: the-reference-workstation
+    notes: "Strix Halo, 128GB unified RAM, Linux. Head-only smoke test."
+    nodes:
+      - name: the-reference-workstation-head
+        role: head
+
+placement:
+  rules:
+    - layer: 0
+      mode: dense
+    - layer_range: [1, 47]
+      mode: decline
+
+operational:
+  prefill_local: true

@@ -1,0 +1,25 @@
+{
+  "divergences": [],
+  "note": "run A and run B are each a freshly-started llama-server process; identical hashes prove process-restart-reproducible greedy CPU decode (Qwen3.6).",
+  "runA": {
+    "p1-basic": "3ce857cb53f745fe384bbdac572b4f93e9776c0a487688c676e7c4680d62a233",
+    "p2-medium": "28829320e0a4d30a0597f8c85d59887d8cb4570cd6bd5a3b548cb82f2dde7208",
+    "p3-longprefill": "e19a835b6ba04f74e15086b64b29277f0bf5ec66576eb019495de1ef8a5ce056",
+    "p4-longdecode": "c961c486703d398fa0b222507c25ded3185001b7d228860d4abaf353f8441cd4",
+    "p5-code": "34c0fd29f3e1fda39dfcc84f139e62121c6d506d18f9ad7296ef09456e219a10",
+    "p6-multilingual": "c683aa9bb2f6ecb1d236fa08891d50f1820592d4d09d137ef8073d3e417ce566",
+    "p7-repeat": "321c6cb9191e9fa36e71295f065a2b5991b48a0ba1d28d230823e5803aa5876b",
+    "p8-bos": "b05f68515c84d2dbe7cbbaf2ad79750dc389e81df79062bb49834039b2289bf8"
+  },
+  "runB": {
+    "p1-basic": "3ce857cb53f745fe384bbdac572b4f93e9776c0a487688c676e7c4680d62a233",
+    "p2-medium": "28829320e0a4d30a0597f8c85d59887d8cb4570cd6bd5a3b548cb82f2dde7208",
+    "p3-longprefill": "e19a835b6ba04f74e15086b64b29277f0bf5ec66576eb019495de1ef8a5ce056",
+    "p4-longdecode": "c961c486703d398fa0b222507c25ded3185001b7d228860d4abaf353f8441cd4",
+    "p5-code": "34c0fd29f3e1fda39dfcc84f139e62121c6d506d18f9ad7296ef09456e219a10",
+    "p6-multilingual": "c683aa9bb2f6ecb1d236fa08891d50f1820592d4d09d137ef8073d3e417ce566",
+    "p7-repeat": "321c6cb9191e9fa36e71295f065a2b5991b48a0ba1d28d230823e5803aa5876b",
+    "p8-bos": "b05f68515c84d2dbe7cbbaf2ad79750dc389e81df79062bb49834039b2289bf8"
+  },
+  "verdict": "deterministic"
+}

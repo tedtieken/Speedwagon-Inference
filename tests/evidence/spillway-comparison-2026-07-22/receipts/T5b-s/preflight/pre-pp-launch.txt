@@ -1,0 +1,12 @@
+2026-07-22T19:35:59,731180589+00:00
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024  4664233984  4510031872    13770752 258562916352 261176279040
+Swap:     8589930496  2820988928  5768941568
+pswpin 51096026
+pswpout 62986813
+pgmajfault 8342573
+0, 5, 16140, 0
+1, 5, 16140, 0
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+expert-box.example dev eno1 src expert-box.example uid 1000 
+    cache 

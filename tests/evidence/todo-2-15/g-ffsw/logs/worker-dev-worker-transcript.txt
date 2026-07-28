@@ -1,0 +1,6 @@
+warning: `VIRTUAL_ENV=/home/user/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+repack: repack tensor L10.gate with q4_K_8x8
+repack: repack tensor L10.up with q4_K_8x8
+repack: repack tensor L25.gate with q4_K_8x8
+repack: repack tensor L25.up with q4_K_8x8
+ff-worker: serving Node 'dev-worker' (box 'dev-box')

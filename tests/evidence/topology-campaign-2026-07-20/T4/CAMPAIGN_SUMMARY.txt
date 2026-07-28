@@ -1,0 +1,43 @@
+TOPOLOGY CAMPAIGN T1-T4 SYNTHESIS
+=================================
+
+All numbers are preliminary/WIP. They characterize the tested low-bound/topology cells and do not support a blanket winner or high-bound claim. Prefill and decode are separate because batching amortizes very different costs.
+
+T1 - degenerate expert-to-work floor
+------------------------------------
+Topology: one a-second-box; head GPU0, worker ggml_cuda GPU1; the full approximately 234 GB expert set lives in host RAM and streams RAM-to-VRAM as routed experts are needed; IPC seam.
+Result: pp512 approximately 2.65 tok/s (192,902.7 ms total); decode approximately 0.42 tok/s (2,405.5/2,178.4/2,159.7 ms/token).
+Proves: the SI-047 default is a severe floor even with reload_loads=0; eliminating NVMe reloads alone does not fix expert-to-work weight movement.
+Does not prove: remote expert parallelism is slow, or the seam is intrinsically slow. This topology violates adr-013's intended placement.
+Evidence: tests/evidence/todo-2-31/a-second-box-397b/.
+
+T2 - all-CPU matched-topology isolation
+---------------------------------------
+Topology: a-second-box GPU0 handles dense/attention/KV; routed experts compute in a-second-box system RAM. Stock uses n_cpu_moe=60; seam routes the same expert work through a same-box ggml_cpu receiver.
+Stock reference: pp512 10.41 +/- 0.80 tok/s; tg32 4.96 +/- 0.12 tok/s.
+Seam: pp512 13.789 +/- 1.951 tok/s; tg32 3.007 +/- 0.228 tok/s.
+Proves: resident CPU expert compute through the seam can pass/beat this prefill reference, so T1's collapse is not a universal seam tax. It also isolates a material decode loss, approximately 1.9 ms per intercept in that pre-todo-2-39 cell.
+Does not prove: a pure current-binary transport number. T2 predates the final one-token/ragged fast paths, and its stock/seam internals are not identical arithmetic implementations.
+Evidence: tests/evidence/topology-campaign-2026-07-20/T2/.
+
+T3 - fitted static VRAM hot pool plus RAM warm pool
+---------------------------------------------------
+Topology: a-second-box GPU0 head; a fitted top-28 experts/layer static whole-set pool on V100 GPU1; the explicit complement prefaulted and computed in a-second-box system RAM; IPC seam; no kcache or expert streaming.
+Final current-code result after todo-2-39: native pp512 15.534 +/- 1.738 tok/s (minimum 13.624); tg32 4.910 +/- 0.075 tok/s.
+Proves: when a useful fitted hot set truly fits and remains resident, moving work to the resident compute tiers can recover stock-like decode and strong native prefill; it decisively refutes T1 as a fundamental floor. The final ragged owner split is exact: 60 events/307,200 assignments for pp512 and 1,920/19,200 for tg32, wire mode, zero drops.
+Does not prove: an out-of-sample placement-policy win. The top-28 set is fitted from the tested routing trace, and mixed CPU/CUDA arithmetic is not claimed byte-exact against all-CPU stock.
+Evidence: tests/evidence/topology-campaign-2026-07-20/T3/ and tests/evidence/todo-2-39/.
+
+T4 - remote all-RAM CPU experts over management 1 GbE
+-----------------------------------------------------
+Topology: a-second-box V100 GPU0 head; all 60x512 experts resident and computed with ggml_cpu in the first worker-box's 247 GiB system RAM; REOP TCP over directly routed eno1 at 1000Mb/s full duplex; worker P100 excluded. Only activations/results cross the link.
+Result: pp512 10.957 +/- 0.518 tok/s (11.5185/10.4966/10.8562); tg32 2.131 +/- 0.054 tok/s (2.1244/2.0809/2.1878).
+Raw arithmetic versus the T2 stock reference: pp +5.26%; decode -57.04%.
+Proves: the intended 397B move-work-to-expert remote cell is feasible and correct on an old 247 GiB worker. The 234,042,163,200-byte tensor pool is fully prefaulted, all 30,720 shard hashes match, CPU compute is witnessed, P100 is 5 MiB/0% with no process, and all 6,180 events/981,600 assignments complete in wire mode with zero telemetry drops. Native pp512 remains near the caveated stock reference because batching amortizes transport/dispatch; decode exposes the semi-worst-case remote latency bound.
+Does not prove: a pure 1 GbE penalty or a multi-box high bound. The worker-box CPU/RAM subsystem differs from the a-second-box stock CPU, and no VRAM hot pool, faster fabric, expert parallel fanout, fused worker kernel, or concurrency is present. The link peaks around 17.76 MB/s each direction rather than saturating 1 GbE, so tg32 is latency/intercept dominated, not a bandwidth-ceiling claim.
+Network caveat: eno1 rx_dropped rose slightly per cell while rx/tx error deltas stayed zero; TCP/REOP correctness was exact and telemetry drops were zero.
+Evidence: tests/evidence/topology-campaign-2026-07-20/T4/.
+
+Campaign conclusion
+-------------------
+T1 establishes the degenerate expert-to-work floor. T2 removes weight movement and shows a healthy prefill path but a real decode seam tax. T3 shows that a genuinely resident fitted hot pool can recover stock-like decode on one box. T4 proves the intended remote all-RAM placement is operationally correct at 397B scale on 1 GbE and bounds its decode cost, while native prefill remains competitive in this preliminary cell. The data favors topology-specific engineering, not a categorical seam-versus-stock winner claim.

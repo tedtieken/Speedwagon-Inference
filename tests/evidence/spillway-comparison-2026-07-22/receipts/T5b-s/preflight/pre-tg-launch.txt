@@ -1,0 +1,10 @@
+2026-07-22T20:19:55,430138291+00:00
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024  4624101376  4668342272    13819904 258444783616 261216411648
+Swap:     8589930496  2819874816  5770055680
+pswpin 51096940
+pswpout 62986813
+pgmajfault 8342928
+0, 5, 16140, 0
+1, 5, 16140, 0
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess

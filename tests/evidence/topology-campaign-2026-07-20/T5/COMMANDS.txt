@@ -1,0 +1,151 @@
+T5 COMMAND LEDGER
+=================
+
+All weights were reused in place. Source and build trees were fresh and isolated under /home/user/topo-campaign/T5 on each host.
+
+1. Generate and validate topology offline
+-----------------------------------------
+
+Calibration:
+  tests/evidence/topology-campaign-2026-07-20/T2/seam/matched-ngl99/tg32-r1/events.jsonl
+
+Ranking:
+  per-layer routed frequency descending, expert_id ascending tie-break; unseen experts count zero
+
+Tiering:
+  ranks 0..15       -> lane-gpu1-hottest
+  ranks 16..43      -> lane-gpu2-next
+  remaining even offsets -> lane-a-second-box-warm
+  remaining odd offsets  -> lane-worker-box-cold
+
+Validation used:
+  PYTHONPATH=python python3 -m ff.cli yaml validate \
+    --config tests/evidence/topology-campaign-2026-07-20/T5/swarm-a-second-box-t5.yaml
+
+Result: schema valid; 30,720 static ownership pairs, no gap/overlap.
+
+2. Stage source-only trees
+--------------------------
+
+Representative command, repeated for both hosts:
+
+  rsync -a --delete --exclude='/.git/' --exclude='/build*/' \
+    cpp/ff_llama.cpp/ HOST:/home/user/topo-campaign/T5/source/cpp/ff_llama.cpp/
+  rsync -a --delete cpp/ff/ HOST:/home/user/topo-campaign/T5/source/cpp/ff/
+  rsync -a --delete --exclude=.venv --exclude=.pytest_cache --exclude=__pycache__ \
+    python/ HOST:/home/user/topo-campaign/T5/source/python/
+
+An initial staging attempt used the over-broad pattern --exclude='build*', which also omitted source files build-info.cmake and build-info.cpp.in. CMake rejected the incomplete tree before producing binaries. The trees were re-staged with root-directory-only exclusions above and the incomplete build directories were deleted.
+
+3. Native builds
+----------------
+
+worker-box CPU worker:
+
+  export PATH=/home/user/overnight-campaign/venv/bin:$PATH
+  cmake -S /home/user/topo-campaign/T5/source/cpp/ff_llama.cpp \
+    -B /home/user/topo-campaign/T5/build -G Ninja \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release \
+    -DLLAMA_FRANKENFENCE=ON -DGGML_CUDA=OFF -DGGML_NATIVE=OFF \
+    -DGGML_AVX=ON -DGGML_AVX2=OFF -DGGML_FMA=OFF -DGGML_BMI2=OFF \
+    -DLLAMA_BUILD_COMMON=ON -DLLAMA_BUILD_TOOLS=ON \
+    -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF
+  cmake --build /home/user/topo-campaign/T5/build --target ffkggml -j 16
+
+R720 CUDA head/workers:
+
+  export PATH=/home/user/qwen397b-run/venv/bin:$PATH
+  cmake -S /home/user/topo-campaign/T5/source/cpp/ff_llama.cpp \
+    -B /home/user/topo-campaign/T5/build -G Ninja \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release \
+    -DLLAMA_FRANKENFENCE=ON -DGGML_CUDA=ON \
+    -DCMAKE_CUDA_ARCHITECTURES=70 -DGGML_CUDA_FA=ON \
+    -DGGML_NATIVE=ON -DGGML_AVX2=OFF -DGGML_BMI2=OFF \
+    -DLLAMA_BUILD_COMMON=ON -DLLAMA_BUILD_TOOLS=ON \
+    -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF
+  cmake --build /home/user/topo-campaign/T5/build --target ff-head ffkggml -j 16
+
+Both backend dry imports passed before residency load.
+
+4. Restamp the T5 ghost head
+----------------------------
+
+  /home/user/qwen397b-run/venv/bin/python \
+    /home/user/topo-campaign/T5/restamp_head.py \
+    /mnt/storage/head-t3.gguf_ff /mnt/storage/head-t5.gguf_ff \
+    /home/user/topo-campaign/T5/swarm.yaml
+
+Exact output is in restamp.log.
+
+5. Launch workers serially and gate residency
+---------------------------------------------
+
+R720:
+
+  nohup /home/user/topo-campaign/T5/launch_worker.sh a-second-box-gpu1-hottest \
+    >run/a-second-box-gpu1-hottest.log 2>&1 </dev/null &
+  nohup /home/user/topo-campaign/T5/launch_worker.sh a-second-box-gpu2-next \
+    >run/a-second-box-gpu2-next.log 2>&1 </dev/null &
+  nohup /home/user/topo-campaign/T5/launch_worker.sh a-second-box-cpu-warm \
+    >run/a-second-box-cpu-warm.log 2>&1 </dev/null &
+
+worker-box:
+
+  nohup /home/user/topo-campaign/T5/launch_worker.sh worker-box-cpu-cold \
+    >run/worker-box-cpu-cold.log 2>&1 </dev/null &
+
+Each worker was accepted only after its literal ff-worker-witness serving marker. No FF_KCACHE variable was inherited. CPU workers used FF_KGGML_RESIDENCY=prefault; all workers used FF_CO_RESIDENCY_POLICY=off.
+
+6. Live Builder preflight
+-------------------------
+
+  PYTHONPATH=/home/user/topo-campaign/T5/source/python \
+    /home/user/qwen397b-run/venv/bin/ff wip doctor \
+    --config /home/user/topo-campaign/T5/swarm.yaml \
+    --n-ubatch 512 --describe-timeout-ms 5000 --ready-wait-ms 10000 --json
+
+Result: 9 PASS, 0 WARN, 0 FAIL, 1 SKIP (the separate expensive integrity pass).
+
+7. Smoke and measured groups
+----------------------------
+
+Accepted smoke command shape:
+
+  PYTHONPATH=/home/user/topo-campaign/T5/source/python \
+  CUDA_VISIBLE_DEVICES=0 OMP_WAIT_POLICY=passive \
+    /home/user/qwen397b-run/venv/bin/ff wip run-oneshot \
+    --config /home/user/topo-campaign/T5/swarm.yaml \
+    --no-prefill-local --n-ubatch 512 --ready-wait-ms 3600000 \
+    --ff-head /home/user/topo-campaign/T5/build/bin/ff-head \
+    --prompt-tokens "$(</home/user/qwen397b-run/prompts/pp1.txt)" \
+    --expect-prompt-tokens 1 --n-predict 4 \
+    --ctx-size 512 --n-batch 512 --threads 16 --threads-batch 16 \
+    --intercept-timeout-ms 600000 --n-gpu-layers 99 \
+    --co-residency-policy off --omp-wait-policy passive
+
+Measured groups:
+
+  GROUP=pp /home/user/topo-campaign/T5/run_cells.sh
+  GROUP=tg /home/user/topo-campaign/T5/run_cells.sh
+
+run_cells.sh performs one excluded warmup and five measured repetitions per group and fails immediately on any rc/token/event/assignment/success/retry/wire/drop/session mismatch.
+
+8. Independent summary and full shard integrity
+-----------------------------------------------
+
+  python3 tests/evidence/topology-campaign-2026-07-20/T5/summarize.py
+
+  /home/user/qwen397b-run/venv/bin/python \
+    /home/user/topo-campaign/T5/verify_shards.py \
+    /mnt/storage/shards/manifest.yaml --threads 8
+
+  /home/user/overnight-campaign/venv/bin/python \
+    /home/user/topo-campaign/T5/verify_shards.py \
+    /home/user/overnight-campaign/shards/shards/manifest.yaml --threads 8
+
+Both integrity passes verified 30,720 files with zero mismatches.
+
+9. Shutdown
+-----------
+
+SIGTERM was sent to all four witness processes. Their final snapshots were written during graceful close. Post-shutdown witnesses confirm both V100s returned to 5 MiB used and worker-box returned to approximately 262 GB available RAM.

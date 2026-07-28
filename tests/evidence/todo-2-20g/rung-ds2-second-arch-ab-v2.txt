@@ -1,0 +1,52 @@
+=== todo-2-20g gap-fix-2 (R3) — DeepSeek2-Lite second-arch A/B, PROVENANCE-BOUND re-run ===
+date: 2026-07-16T23:41:38Z
+host: 0e5092ba88db
+--- self-reported provenance + rung stdout follows (rc at end) ---
+=== provenance (gap-fix-2 R3, emitted by the script at run time) ===
+script: scripts/ci_engine_rung_2_20g_ds2.sh
+script sha256: 5321093cb2aa517f4ab2ac101acf20d35eca2473ccce23637a29e5c20fd3756e
+argv: scripts/ci_engine_rung_2_20g_ds2.sh 
+env overrides: FF_ENGINE_RUNG_NPRED=<default> FF_SENTINEL_SWARM=<default> FF_SENTINEL_LOCAL_NODE=<default>
+git HEAD: 07bb618a38b55494f45f76bb2262d4aa8b777490
+git worktree: CLEAN
+ff-head:       /path/to/speedwagon/cpp/ff_llama.cpp/build-ff-on/bin/ff-head
+ff-head sha256: 5c0bdb3537dfbbf4f446aaf750e847ccd4c4b2e06a5ecc5825ca344d5d8870bd
+swarm:         /path/to/scratch/splits/DS2/swarm_pl.yaml
+swarm sha256:  064865ff1df356e53368106bc28045c12c0bfe22425903b82b662bff57a43772
+=== end provenance header (per-prompt token shas + model/head shas follow inline) ===
+head_gguf:      /path/to/scratch/splits/DS2/head_prefill_local.gguf_ff
+head_gguf sha256: ecfb6233d6b01c0f6b308c61c998c61f059ff6c2837215284fed8396463480bd
+head baked frankenfence.swarm_yaml_sha256: 064865ff1df356e53368106bc28045c12c0bfe22425903b82b662bff57a43772  (swarm sha256: 064865ff1df356e53368106bc28045c12c0bfe22425903b82b662bff57a43772)
+libffkggml.so sha256: 1188ed514a6eb8b866371ada25a6b60167db43e51fed944136e38551cfd6110c
+[ds2-rung] prompt p1-basic: 9 tokens (DS2 tokenizer)
+[ds2-rung] prompt p2-medium: 108 tokens (DS2 tokenizer)
+[ds2-rung] prompt p3-longprefill: 504 tokens (DS2 tokenizer)
+prompts: p1-basic,p2-medium,p3-longprefill n_predict: 256 counts: {'p1-basic': 9, 'p2-medium': 108, 'p3-longprefill': 504}
+[ds2-rung] run mirror: DS2-ggml split, layers 1-26 -> ggml_cpu worker over REOP, repack-OFF, n_predict=256
+  (run_gate mirror rc=1 — verdict advisory; the cmp + witness below are authoritative)
+[ds2-rung] run reuse: DS2-ggml split, layers 1-26 -> ggml_cpu worker over REOP, repack-OFF, n_predict=256
+  (run_gate reuse rc=0 — verdict advisory; the cmp + witness below are authoritative)
+[ds2-rung] p1-basic: BYTE-EXACT mirror==reuse (256 tokens) tok-sha256 mirror=b845abb9a0abc3882e6eedbf1be8ca315a90ba76aac156a8b11e848df35cf0d0 reuse=b845abb9a0abc3882e6eedbf1be8ca315a90ba76aac156a8b11e848df35cf0d0 (EQUAL)
+[ds2-rung] p2-medium: BYTE-EXACT mirror==reuse (256 tokens) tok-sha256 mirror=dc68e19cd5d4059e1bfd6bc788b618adb410ead6d33af8b5cda3e60e3af45355 reuse=dc68e19cd5d4059e1bfd6bc788b618adb410ead6d33af8b5cda3e60e3af45355 (EQUAL)
+[ds2-rung] p3-longprefill: BYTE-EXACT mirror==reuse (256 tokens) tok-sha256 mirror=e2745eb38ecfd836cac51ec1dca826296419da4ca3d3764dc77de66f99bd5e2a reuse=e2745eb38ecfd836cac51ec1dca826296419da4ca3d3764dc77de66f99bd5e2a (EQUAL)
+[ds2-rung] mirror-run witness: dispatch_witness={"mirror_count":19890,"reuse_count":0,"last_layer":26,"last_reuse":false}
+[ds2-rung] reuse-run  witness: dispatch_witness={"mirror_count":0,"reuse_count":19890,"last_layer":26,"last_reuse":true}
+[ds2-rung] DS2 SECOND-ARCH RUNG PASS: deepseek2 reuse decode BYTE-EXACT vs mirror; witness confirms exclusive reuse.
+RUNG_EXIT=0
+
+--- verdict (gap-fix-2 R3) ---
+PASS (RUNG_EXIT=0 inline above): deepseek2 e2e decode BYTE-EXACT mirror==reuse, 3 prompts x 256 tok greedy,
+dispatch witnesses EXCLUSIVE both directions: mirror leg {mirror_count:19890, reuse_count:0}, reuse leg
+{mirror_count:0, reuse_count:19890} (19890 = 26 intercepted layers x 765 decode forward passes = 3 prompts
+x 255 each; the 256th sampled token is never fed forward). Legs ran SEQUENTIALLY (run_gate teardown between)
+per the RAM budget.
+
+PROVENANCE, now BOUND (the R3 deficiency this re-run fixes): the script's own sha256
+(5321093cb2aa517f4ab2ac101acf20d35eca2473ccce23637a29e5c20fd3756e) is emitted by the script itself and
+matches `git show 07bb618:scripts/ci_engine_rung_2_20g_ds2.sh | sha256sum` — the transcript authenticates
+against the committed blob at the recorded HEAD (07bb618, worktree CLEAN at run time). Full argv + env
+overrides, ff-head/libffkggml/swarm/head-gguf shas, the head's baked frankenfence.swarm_yaml_sha256
+(plan-sync gate, MATCHes the swarm sha), and the per-prompt token-stream sha256 of BOTH legs are inline —
+the byte-exact claim is verifiable from this file alone even though the raw token files live in the
+mktemp WORK dir the trap deletes. Supersedes rung-ds2-second-arch-ab.txt (gap-fix-1, annotated
+provenance-deficient; same run shape, same result — 2x3x256, byte-exact, 19890/0 + 0/19890).

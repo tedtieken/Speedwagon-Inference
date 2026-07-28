@@ -1,0 +1,274 @@
+{
+  "citations": {
+    "documents_checked": [
+      "tests/evidence/topology-campaign-2026-07-20/MANIFEST.txt",
+      "tests/evidence/topology-campaign-2026-07-20/CAMPAIGN_SYNTHESIS.txt",
+      "tests/evidence/397b-combined-results-2026-07-21/MANIFEST.txt",
+      "tests/evidence/397b-combined-results-2026-07-21/RESULTS_PACKET.md"
+    ],
+    "included_change_citations": 0,
+    "recorded_only_exclusion_citations": [
+      "tests/evidence/topology-campaign-2026-07-20/T5/roster.json",
+      "tests/evidence/topology-campaign-2026-07-20/T5/swarm.yaml",
+      "tests/evidence/topology-campaign-2026-07-20/T5B/roster.json",
+      "tests/evidence/topology-campaign-2026-07-20/T5B/swarm.yaml"
+    ],
+    "tracked_blob_citations": 51,
+    "unique_file_citations": 55
+  },
+  "computed": {
+    "Strix": {
+      "c1_tg32_depth0_warm": {
+        "mean_tok_s": 0.24423564880938956,
+        "n": 3,
+        "repetitions_tok_s": [
+          0.23936529897324255,
+          0.24863388114007584,
+          0.2447077663148503
+        ],
+        "sample_sd_tok_s": 0.00465229245104571
+      },
+      "c2_pp512": {
+        "mean_tok_s": 0.5196204602662834,
+        "n": 2,
+        "repetitions_tok_s": [
+          0.5205461110659367,
+          0.51869480946663
+        ],
+        "sample_sd_tok_s": 0.0013090679148912592
+      },
+      "c2_tg32_depth0_warm": {
+        "mean_tok_s": 0.3254501449987681,
+        "n": 3,
+        "repetitions_tok_s": [
+          0.34328022101753747,
+          0.3096595509998442,
+          0.3234106629789227
+        ],
+        "sample_sd_tok_s": 0.016902868936710395
+      },
+      "c3_tg32_cold_to_warm": {
+        "mean_tok_s": 0.10788804637394547,
+        "n": 3,
+        "repetitions_tok_s": [
+          0.027528456371814967,
+          0.07349687858756639,
+          0.22263880416245507
+        ],
+        "sample_sd_tok_s": 0.10200037387200742
+      },
+      "timing_rows_without_jsonl_status": [
+        "c1 B-pp0-d2048-ub512-r1"
+      ]
+    },
+    "T1": {
+      "green_tg32": {
+        "mean_tok_s": 0.44593207645435534,
+        "n": 3,
+        "repetitions_tok_s": [
+          0.4157158897837404,
+          0.45905778389854823,
+          0.4630225556807774
+        ],
+        "sample_sd_tok_s": 0.02624296680077113
+      },
+      "pp512_transcribed_tok_s": 2.6541878366658422,
+      "red_delta_vs_green_percent": -55.10608471033902,
+      "red_tg32": {
+        "mean_tok_s": 0.20019636865284451,
+        "n": 3,
+        "repetitions_tok_s": [
+          0.18022093284157048,
+          0.20306147665899701,
+          0.21730669645796602
+        ],
+        "sample_sd_tok_s": 0.018708155939802865
+      },
+      "reload_loads": {
+        "green": 0,
+        "red": 1348
+      }
+    },
+    "T2": {
+      "pp512": {
+        "mean_tok_s": 13.789132666666667,
+        "n": 3,
+        "repetitions_tok_s": [
+          12.578343,
+          12.748714,
+          16.040341
+        ],
+        "sample_sd_tok_s": 1.9514637556107304
+      },
+      "tg32": {
+        "mean_tok_s": 3.007026,
+        "n": 3,
+        "repetitions_tok_s": [
+          2.743837,
+          3.150464,
+          3.126777
+        ],
+        "sample_sd_tok_s": 0.2282358556033648
+      }
+    },
+    "T3": {
+      "assignment_witness": {
+        "pp512": {
+          "cpu": 268740,
+          "cuda": 38460,
+          "global": 307200
+        },
+        "tg32": {
+          "cpu": 7809,
+          "cuda": 11391,
+          "global": 19200
+        }
+      },
+      "pp512": {
+        "mean_tok_s": 15.53402563813058,
+        "n": 5,
+        "repetitions_tok_s": [
+          17.09097687216964,
+          13.624095660736176,
+          16.026948311902196,
+          17.16163860263905,
+          13.76646874320583
+        ],
+        "sample_sd_tok_s": 1.7384104639782127
+      },
+      "tg32": {
+        "mean_tok_s": 4.909836309057332,
+        "n": 5,
+        "repetitions_tok_s": [
+          4.928001892352727,
+          4.969956612278775,
+          4.982834136400101,
+          4.863884200644951,
+          4.804504703610105
+        ],
+        "sample_sd_tok_s": 0.07496576793160077
+      }
+    },
+    "T4": {
+      "assignments": 981600,
+      "events": 6180,
+      "network_and_p100_measured_window": {
+        "p100_max_gpu_util_percent": 0,
+        "p100_max_memory_mib": 5,
+        "p100_samples": 433,
+        "rx_peak_bytes_per_s": 17762215.972,
+        "samples": 433,
+        "tx_peak_bytes_per_s": 17731788.706
+      },
+      "pp512": {
+        "mean_tok_s": 10.9571181635505,
+        "n": 3,
+        "repetitions_tok_s": [
+          11.518492027819947,
+          10.49663129889621,
+          10.856231163935345
+        ],
+        "sample_sd_tok_s": 0.5183468697191577
+      },
+      "shards_verified": 30720,
+      "tg32": {
+        "mean_tok_s": 2.1310548255442963,
+        "n": 3,
+        "repetitions_tok_s": [
+          2.1244277322796172,
+          2.0809359217401617,
+          2.1878008226131094
+        ],
+        "sample_sd_tok_s": 0.053739794691646296
+      }
+    },
+    "T5": {
+      "T5-A": {
+        "assignments": {
+          "remote": 734805,
+          "total": 1960800
+        },
+        "pp512": {
+          "mean_tok_s": 17.158794963596115,
+          "n": 5,
+          "repetitions_tok_s": [
+            15.53594190091777,
+            18.296434035727003,
+            16.305985382639534,
+            16.759426162485518,
+            18.896187336210744
+          ],
+          "sample_sd_tok_s": 1.3993915283592595
+        },
+        "tg32": {
+          "mean_tok_s": 3.1752997709147803,
+          "n": 5,
+          "repetitions_tok_s": [
+            3.1139457965186277,
+            3.137451454066583,
+            3.1572726295049103,
+            3.2564098102194894,
+            3.2114191642642913
+          ],
+          "sample_sd_tok_s": 0.05789048311640889
+        }
+      },
+      "T5-B": {
+        "assignments": {
+          "remote": 608757,
+          "total": 1960800
+        },
+        "pp512": {
+          "mean_tok_s": 18.190660317639722,
+          "n": 5,
+          "repetitions_tok_s": [
+            16.90590224340332,
+            18.427061694882266,
+            19.698473314455114,
+            17.096636500564273,
+            18.825227834893635
+          ],
+          "sample_sd_tok_s": 1.1810538726202693
+        },
+        "tg32": {
+          "mean_tok_s": 4.782228346462811,
+          "n": 5,
+          "repetitions_tok_s": [
+            4.853732763181525,
+            4.852666965105685,
+            4.676748957961873,
+            4.758155590200876,
+            4.769837455864098
+          ],
+          "sample_sd_tok_s": 0.07404966875180356
+        }
+      },
+      "T5-B_vs_T5-A_percent": {
+        "pp512": 6.013623661992584,
+        "tg32": 50.60714551322778
+      }
+    }
+  },
+  "hashes": {
+    "Strix/c2-heatmap.json": "f577b96b8c8b50a04b2b70b2b31122214539b99aaaf7e843e94376a5c0bb3b8a",
+    "T4/swarm-a-second-box-worker-box-cpu.yaml": "38da60eeedc5a122b045a5ddee7b3416d0536908d20b50321e47c3d61fe6ded2",
+    "T5/roster.json": "DECLARED-UNVERIFIABLE (absent by harvest policy; recorded sha256=019b5d2fe36bc3124fca3571dbb5f8c6cbcb613672d3ad8d12dd264cdfb47790)",
+    "T5/swarm.yaml": "DECLARED-UNVERIFIABLE (absent by harvest policy; recorded sha256=155364849815b3b48de90207aec5ac019c1db077dcb1433d33c7693e569158cd)",
+    "T5B/roster.json": "DECLARED-UNVERIFIABLE (absent by harvest policy; recorded sha256=2e8f44f8391fcc6d5f619b768e6fe2c9fda114079efe799fab79ba0265227e27)",
+    "T5B/swarm.yaml": "DECLARED-UNVERIFIABLE (absent by harvest policy; recorded sha256=575bb3b1d18e8de4d55716cd67a85847f8571ca015fc442021c0a375d8778820)",
+    "_hash_audit": {
+      "declared_unverifiable": 4,
+      "declared_unverifiable_files": [
+        "T5/roster.json",
+        "T5/swarm.yaml",
+        "T5B/roster.json",
+        "T5B/swarm.yaml"
+      ],
+      "verified": 2
+    }
+  },
+  "posture": "PRELIMINARY/WIP; no high-bound or blanket-winner claim",
+  "results_tsv_rows_checked": 25,
+  "schema": 1,
+  "status": "PASS (2 verified, 4 declared-unverifiable)"
+}

@@ -1,0 +1,32 @@
+214d3772b8236409b035f5bffc8d2dc1121387572224c57b7448852705f5ceca  /home/user/topo-campaign/T4/build/bin/ff-head
+38da60eeedc5a122b045a5ddee7b3416d0536908d20b50321e47c3d61fe6ded2  /home/user/topo-campaign/T4/swarm.yaml
+4c9f34d57ddcbc91c852566da39580a1e3855c17a7b0553f574886524abcf6ba  /mnt/storage/head-t4.gguf_ff
+67cd8de756c6e04a879dbb9562aa50cd95900026cde2126f92af48dfd4522862  /home/user/topo-campaign/T4/source/cpp/ff/src/profile/kggml.cpp
+	linux-vdso.so.1 (0x00007e81b1792000)
+	libllama.so.0 => /home/user/topo-campaign/T4/build/bin/libllama.so.0 (0x00007e81b1200000)
+	libgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00007e81b15c8000)
+	libggml.so.0 => /home/user/topo-campaign/T4/build/bin/libggml.so.0 (0x00007e81b15bb000)
+	libggml-cpu.so.0 => /home/user/topo-campaign/T4/build/bin/libggml-cpu.so.0 (0x00007e81b1082000)
+	libggml-base.so.0 => /home/user/topo-campaign/T4/build/bin/libggml-base.so.0 (0x00007e81b0fae000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007e81b0c00000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007e81b0ada000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007e81b158b000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007e81b0800000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007e81b1794000)
+	libggml-cuda.so.0 => /home/user/topo-campaign/T4/build/bin/libggml-cuda.so.0 (0x00007e81a6400000)
+	libcudart.so.12 => /usr/lib/x86_64-linux-gnu/libcudart.so.12 (0x00007e81a6000000)
+	libcublas.so.12 => /usr/lib/x86_64-linux-gnu/libcublas.so.12 (0x00007e819f400000)
+	libcuda.so.1 => /usr/lib/x86_64-linux-gnu/libcuda.so.1 (0x00007e8199600000)
+	libnccl.so.2 => /usr/lib/x86_64-linux-gnu/libnccl.so.2 (0x00007e818b000000)
+	libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2 (0x00007e81b1584000)
+	libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0 (0x00007e81b0fa7000)
+	librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1 (0x00007e81b0fa2000)
+	libcublasLt.so.12 => /usr/lib/x86_64-linux-gnu/libcublasLt.so.12 (0x00007e816d000000)
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=70
+GGML_AVX2:BOOL=OFF
+GGML_BMI2:BOOL=OFF
+GGML_CUDA:BOOL=ON
+GGML_CUDA_FA:BOOL=ON
+GGML_NATIVE:BOOL=ON
+LLAMA_FRANKENFENCE:BOOL=ON

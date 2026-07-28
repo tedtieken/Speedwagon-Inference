@@ -1,0 +1,52 @@
+# todo-2-6 GATE-C gap-fix (codex M1) — V-c1 GgmlVulkanBackend cells ON the 8060S (RADV)
+# date: 2026-07-13T00:39:05Z
+# FF_KGGML_LIB=~/ffseam-2-6/build-vulkan/bin/libffkggml.so (GGML_VULKAN=ON, pin 64bf7a99d)
+# FF_GGML_VULKAN_DEVICE_ID=1 (the 8060S — two-ICD registry-index finding; Vulkan0=3090)
+# shards: /mnt/storage/ffseam-t12/gate22/shards (q4_k_m; layer 10 x16 experts)
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /mnt/storage/ffseam-t20/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user/ffseam-2-6/repo/python
+configfile: pyproject.toml
+collecting ... collected 21 items
+
+tests/test_ggml_cuda.py::test_registry_resolves_ggml_cuda PASSED
+tests/test_ggml_cuda.py::test_registry_resolves_ggml_vulkan PASSED
+tests/test_ggml_cuda.py::test_swarm_ggml_vulkan_lane_with_device_id_validates PASSED
+tests/test_ggml_cuda.py::test_vulkan_device_string_derivation PASSED
+tests/test_ggml_cuda.py::test_vulkan_kind_in_describe_and_fp32_assert PASSED
+tests/test_ggml_cuda.py::test_vulkan_load_describe_footprint ggml_vulkan: load_cfg repack=0 device=Vulkan1 (FF_KGGML_REPACK=<unset>; repack N/A-by-construction on device lanes, D-b4)
+ggml_vulkan: Found 2 Vulkan devices:
+ggml_vulkan: 0 = NVIDIA GeForce RTX 3090 (NVIDIA) | uma: 0 | fp16: 1 | bf16: 1 | warp size: 32 | shared memory: 49152 | int dot: 1 | matrix cores: NV_coopmat2
+ggml_vulkan: 1 = Radeon 8060S Graphics (RADV STRIX_HALO) (radv) | uma: 1 | fp16: 1 | bf16: 0 | warp size: 64 | shared memory: 65536 | int dot: 1 | matrix cores: KHR_coopmat
+ggml_vulkan: weights resident on device=Vulkan1 nbytes_resident=32636928
+PASSED
+tests/test_ggml_cuda.py::test_vulkan_compute_parity_vs_cpu_envelope ggml_cpu: load_cfg repack=1 device=CPU (FF_KGGML_REPACK=<unset>)
+repack: repack tensor L10.gate with q4_K_8x8
+repack: repack tensor L10.up with q4_K_8x8
+ggml_vulkan: load_cfg repack=0 device=Vulkan1 (FF_KGGML_REPACK=<unset>; repack N/A-by-construction on device lanes, D-b4)
+ggml_vulkan: weights resident on device=Vulkan1 nbytes_resident=32636928
+[V-c1 RECORD] n_tokens=1 abs max=2.307e-04 rel p50=1.585e-02 p95=1.896e-01 max=5.221e+01 cosine=0.999877
+[V-c1 RECORD] n_tokens=8 abs max=2.605e-04 rel p50=1.448e-02 p95=1.819e-01 max=3.643e+02 cosine=0.999894
+PASSED
+tests/test_ggml_cuda.py::test_vulkan_determinism_5x_byte_exact ggml_vulkan: load_cfg repack=0 device=Vulkan1 (FF_KGGML_REPACK=<unset>; repack N/A-by-construction on device lanes, D-b4)
+ggml_vulkan: weights resident on device=Vulkan1 nbytes_resident=32636928
+PASSED
+tests/test_ggml_cuda.py::test_vulkan_fail_fast_cells ggml_vulkan: load_cfg repack=0 device=Vulkan1 (FF_KGGML_REPACK=<unset>; repack N/A-by-construction on device lanes, D-b4)
+ggml_vulkan: weights resident on device=Vulkan1 nbytes_resident=32636928
+PASSED
+tests/test_ggml_cuda.py::test_swarm_ggml_cuda_lane_with_device_id_validates PASSED
+tests/test_ggml_cuda.py::test_swarm_device_id_still_rejected_on_cpu_kinds PASSED
+tests/test_ggml_cuda.py::test_swarm_unknown_kind_stays_fail_closed PASSED
+tests/test_ggml_cuda.py::test_builder_98_round_trips_ggml_cuda PASSED
+tests/test_ggml_cuda.py::test_import_safe_and_kind PASSED
+tests/test_ggml_cuda.py::test_device_string_derivation PASSED
+tests/test_ggml_cuda.py::test_fp32_lane_assertion_inherited PASSED
+tests/test_ggml_cuda.py::test_unknown_device_fails_structurally ggml_cuda: load_cfg repack=0 device=CUDA7 (FF_KGGML_REPACK=<unset>; repack N/A-by-construction on device lanes, D-b4)
+PASSED
+tests/test_ggml_cuda.py::test_cuda_load_describe_footprint SKIPPED (...)
+tests/test_ggml_cuda.py::test_cuda_compute_parity_vs_cpu_envelope SKIPPED
+tests/test_ggml_cuda.py::test_cuda_determinism_5x_byte_exact SKIPPED
+tests/test_ggml_cuda.py::test_cuda_fail_fast_cells SKIPPED (DECLARED...)
+
+======================== 17 passed, 4 skipped in 1.21s =========================

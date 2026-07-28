@@ -1,0 +1,40 @@
+# leg-a a-1 unit tier at HEAD on RTX 3090 (banked cu130 venv)
+# date: 2026-07-12T21:17:58Z
+# venv: /mnt/storage/ffseam-t20/venv (READ-ONLY banked cu130)
+# code: ~/ffseam-2-6/repo/python (rsync of dev sahltt-dev HEAD 42ec4ac)
+# gguf: banked venv T20-era editable (f32 toy path stable; provenance noted)
+## env-alive witness
+torch 2.12.1+cu130 | cuda_avail True | device NVIDIA GeForce RTX 3090
+name, memory.total [MiB], memory.free [MiB], driver_version, utilization.gpu [%], temperature.gpu
+NVIDIA GeForce RTX 3090, 24576 MiB, 24112 MiB, 595.71.05, 0 %, 44
+## pytest transcript
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-9.1.1, pluggy-1.6.0 -- /mnt/storage/ffseam-t20/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/user/ffseam-2-6/repo/python
+configfile: pyproject.toml
+collecting ... collected 15 items
+
+tests/test_pytorch_cuda.py::test_u0_registry_resolves PASSED             [  6%]
+tests/test_pytorch_cuda.py::test_u0_swarm_cuda_lane_with_device_id_validates PASSED [ 13%]
+tests/test_pytorch_cuda.py::test_u0_swarm_cuda_lane_without_device_id_validates PASSED [ 20%]
+tests/test_pytorch_cuda.py::test_u0_device_id_on_cpu_lane_rejects PASSED [ 26%]
+tests/test_pytorch_cuda.py::test_u0_device_id_negative_on_cuda_lane_rejects PASSED [ 33%]
+tests/test_pytorch_cuda.py::test_u0_other_reserved_fields_still_rejected_on_cuda_lane[tier] PASSED [ 40%]
+tests/test_pytorch_cuda.py::test_u0_other_reserved_fields_still_rejected_on_cuda_lane[vram_budget_mb] PASSED [ 46%]
+tests/test_pytorch_cuda.py::test_u0_other_reserved_fields_still_rejected_on_cuda_lane[priority] PASSED [ 53%]
+tests/test_pytorch_cuda.py::test_u0_builder_98_accepts_matching_and_rejects_mismatch PASSED [ 60%]
+tests/test_pytorch_cuda.py::test_u1_load_guard_names_torch_build SKIPPED [ 66%]
+tests/test_pytorch_cuda.py::test_u2_load_describe_footprint PASSED       [ 73%]
+tests/test_pytorch_cuda.py::test_u3_golden_compare_vs_cpu PASSED         [ 80%]
+tests/test_pytorch_cuda.py::test_u4_determinism_repeat_compute PASSED    [ 86%]
+tests/test_pytorch_cuda.py::test_u5_out_buffer_discipline PASSED         [ 93%]
+tests/test_pytorch_cuda.py::test_u6_pass_blindness_batch1_and_batch64 PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_pytorch_cuda.py::test_u2_load_describe_footprint
+  /home/user/ffseam-2-6/repo/python/ff_backends/shard_io.py:241: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+    out[name] = torch.from_numpy(np.ascontiguousarray(arr))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================== 14 passed, 1 skipped, 1 warning in 1.04s ===================

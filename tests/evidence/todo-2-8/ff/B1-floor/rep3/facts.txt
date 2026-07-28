@@ -1,0 +1,3 @@
+cell=B1-floor rep=rep3 rc=0 per_token_ms=54.074
+HEAD ff run: co-residency policy=floor node=dev-head role=head tier=1/floor cores=0-14 threads=15 ratio=0.0500 coresident=['dev-worker']
+WORKER ff-worker: co-residency policy=floor node=dev-worker role=worker tier=1/floor cores=15-19 threads=5 ratio=0.0500 coresident=['dev-worker']

@@ -1,0 +1,38 @@
+# K_ggml microbench (todo-20 Part A, bench-ff-kggml)
+gguf: /path/to/models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf
+buffer_mode: repack
+repack_requested: true
+repack_available: true
+tensors_repacked: 4
+tensors_plain: 2
+repack_note: "faithful mixed config = Q4_K gate/up repacked (q4_K_8x8), Q6_K down plain (matches ff-head D-103 (byte-exact finding) load-log reality)"
+n_embd: 2048
+n_ff: 512
+n_expert: 256
+n_expert_used: 8
+threads: 16
+iters: 512
+runs: 5
+warmup: 32
+seed: 42
+ids_rerandomized_per_iter: true
+tensor_types: {gate: q4_K, up: q4_K, down: q5_K}
+layers:
+  - layer: 10
+    per_iter_median_ms: 0.2849
+    per_iter_mean_ms: 0.2829
+    input_refresh_ms: 0.0034
+    compute_ms_per_tok: 0.2815
+    run_means_ms: [0.2864, 0.2704, 0.2717, 0.3010, 0.2849]
+  - layer: 25
+    per_iter_median_ms: 0.2766
+    per_iter_mean_ms: 0.2736
+    input_refresh_ms: 0.0026
+    compute_ms_per_tok: 0.2741
+    run_means_ms: [0.2884, 0.2780, 0.2766, 0.2592, 0.2656]
+K_ggml_2L_ms_per_tok: 0.5556
+K_ggml_per_layer_ms_per_tok: 0.2778
+weight_bytes_streamed_2L: 30408704  # 30.41 MB/tok
+roofline_ms_2L_at_25GBps: 1.2163
+roofline_ms_2L_at_50GBps: 0.6082
+t21_bracket_2L_ms: [0.05, 3.2]

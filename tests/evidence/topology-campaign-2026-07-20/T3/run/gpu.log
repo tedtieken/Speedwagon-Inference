@@ -1,0 +1,47 @@
+ff-worker: co-residency policy=off node=a-second-box-gpu: policy=off, legacy behavior (no pin)
+ggml_cuda: load_cfg repack=0 device=CUDA1 (FF_KGGML_REPACK=<unset>; repack N/A-by-construction on device lanes, D-b4)
+ggml_cuda_init: found 2 CUDA devices (Total VRAM: 32288 MiB):
+  Device 0: Tesla V100-PCIE-16GB, compute capability 7.0, VMM: yes, VRAM: 16144 MiB
+  Device 1: Tesla V100-PCIE-16GB, compute capability 7.0, VMM: yes, VRAM: 16144 MiB
+ff-kggml: residency {"requested":"legacy","effective":"legacy","n_buffers":0,"eligible_bytes":0,"prefaulted_bytes":0,"locked_bytes":0,"vmlck_kb":-1,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":0.215}
+ggml_cuda: weights resident on device=CUDA1 nbytes_resident=12799180800
+ggml_cuda: residency mode=legacy drop=False witness={"requested":"legacy","effective":"legacy","n_buffers":0,"eligible_bytes":0,"prefaulted_bytes":0,"locked_bytes":0,"vmlck_kb":-1,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":0.215}
+ff-worker-stats: serving Node 'a-second-box-gpu' (box 'a-second-box-box')
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+expert_compute backend error
+Traceback (most recent call last):
+  File "/home/user/qwen397b-run/repo/python/ff_worker/receiver.py", line 262, in _on_reop
+    out = self._recombine(req)
+  File "/home/user/qwen397b-run/repo/python/ff_worker/receiver.py", line 281, in _recombine
+    lanes[0].compute_into(req.activation, req.token_idx, req.expert_id,
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          req.weight, layer, out)
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/qwen397b-run/repo/python/ff_worker/lanes.py", line 30, in compute_into
+    self.backend.compute(activation, token_idx, expert_id, weight, layer_idx, out)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/qwen397b-run/repo/python/ff_backends/ggml_cpu/__init__.py", line 1000, in compute
+    raise BackendComputeError(
+        f"{fn} rc={rc}: {self._errbuf.value.decode('utf-8', 'replace')}")
+ff_backends.base.BackendComputeError: ffkggml_compute rc=2: kggml compute: n_assignments=1025 not a positive multiple of n_tokens=512 (non-uniform per-token assignment count)
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ggml_cuda_graph_set_enabled: disabling CUDA graphs due to GPU architecture
+ff-worker-stats: wrote /home/user/topo-campaign/T3/run/gpu.stats.json
+ggml_cuda: dispatch_witness={"mirror_count":77374,"reuse_count":0,"last_layer":59,"last_reuse":false}

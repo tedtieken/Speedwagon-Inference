@@ -1,0 +1,69 @@
+T5-B COMMAND LEDGER
+===================
+
+1. Offline generation
+---------------------
+Read the exact ranked_experts arrays from ../T5/roster.json, preserving the same T2 calibration and tie-break. For every layer assign ranked slices [0:16], [16:44], [44:278], [278:512] to the four lanes. Assert 512 unique experts/layer and 30,720 total ownership pairs. Generate swarm.yaml with T5-B IPC endpoints and remote TCP ports 5901/5902/5903.
+
+Validate:
+  PYTHONPATH=python python3 -m ff.cli yaml validate --config \
+    tests/evidence/topology-campaign-2026-07-20/T5B/swarm.yaml
+
+2. Runtime reuse and provenance
+-------------------------------
+T5-B reused the exact T5-A source and build trees through isolated T5B source/build symlinks on both hosts. It did not rebuild or alter code. Exact binary hashes are in build-provenance.sha256.
+
+Restamp:
+  /home/user/qwen397b-run/venv/bin/python \
+    /home/user/topo-campaign/T5B/restamp_head.py \
+    /mnt/storage/head-t5.gguf_ff /mnt/storage/head-t5b.gguf_ff \
+    /home/user/topo-campaign/T5B/swarm.yaml
+
+3. Workers and live preflight
+-----------------------------
+Workers were launched serially and accepted only after serving markers:
+  launch_worker.sh a-second-box-gpu1-hottest
+  launch_worker.sh a-second-box-gpu2-next
+  launch_worker.sh a-second-box-cpu-warm
+  launch_worker.sh worker-box-cpu-cold
+
+CPU pools used FF_KGGML_RESIDENCY=prefault. Cache was disabled; no FF_KCACHE variable was inherited.
+
+Live preflight:
+  PYTHONPATH=/home/user/topo-campaign/T5B/source/python \
+    /home/user/qwen397b-run/venv/bin/ff wip doctor \
+    --config /home/user/topo-campaign/T5B/swarm.yaml \
+    --n-ubatch 512 --describe-timeout-ms 5000 --ready-wait-ms 10000 --json
+
+Result: 9 PASS, 0 WARN, 0 FAIL, 1 separate-integrity SKIP.
+
+4. Matrix
+---------
+Smoke used the same one-token prompt and current CLI shape as T5-A:
+  ff wip run-oneshot --config T5B/swarm.yaml --no-prefill-local \
+    --n-ubatch 512 --n-batch 512 --prompt-tokens "$(<prompts/pp1.txt)" \
+    --expect-prompt-tokens 1 --n-predict 4 --ctx-size 512 \
+    --n-gpu-layers 99 --co-residency-policy off --omp-wait-policy passive
+
+Measured groups, same script/harness as T5-A except isolated T5B paths:
+  GROUP=pp /home/user/topo-campaign/T5B/run_cells.sh
+  GROUP=tg /home/user/topo-campaign/T5B/run_cells.sh
+
+Each group ran one excluded warmup followed by five measured repetitions. The script gated rc, token/event/assignment counts, event success, retries, wire mode, telemetry drops, and session completion.
+
+5. Receipts and integrity
+-------------------------
+Worker USR1 snapshots and eno1/GPU/RAM/process counters were captured immediately before and after the matrix. Per-cell GPU CSVs were retained.
+
+Post-run integrity:
+  verify_shards.py /mnt/storage/shards/manifest.yaml --threads 8
+  verify_shards.py /home/user/overnight-campaign/shards/shards/manifest.yaml --threads 8
+
+Both verified 30,720 files, zero mismatches.
+
+Independent closeout:
+  python3 tests/evidence/topology-campaign-2026-07-20/T5B/summarize.py
+
+6. Shutdown
+-----------
+SIGTERM was sent to all four witness workers. Final snapshots were emitted during graceful close. Post-shutdown receipts confirm released RAM and both V100s at 5 MiB used / 16,140 MiB free.

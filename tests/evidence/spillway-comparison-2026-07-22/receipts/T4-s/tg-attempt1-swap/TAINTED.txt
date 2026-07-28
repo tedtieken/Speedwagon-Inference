@@ -1,0 +1,1 @@
+TAINTED: worker VmSwap 4.60 GB at readiness and 3.09 GB during r1/r2; no-disk-fallback gate failed; preserved, excluded

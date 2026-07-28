@@ -1,0 +1,9 @@
+
+
+<think>
+Here's a thinking process:
+
+1.  **Analyze User Input:**
+   - The user provides four sentences in different languages:
+     - French: "La science est une aventure collective qui traverse les frontières et les langues."
+     - German: "Die Wissenschaft verbindet Menschen aus vielen Ländern

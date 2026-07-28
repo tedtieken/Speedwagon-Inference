@@ -1,0 +1,20 @@
+2026-07-22T20:43:26,245482722+00:00
+cgroup_path=/user.slice/user-1000.slice/user@1000.service/app.slice/t5b-rpc-tg.service
+memory.swap.max=0
+memory.swap.current=0
+    PID    PPID STAT     ELAPSED NLWP   RSS    VSZ CMD
+ 238748  238742 Sl         23:28   16  7484 133096 /home/user/spillway397/b9867-cpu/bin/ggml-rpc-server -H expert-box.example -p 50052 -d CPU -t 16
+               total        used        free      shared  buff/cache   available
+Mem:     265851711488  3682861056 262602268672    22343680  1107095552 262168850432
+Swap:     8589930496     7417856  8582512640
+Filesystem                           1B-blocks         Used  Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 291997392896 274624856064 2465144832 100% /
+0, Tesla P100-PCIE-16GB, 5, 16265, 0
+rx_bytes=1190128893869
+tx_bytes=16192874422
+rx_packets=784818246
+tx_packets=157311069
+rx_errors=0
+tx_errors=0
+rx_dropped=15691
+tx_dropped=0

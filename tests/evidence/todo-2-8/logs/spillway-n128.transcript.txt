@@ -1,0 +1,49 @@
+[spillway 02:38:27] REPS=7 WARMUPS=1 MODES='local matched all40' n_predict=128 threads=16
+[spillway 02:38:27] model_sha=ac15eef4c742ff7700cba697238b25832087b67578f213d5ea24c9e3a6dc4457 stock=152d337fadb93c2a099653c4072d5512c92c5bfd
+[spillway 02:38:49]   local/warmup1 rc=0 per_token_ms=49.16 tok_per_s=20.34 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1056802 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 02:41:53]   matched/warmup1 rc=0 per_token_ms=1272.67 tok_per_s=0.79 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1057233 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 02:42:47]   all40/warmup1 rc=0 per_token_ms=49.57 tok_per_s=20.17 runs=127
+[spillway 02:43:07]   local/rep1 rc=0 per_token_ms=47.44 tok_per_s=21.08 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 51: 1057507 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 02:46:10]   matched/rep1 rc=0 per_token_ms=1280.26 tok_per_s=0.78 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1057952 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 02:47:04]   all40/rep1 rc=0 per_token_ms=51.48 tok_per_s=19.43 runs=127
+[spillway 02:47:27]   local/rep2 rc=0 per_token_ms=45.83 tok_per_s=21.82 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1058182 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 02:50:38]   matched/rep2 rc=0 per_token_ms=1331.32 tok_per_s=0.75 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1060808 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 02:51:32]   all40/rep2 rc=0 per_token_ms=48.54 tok_per_s=20.60 runs=127
+[spillway 02:51:53]   local/rep3 rc=0 per_token_ms=49.13 tok_per_s=20.35 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 121: 1061162 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 02:54:58]   matched/rep3 rc=0 per_token_ms=1303.12 tok_per_s=0.77 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1062161 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 02:56:02]   all40/rep3 rc=0 per_token_ms=95.81 tok_per_s=10.44 runs=127
+[spillway 02:56:41]   local/rep4 rc=0 per_token_ms=47.46 tok_per_s=21.07 runs=127
+[spillway 02:59:46]   matched/rep4 rc=0 per_token_ms=1276.25 tok_per_s=0.78 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 67: 1062719 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1063457 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 03:00:46]   all40/rep4 rc=0 per_token_ms=52.36 tok_per_s=19.10 runs=127
+[spillway 03:01:12]   local/rep5 rc=0 per_token_ms=47.77 tok_per_s=20.94 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1064085 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 03:04:16]   matched/rep5 rc=0 per_token_ms=1291.10 tok_per_s=0.77 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1064866 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 03:05:13]   all40/rep5 rc=0 per_token_ms=51.25 tok_per_s=19.51 runs=127
+[spillway 03:05:38]   local/rep6 rc=0 per_token_ms=48.18 tok_per_s=20.75 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1065153 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 03:08:40]   matched/rep6 rc=0 per_token_ms=1274.37 tok_per_s=0.78 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1066224 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 03:09:37]   all40/rep6 rc=0 per_token_ms=52.71 tok_per_s=18.97 runs=127
+[spillway 03:10:02]   local/rep7 rc=0 per_token_ms=48.44 tok_per_s=20.65 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 86: 1066546 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 03:13:04]   matched/rep7 rc=0 per_token_ms=1267.47 tok_per_s=0.79 runs=127
+tests/evidence/todo-2-8/spillway_cell.sh: line 51: 1066963 Killed                  setsid "$BIN/ggml-rpc-server" -H 127.0.0.1 -p "$PORT" > "$OUT/rpcsrv.log" 2>&1
+[spillway 03:13:58]   all40/rep7 rc=0 per_token_ms=49.96 tok_per_s=20.02 runs=127
+todo-2-8 SPILLWAY (stock llama.cpp built-in RPC) — decode ms/tok, honest numbers
+reps counted = non-warmup, rc==0, per_token_ms present
+
+local     n=7 mean=47.75 +/- 1.04 ms/tok  (20.94 tok/s)  range[45.83,49.13]  reps=[47.44, 45.83, 49.13, 47.46, 47.77, 48.18, 48.44]
+matched   n=7 mean=1289.13 +/- 22.03 ms/tok  (0.78 tok/s)  range[1267.47,1331.32]  reps=[1280.26, 1331.32, 1303.12, 1276.25, 1291.1, 1274.37, 1267.47]
+all40     n=7 mean=57.44 +/- 16.98 ms/tok  (17.41 tok/s)  range[48.54,95.81]  reps=[51.48, 48.54, 95.81, 52.36, 51.25, 52.71, 49.96]
+[spillway 03:13:58] done -> tests/evidence/todo-2-8/spillway/summary.txt

@@ -1,0 +1,39 @@
+source_commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+source_status_rows=0
+cuda_flags:
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=70
+GGML_AVX2:BOOL=OFF
+GGML_BMI2:BOOL=OFF
+GGML_CUDA:BOOL=ON
+GGML_CUDA_FA:BOOL=ON
+GGML_NATIVE:BOOL=ON
+GGML_RPC:BOOL=ON
+cpu_flags:
+CMAKE_BUILD_TYPE:STRING=Release
+GGML_AVX2:BOOL=OFF
+GGML_AVX:BOOL=ON
+GGML_BMI2:BOOL=OFF
+GGML_CUDA:BOOL=OFF
+GGML_FMA:BOOL=OFF
+GGML_NATIVE:BOOL=OFF
+GGML_RPC:BOOL=ON
+binaries:
+10d9f853283bd6aa4ec4ec4b1eed88ab74020baeda842cffcbdc880d4c38e200  /home/user/spillway397/b9867-cuda/bin/llama-server
+adba4b54c5d0c5eade3ac37571761ae25ee34a113832c8b87d771dd54c46540e  /home/user/spillway397/b9867-cpu/bin/ggml-rpc-server
+cuda_version:
+version: 9867 (152d337fa)
+built with GNU 15.2.0 for Linux x86_64
+cpu_rpc_help_sha256_and_surface:
+79ab3f587e4b21019abf8911d0e857635edbb1deb4a1b8d8feb6904a18cc7377  -
+	linux-vdso.so.1 (0x00007b4aca078000)
+	libggml.so.0 => /home/user/spillway397/b9867-cpu/bin/libggml.so.0 (0x00007b4aca03c000)
+	libggml-base.so.0 => /home/user/spillway397/b9867-cpu/bin/libggml-base.so.0 (0x00007b4ac9f68000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007b4ac9c00000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007b4ac9f29000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007b4ac9800000)
+	libggml-cpu.so.0 => /home/user/spillway397/b9867-cpu/bin/libggml-cpu.so.0 (0x00007b4ac9a81000)
+	libggml-rpc.so.0 => /home/user/spillway397/b9867-cpu/bin/libggml-rpc.so.0 (0x00007b4ac9f07000)
+	libgomp.so.1 => /usr/lib/x86_64-linux-gnu/libgomp.so.1 (0x00007b4ac9ea8000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007b4ac96da000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007b4aca07a000)

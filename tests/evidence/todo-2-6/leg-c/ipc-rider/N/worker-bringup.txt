@@ -1,0 +1,2 @@
+ff-worker-cpp: READY mode=null name=ipcN hidden=2048 mgmt=ipc:///tmp/fft26-ipc/m.sock reop=ipc:///tmp/fft26-ipc/r.sock
+ff-worker-cpp: STOP

@@ -1,0 +1,8 @@
+{"model":"3.5","label":"3.5/A/p3","rc":0,"n_tok":256,"err_frames":0,"per_token_ms":99.843,"guard_ok":1}
+{"model":"3.5","label":"3.5/A/p4","rc":0,"n_tok":256,"err_frames":0,"per_token_ms":102.894,"guard_ok":1}
+{"model":"3.5","label":"3.5/B/p3","rc":0,"n_tok":256,"err_frames":0,"per_token_ms":98.966,"guard_ok":1}
+{"model":"3.5","label":"3.5/B/p4","rc":0,"n_tok":256,"err_frames":0,"per_token_ms":97.136,"guard_ok":1}
+{"model":"3.6","label":"3.6/A/p3","rc":0,"n_tok":256,"err_frames":0,"per_token_ms":160.309,"guard_ok":1}
+{"model":"3.6","label":"3.6/A/p4","rc":0,"n_tok":256,"err_frames":0,"per_token_ms":139.184,"guard_ok":1}
+{"model":"3.6","label":"3.6/B/p3","rc":0,"n_tok":256,"err_frames":0,"per_token_ms":120.694,"guard_ok":1}
+{"model":"3.6","label":"3.6/B/p4","rc":0,"n_tok":256,"err_frames":0,"per_token_ms":128.801,"guard_ok":1}

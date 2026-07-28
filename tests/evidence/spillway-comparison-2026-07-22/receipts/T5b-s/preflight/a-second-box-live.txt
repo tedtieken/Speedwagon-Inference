@@ -1,0 +1,45 @@
+2026-07-22T19:12:39,795978962+00:00
+a-second-box
+Linux 7.0.0-22-generic x86_64 GNU/Linux
+source_commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+source_status_rows=0
+10d9f853283bd6aa4ec4ec4b1eed88ab74020baeda842cffcbdc880d4c38e200  /home/user/spillway397/b9867-cuda/bin/llama-server
+34f4d48b3e8f5ec8f5787ea87b785641bb793a910fea523bf928bbdf9cd9f711  /home/user/spillway397/evidence/model-provenance.json
+d601ce0ddd3aab7e11a0b3cf88e77d5f75ba999e7f9665b8083df5e41a52bc9b  /home/user/qwen397b-run/prompts/pp512.txt
+670671cd97404156226e507973f2ab8330d3022ca96e0c93bdbdb320c41adcaf  /home/user/qwen397b-run/prompts/pp1.txt
+f85600e41737cdf614e76971899a942b0000b67e59c23fc4139daf2f2652d1b2  /home/user/spillway397/evidence/T5b-s/placement.json
+3279dbfeb447173db8a7142cdfbffd39a3aace77fd73ed2f22554aa10cf8c845  /home/user/spillway397/evidence/T5b-s/tensor-ownership.json
+c9ffaf23adf75a83a5746901b006e5d6c05dadcda6c15a0c7fb0beea742dbead  /home/user/spillway397/evidence/T5b-s/t5b-s-session.sh
+/home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00001-of-00007.gguf 38737563232
+/home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00002-of-00007.gguf 39320725216
+/home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00003-of-00007.gguf 39950899456
+/home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00004-of-00007.gguf 39319643872
+/home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00005-of-00007.gguf 39958223232
+/home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00006-of-00007.gguf 39109518656
+/home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00007-of-00007.gguf 4194108128
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024  4683968512  4494581760    13766656 258559139840 261156544512
+Swap:     8589930496  2821668864  5768261632
+swap_devices
+Filename				Type		Size		Used		Priority
+/swap.img                               file		8388604		2755536		-1
+pswpin 51093210
+pswpout 62986813
+pgmajfault 8341404
+Filesystem                           1B-blocks         Used    Available Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv 488190681088 378859175936  84457607168  82% /
+/dev/nvme0n1p1                    502921060352 273472135168 203826708480  58% /mnt/storage
+/dev/mapper/ubuntu--vg-ubuntu--lv 488190681088 378859175936  84457607168  82% /
+TARGET SOURCE                            FSTYPE OPTIONS
+/      /dev/mapper/ubuntu--vg-ubuntu--lv ext4   rw,relatime
+0, Tesla V100-PCIE-16GB, GPU-cdbd55eb-c541-753f-ed71-d14a4dd6e3c4, 5, 16140, 0, 0, P0
+1, Tesla V100-PCIE-16GB, GPU-ff74c968-aafb-5716-1d59-1bc443cc2d45, 5, 16140, 0, 0, P0
+expert-box.example dev eno1 src expert-box.example uid 1000 
+    cache 
+	Speed: 1000Mb/s
+	Duplex: Full
+	Link detected: yes
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+    PID STAT     ELAPSED COMMAND
+    PID STAT     ELAPSED COMMAND
+LLAMA_CACHE=UNSET

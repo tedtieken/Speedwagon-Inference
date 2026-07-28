@@ -1,0 +1,1 @@
+preflight attempt 1: worker ready; list-devices output path parent absent; no model launch

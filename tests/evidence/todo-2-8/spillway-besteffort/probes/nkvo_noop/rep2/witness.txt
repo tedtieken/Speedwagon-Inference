@@ -1,0 +1,76 @@
+=== spillway-besteffort witness ===
+utc=2026-07-17T09:48:22Z mode=matched tag=rep2 cfg=nkvo_noop
+stock_commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+llama_cli_sha256=264da8676d9e995265720759dd5d896bce7cb86976be1f3bd0c2194c561393af
+rpc_server_sha256=3f949b4094374593cf9e3a82796608fcdaeae117dc043215c5cea558c8cf4bce
+model_sha256=ac15eef4c742ff7700cba697238b25832087b67578f213d5ea24c9e3a6dc4457
+rpc=127.0.0.1:50650 threads=16 n_predict=128 ctx=4096 mlock=0 loader=[]
+argv: llama-completion -m /path/to/scratch/models/Qwen_Qwen3.5-35B-A3B-Q4_K_M.gguf -no-cnv -p Once upon a time, in a quiet village beside a wide grey sea, there lived -n 128 -c 4096 -b 2048 -ub 512 --no-warmup --no-display-prompt -t 16 --seed 1 --rpc 127.0.0.1:50650 -ngl 99 -ot blk\.(10|25)\.=RPC0[127.0.0.1:50650] -ot .*=CPU -nkvo --no-op-offload
+=== output ===
+0.00.004.102 W DEPRECATED: argument '-ot' specified multiple times, use comma-separated values instead (only last value will be used)
+0.00.004.555 I llama_completion: llama backend init
+0.00.004.565 I llama_completion: load the model and apply lora adapter, if any
+0.00.807.902 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --no-mmap for better performance
+0.14.881.009 W sched_reserve: layer 3 is assigned to device RPC0 but the Flash Attention tensor is assigned to device CPU (usually due to missing support)
+0.14.881.018 W sched_reserve: Flash Attention was auto, set to disabled
+0.14.881.665 W sched_reserve: layer 0 is assigned to device RPC0 but the fused Gated Delta Net tensor is assigned to device CPU (usually due to missing support)
+0.14.881.671 W sched_reserve: fused Gated Delta Net (autoregressive) not supported, set to disabled
+0.14.882.237 W sched_reserve: layer 0 is assigned to device RPC0 but the fused Gated Delta Net tensor is assigned to device CPU (usually due to missing support)
+0.14.882.243 W sched_reserve: fused Gated Delta Net (chunked) not supported, set to disabled
+0.14.901.583 I llama_completion: llama threadpool init, n_threads = 16
+0.14.901.608 I 
+0.14.901.668 I system_info: n_threads = 16 (n_threads_batch = 16) / 20 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX_VNNI = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.14.901.672 I 
+0.14.901.828 I sampler seed: 1
+0.14.901.835 I sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = -1
+	top_k = 20, top_p = 0.950, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+0.14.901.841 I sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> min-p -> ?xtc -> ?temp-ext -> dist 
+0.14.901.841 I generate: n_ctx = 4096, n_batch = 2048, n_predict = 128, n_keep = 0
+0.14.901.841 I 
+/path/to/stock-b9867/llama.cpp/ggml/src/ggml-rpc/ggml-rpc.cpp:498: Remote RPC server crashed or returned malformed response
+0.19.061.707 E recv failed (bytes_recv=0, size_to_recv=8)
+[New LWP 1118656]
+[New LWP 1118655]
+[New LWP 1118654]
+[New LWP 1118653]
+[New LWP 1118652]
+[New LWP 1118651]
+[New LWP 1118650]
+[New LWP 1118649]
+[New LWP 1118648]
+[New LWP 1118647]
+[New LWP 1118646]
+[New LWP 1118645]
+[New LWP 1118644]
+[New LWP 1118643]
+[New LWP 1118642]
+[New LWP 1118630]
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007f6b08c00813 in __GI___wait4 (pid=1118659, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+warning: 30	../sysdeps/unix/sysv/linux/wait4.c: No such file or directory
+#0  0x00007f6b08c00813 in __GI___wait4 (pid=1118659, stat_loc=0x0, options=0, usage=0x0) at ../sysdeps/unix/sysv/linux/wait4.c:30
+30	in ../sysdeps/unix/sysv/linux/wait4.c
+#1  0x00007f6b08260663 in ggml_print_backtrace () from /path/to/stock-b9867/build-rpc/bin/libggml-base.so.0
+#2  0x00007f6b0826080b in ggml_abort () from /path/to/stock-b9867/build-rpc/bin/libggml-base.so.0
+#3  0x00007f6b077566b3 in ggml_backend_rpc_buffer_get_tensor(ggml_backend_buffer*, ggml_tensor const*, void*, unsigned long, unsigned long) () from /path/to/stock-b9867/build-rpc/bin/libggml-rpc.so.0
+#4  0x00007f6b0827d94e in ggml_backend_sched_graph_compute_async () from /path/to/stock-b9867/build-rpc/bin/libggml-base.so.0
+#5  0x00007f6b0840a681 in llama_context::graph_compute(ggml_cgraph*, bool) () from /path/to/stock-b9867/build-rpc/bin/libllama.so.0
+#6  0x00007f6b0840e7ca in llama_context::process_ubatch(llama_ubatch const&, llm_graph_type, llama_memory_context_i*, ggml_status&) () from /path/to/stock-b9867/build-rpc/bin/libllama.so.0
+#7  0x00007f6b08415272 in llama_context::decode(llama_batch const&) () from /path/to/stock-b9867/build-rpc/bin/libllama.so.0
+#8  0x00007f6b08416eef in llama_decode () from /path/to/stock-b9867/build-rpc/bin/libllama.so.0
+#9  0x00007f6b0887c675 in common_prompt_batch_decode(llama_context*, std::vector<int, std::allocator<int> > const&, int, int&, int, std::basic_string_view<char, std::char_traits<char> >, bool) () from /path/to/stock-b9867/build-rpc/bin/libllama-common.so.0
+#10 0x00007f6b08d11758 in llama_completion(int, char**) () from /path/to/stock-b9867/build-rpc/bin/libllama-completion-impl.so
+#11 0x00007f6b08b1a1ca in __libc_start_call_main (main=main@entry=0x558184315060 <main>, argc=argc@entry=30, argv=argv@entry=0x7ffc86129478) at ../sysdeps/nptl/libc_start_call_main.h:58
+warning: 58	../sysdeps/nptl/libc_start_call_main.h: No such file or directory
+#12 0x00007f6b08b1a28b in __libc_start_main_impl (main=0x558184315060 <main>, argc=30, argv=0x7ffc86129478, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffc86129468) at ../csu/libc-start.c:360
+warning: 360	../csu/libc-start.c: No such file or directory
+#13 0x0000558184315095 in _start ()
+[Inferior 1 (process 1118628) detached]
+timeout: the monitored command dumped core
+=== result ===
+rc=134 per_token_ms=None eval_runs=None cnv=0
+(authoritative record: tests/evidence/todo-2-8/spillway-besteffort/probes.jsonl)

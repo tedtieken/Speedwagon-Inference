@@ -1,0 +1,52 @@
+MIT License
+
+Copyright (c) 2026 Ted Tieken
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Third-party components and attribution
+
+This project is a research system built ON TOP OF several third-party
+components. Their licenses are preserved and apply to their respective code.
+
+### llama.cpp (the ff_llama.cpp fork)
+
+`cpp/ff_llama.cpp/` is a fork of ggml-org/llama.cpp, pinned to upstream release
+tag `b9867` (commit `152d337fadb93c2a099653c4072d5512c92c5bfd`, 2026-07-03).
+llama.cpp and its bundled ggml are distributed under the MIT License,
+Copyright (c) 2023-2026 The ggml authors. That upstream license text is retained
+verbatim at `cpp/ff_llama.cpp/LICENSE` and governs all upstream-authored code in
+that tree. Speedwagon's modifications to that tree are the set of changes
+recorded in `cpp/fork-patches/ff-fork.patch`; they are contributed under this
+same MIT License and, being a derivative work of MIT-licensed llama.cpp, carry
+forward the upstream attribution requirement — the ggml authors' copyright notice
+above must be preserved in any redistribution of the fork or its build products.
+
+llama.cpp itself bundles further third-party components under their own terms
+(e.g. `cpp/ff_llama.cpp/licenses/` and `cpp/ff_llama.cpp/gguf-py/LICENSE`); those
+notices are retained in-tree and are unaffected by this file.
+
+### Attribution summary
+
+- Speedwagon original code (Python control plane, ff-worker, scripts, specs,
+  and the fork patch): MIT, Copyright (c) 2026 Ted Tieken (this file).
+- llama.cpp / ggml (fork base): MIT, Copyright (c) 2023-2026 The ggml authors
+  (`cpp/ff_llama.cpp/LICENSE`).

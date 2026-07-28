@@ -1,0 +1,27 @@
+# E-MARSHAL — FFI marshal-tax, in-process A-vs-B (todo-2-15, test-plan §E)
+cpp_direct_ms_n1_positive_control: 0.294
+kernel_ms_denominator_gate: 0.3
+threads: 16
+n_experts_resident: 256
+iters_per_rep: 2000
+reps: 5
+footprint_bytes: 522190848
+measurements:
+  n_tokens_1:
+    A_backend_compute_ms_mean: 0.1118
+    A_backend_compute_ms_stdev: 0.0044
+    B_raw_ctypes_ms_mean: 0.1194
+    A_reps_ms: [0.1102, 0.1097, 0.1079, 0.1203, 0.1108]
+    B_reps_ms: [0.1092, 0.1252, 0.119, 0.1334, 0.1102]
+    marshal_tax_us_per_call: -7.59   # (A - B), pure Python-side overhead
+    marshal_tax_pct_of_0.30ms_kernel: -2.529
+  n_tokens_17:
+    A_backend_compute_ms_mean: 1.4791
+    A_backend_compute_ms_stdev: 0.0086
+    B_raw_ctypes_ms_mean: 1.4838
+    A_reps_ms: [1.4733, 1.4898, 1.4785, 1.4668, 1.4873]
+    B_reps_ms: [1.4769, 1.4869, 1.4933, 1.4719, 1.4901]
+    marshal_tax_us_per_call: -4.65   # (A - B), pure Python-side overhead
+    marshal_tax_pct_of_0.30ms_kernel: -1.551
+gate_verdict: "PROCEED — marshal tax << 5% of the 0.30ms kernel"
+gate_n1_tax_pct: -2.529

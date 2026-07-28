@@ -1,0 +1,35 @@
+# E-MARSHAL — FFI marshal-tax, in-process A-vs-B (todo-2-15, test-plan §E)
+cpp_direct_ms_n1_positive_control: 0.294
+kernel_ms_denominator_gate: 0.3
+threads: 16
+n_experts_resident: 256
+iters_per_rep: 2000
+reps: 5
+footprint_bytes: 522190848
+measurements:
+  n_tokens_1:
+    A_backend_compute_ms_mean: 0.1116
+    A_backend_compute_ms_stdev: 0.0033
+    B_raw_ctypes_ms_mean: 0.1065
+    A_reps_ms: [0.1145, 0.1166, 0.1098, 0.1079, 0.1094]
+    B_reps_ms: [0.1108, 0.1048, 0.1095, 0.1039, 0.1036]
+    marshal_tax_us_per_call: 5.11   # (A - B), pure Python-side overhead
+    marshal_tax_pct_of_0.30ms_kernel: 1.705
+  n_tokens_17:
+    A_backend_compute_ms_mean: 1.4461
+    A_backend_compute_ms_stdev: 0.0137
+    B_raw_ctypes_ms_mean: 1.4304
+    A_reps_ms: [1.4252, 1.4475, 1.4385, 1.4535, 1.4658]
+    B_reps_ms: [1.4453, 1.4048, 1.4283, 1.4349, 1.4384]
+    marshal_tax_us_per_call: 15.75   # (A - B), pure Python-side overhead
+    marshal_tax_pct_of_0.30ms_kernel: 5.250
+gate_verdict: "PROCEED — marshal tax << 5% of the 0.30ms kernel"
+gate_n1_tax_pct: 1.705
+context: >-
+  E-MARSHAL RE-CHECK after gap-fix-2 action 2/3 (ABI-boundary fail-fast guards: 5x
+  device/dtype/dims/contiguity tensor checks + shape/length cross-checks + the lifecycle
+  lock held across the FFI call). Pre-guards baseline (e-marshal.yaml): -7.6 us/call
+  (within noise of zero). Post-guards: +5.11 us/call at n_tokens=1 (1.71% of the 0.30 ms
+  kernel) — the guards+lock add single-digit us, and the <=15 us (~5%) gate still holds
+  with ~3x margin. At n_tokens=17 the same fixed per-call overhead is 15.75 us = 1.1% of
+  that batch's own 1.43 ms kernel. Verdict: guards adopted, tax immaterial.

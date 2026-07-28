@@ -1,0 +1,2 @@
+501593c70d8bc044000beba260ed0504863aa207b538f748744eda34d4461beb  /home/user/qwen397b-run/repo/cpp/ff_llama.cpp/build-cuda/bin/ff-head
+dd6c946890f73547e733fd7e471c442b92f537c31e27b92df2b3d3273ad91f34  /home/user/qwen397b-run/repo/cpp/ff_llama.cpp/build-cuda/bin/libffkggml.so

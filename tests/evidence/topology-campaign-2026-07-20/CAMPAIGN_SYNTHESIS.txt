@@ -1,0 +1,69 @@
+R720 397B TOPOLOGY CAMPAIGN SYNTHESIS — T1 THROUGH T5-B
+======================================================
+Date: 2026-07-21
+Posture: PRELIMINARY/WIP. These cells map tested low-bound and topology regimes. They do not establish a high bound, a blanket seam-vs-stock winner, or a categorical limit.
+
+Common model and rig
+--------------------
+The R720 cells use Qwen3.5-397B-A17B Q4_K_M, qwen35moe, 60 MoE layers, 512 routed experts/layer, top-10, hidden 4096, FFN 1024. The shared split content ID is sha256:b1f960cb78555b5d511a168f18c8774315c45d7e70eea2686bf9da9dd2a8dc88 where stamped. The principal head is a-second-box: 247 GiB RAM and two Tesla V100 PCIe 16 GB cards. T4/T5 add worker-box: 247 GiB RAM over direct eno1 1 GbE; its P100 is excluded in the CPU-worker cells.
+Citations: tests/evidence/topology-campaign-2026-07-20/T4/MANIFEST.txt; tests/evidence/todo-2-31/a-second-box-397b/swarm-a-second-box.yaml
+
+Measured cells
+--------------
+Values below are means +/- sample SD in tokens/s. Repetitions exclude declared warmups.
+
+Cell                 pp512                                  tg32
+T1 GREEN             2.654, n=1; raw prefill log absent    0.4459 +/- 0.0262, n=3
+T1 RED               not retained in compact receipt       0.2002 +/- 0.0187, n=3
+T2 stock             10.41 +/- 0.80, bench aggregate       4.96 +/- 0.12, bench aggregate
+T2 seam local CPU    13.7891 +/- 1.9515, n=3               3.0070 +/- 0.2282, n=3
+T3 initial           3.1897 +/- 0.0536, n=3, ubatch=1       4.9530 +/- 0.0560, n=3 post-warm
+T3 current native    15.5340 +/- 1.7384, n=5               4.9098 +/- 0.0750, n=5
+T4 remote all-RAM    10.9571 +/- 0.5183, n=3               2.1311 +/- 0.0537, n=3
+T5-A striped         17.1588 +/- 1.3994, n=5               3.1753 +/- 0.0579, n=5
+T5-B contiguous      18.1907 +/- 1.1811, n=5               4.7822 +/- 0.0740, n=5
+
+T1 pp512 is 512 / 192.9027 s from the closeout transcription. Its underlying run.err remains only on the R720 and is not in this tree, so it is explicitly weaker than the raw-backed rows. T1 decode is independently recomputed from green.results.txt/red.results.txt. T2 stock preserves llama-bench's aggregate only; individual repetitions are not present. T3 initial pp is not comparable to native pp512 because SI-048 forced n_ubatch=1. T3 current native is the campaign's current T3 comparator.
+Citations: tests/evidence/todo-2-31/a-second-box-397b/CLOSEOUT.md; tests/evidence/todo-2-31/a-second-box-397b/green.results.txt; tests/evidence/todo-2-31/a-second-box-397b/red.results.txt; tests/evidence/topology-campaign-2026-07-20/T2/results.tsv; tests/evidence/topology-campaign-2026-07-20/T2/stock/bench-60.md.txt; tests/evidence/topology-campaign-2026-07-20/T3/results.tsv; tests/evidence/todo-2-39/real/final-production/final-summary.json; tests/evidence/topology-campaign-2026-07-20/T4/results.tsv; tests/evidence/topology-campaign-2026-07-20/T5/summary.json; tests/evidence/topology-campaign-2026-07-20/T5B/summary.json
+
+T5-A and T5-B are separate cells
+--------------------------------
+T5-A stripes the 468 post-GPU ranks between local and remote RAM. Across all 13 accepted cells it executes 776,100 R720-RAM assignments and 734,805 worker-box-RAM assignments; the remote capacity is therefore both stored and materially exercised.
+
+T5-B stores the same 234 experts/layer (106,964,582,400 described bytes) on worker-box but puts the coldest contiguous ranks there. It executes 608,757 remote assignments across the full accepted campaign, mostly native pp512. During all six tg32 cells (warmup plus five measured), only 276/115,200 assignments (0.24%) reach worker-box. Thus T5-B proves remote capacity exists and is exercised overall, but its decode result is effectively a near-local-tail route, not evidence of high remote decode throughput.
+
+Recomputed T5-B deltas versus T5-A are +6.014% pp and +50.607% tg. They are descriptive topology deltas, not a pure network ablation: lane load balance changes at the same time.
+Citations: tests/evidence/topology-campaign-2026-07-20/T5/CAMPAIGN_SUMMARY.txt; tests/evidence/topology-campaign-2026-07-20/T5/summary.json; tests/evidence/topology-campaign-2026-07-20/T5B/CAMPAIGN_SUMMARY.txt; tests/evidence/topology-campaign-2026-07-20/T5B/summary.json
+
+Correctness, dispatch, assignment, shard, and network witnesses
+---------------------------------------------------------------
+T1: GREEN and RED compact decode receipts have rc=0, 1,920 events per repetition, and identical token hashes. CLOSEOUT records mode=wire/drops=0 and distinguishes GREEN reload_loads=0 from RED reload_loads=1,348. Raw event JSONL and prefill run.err are not included in-tree.
+
+T2: matched repetitions have rc=0, exact 60-event pp and 1,920-event tg dispatch, coherent stable token prefixes, wire mode, and zero drops. The CPU worker mirror witness excludes hidden GPU expert compute.
+
+T3 current: native pp has 307,200 global assignments per repetition (268,740 local CPU + 38,460 static CUDA); tg has 19,200 (7,809 CPU + 11,391 CUDA), wire mode and zero drops. CPU bytes are prefaulted and CUDA resident tensor bytes stay fixed.
+
+T4: all 981,600 campaign assignments execute on the remote CPU worker; 6,180 events are exact, wire mode, zero telemetry drops, stable tokens, no backend failures. All 30,720 shard hashes pass before and after. Direct eno1 is 1,000 Mb/s full duplex; each pp repetition moves about 533 MB each way, each tg about 34 MB. Interface rx_dropped rises slightly while rx/tx errors remain zero; protocol/event correctness is exact.
+
+T5-A: 1,960,800/1,960,800 assignments across 13 accepted cells, all events successful, retries=0, wire mode, drops=0, stable tokens within measured groups, four failure counters zero, and 30,720 shards verified on both hosts. Its final network receipt proves the direct eno1 route and zero interface errors but lacks a pre-matrix counter baseline, so no packet-level delta is claimed.
+
+T5-B: the same global acceptance totals and shard gates pass. Pre/post receipts yield about 3.19 GB in each direction and eno1 rx_dropped +348 on each host; rx/tx errors are zero. The REOP event and telemetry-drop gates remain exact.
+Citations: tests/evidence/topology-campaign-2026-07-20/T2/MANIFEST.txt; tests/evidence/todo-2-39/closeout.json; tests/evidence/topology-campaign-2026-07-20/T4/MANIFEST.txt; tests/evidence/topology-campaign-2026-07-20/T4/summary.json; tests/evidence/topology-campaign-2026-07-20/T5/MANIFEST.txt; tests/evidence/topology-campaign-2026-07-20/T5/run/final-a-second-box.txt; tests/evidence/topology-campaign-2026-07-20/T5/worker/final-worker-box.txt; tests/evidence/topology-campaign-2026-07-20/T5B/MANIFEST.txt; tests/evidence/topology-campaign-2026-07-20/T5B/summary.json
+
+Cost decomposition: do not conflate the terms
+----------------------------------------------
+RAM-tier reload/thrash is the SI-041 term. T1 RED activates it; T1 GREEN has reload_loads=0 but remains slow because it still moves selected expert weights RAM-to-VRAM. Static whole-set T2/T3/T4/T5 CPU or GPU lanes have cache_stats=null and do not reload expert weights per token.
+
+Head-boundary/dispatch cost is distinct. T2's best post-pp decode spends about 282.9 ms/token inside 60 intercepts and 34.5 ms/token outside; its roughly 1.9 ms/intercept excess is consistent with REOP/framing plus the head GPU/CPU seam boundary, not RAM-tier reload. T4/T5 then add topology-specific remote CPU/network and load-balance effects. These campaigns do not isolate those subterms into a universal constant.
+Citations: tests/evidence/todo-2-31/a-second-box-397b/stats/green.stats.json; tests/evidence/todo-2-31/a-second-box-397b/stats/red.stats.json; tests/evidence/topology-campaign-2026-07-20/T2/MANIFEST.txt; tests/evidence/topology-campaign-2026-07-20/T5/MANIFEST.txt; tests/evidence/topology-campaign-2026-07-20/T5B/MANIFEST.txt
+
+Fitted versus out-of-sample posture
+-----------------------------------
+T3, T5-A, and T5-B use ranks fitted from a retained T2 routing trace with expert-ID tie-breaks. The tested decode routes are deterministic and closely related to the calibration. These cells prove executable static residency and measured behavior for this route; they do not prove out-of-sample placement quality. T5-B's near-idle remote tg route makes this caveat especially important. T1, T2, and T4 do not use a fitted hot roster.
+
+Code and comparability caveats
+------------------------------
+T2/T3 initial use the earlier fc0f0e3 fork build; T4 uses ffseam d710458f; T5-A/B use b438b4fc. T3 current has exact binary hashes but its source revision is not stamped in the compact final receipt. T1's exact source revision and binary hashes are absent. The upstream base is b9867 where recorded.
+
+Even within the R720 campaign, these are not all apples-to-apples: topology, code revision, CPU generation, network leg, GPU co-residency, roster, native batch support, and harness differ. The T2 stock/seam comparison is the closest placement match, but stock llama-bench/full GGUF and seam ff-run/ghost/split/REOP are still different implementations. Report individual cells and sensitivity; do not rank them as a controlled single-variable benchmark.
+Citations: tests/evidence/topology-campaign-2026-07-20/T2/MANIFEST.txt; tests/evidence/topology-campaign-2026-07-20/T3/MANIFEST.txt; tests/evidence/todo-2-39/real/final-production/source-binary-sha256.txt; tests/evidence/topology-campaign-2026-07-20/T4/MANIFEST.txt; tests/evidence/topology-campaign-2026-07-20/T5/MANIFEST.txt; tests/evidence/topology-campaign-2026-07-20/T5B/MANIFEST.txt

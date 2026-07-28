@@ -1,0 +1,36 @@
+{
+  "label": "warmup",
+  "ok": false,
+  "errors": [
+    "predicted_n=13 expected=32",
+    "token_count=13 expected=32"
+  ],
+  "tokens": [
+    846,
+    198,
+    3710,
+    369,
+    279,
+    6463,
+    1881,
+    264,
+    2972,
+    66,
+    44510,
+    46011,
+    248046
+  ],
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 1,
+    "prompt_ms": 471.895,
+    "prompt_per_token_ms": 471.895,
+    "prompt_per_second": 2.119115481198148,
+    "predicted_n": 13,
+    "predicted_ms": 6333.805,
+    "predicted_per_token_ms": 487.21576923076924,
+    "predicted_per_second": 2.052478723295081
+  },
+  "stop": true,
+  "stopped_eos": null
+}

@@ -1,0 +1,79 @@
+COMBINED 397B RESULTS PACKET MANIFEST
+=====================================
+Date assembled: 2026-07-21
+Posture: PRELIMINARY/WIP; no high-bound or blanket-winner claim.
+
+Purpose
+-------
+One auditable packet spanning the R720 topology campaign and the verified Strix local-NVMe capacity-tier campaign for Qwen3.5-397B-A17B Q4_K_M. Cross-rig rows are not apples-to-apples.
+
+Packet files
+------------
+tests/evidence/397b-combined-results-2026-07-21/RESULTS_PACKET.md
+    Human synthesis: source inventory, model/quant/code/hardware/topology, pp/tg repetitions, correctness, assignment, shard, network, fitted posture, cost decomposition, and caveats.
+tests/evidence/397b-combined-results-2026-07-21/results.tsv
+    Compact measured-cell table. `evidence_strength` and `comparability` prevent weak or mismatched rows from masquerading as controlled measurements.
+tests/evidence/397b-combined-results-2026-07-21/verify_packet.py  [PRIVATE-REPO HARNESS — excluded from the public tree; see REDACTION-NOTE.md]
+    Independent recomputation, topology/roster hash checks, TSV checks, and citation enforcement.
+tests/evidence/397b-combined-results-2026-07-21/recomputation-receipt.json
+    Deterministic verifier output.
+
+Source campaign inventory
+-------------------------
+R720 topology campaign-wide manifest and synthesis:
+- tests/evidence/topology-campaign-2026-07-20/MANIFEST.txt
+- tests/evidence/topology-campaign-2026-07-20/CAMPAIGN_SYNTHESIS.txt
+
+R720 T1 degenerate SI-041/SI-047 floor:
+- tests/evidence/todo-2-31/a-second-box-397b/CLOSEOUT.md
+- tests/evidence/todo-2-31/a-second-box-397b/green.results.txt
+- tests/evidence/todo-2-31/a-second-box-397b/red.results.txt
+- tests/evidence/todo-2-31/a-second-box-397b/stats/green.stats.json
+- tests/evidence/todo-2-31/a-second-box-397b/stats/red.stats.json
+
+R720 T2 matched local CPU:
+- tests/evidence/topology-campaign-2026-07-20/T2/MANIFEST.txt
+- tests/evidence/topology-campaign-2026-07-20/T2/results.tsv
+- tests/evidence/topology-campaign-2026-07-20/T2/stock/bench-60.md.txt
+
+R720 T3 fitted local static tiers, including current native-batch rerun:
+- tests/evidence/topology-campaign-2026-07-20/T3/MANIFEST.txt
+- tests/evidence/topology-campaign-2026-07-20/T3/results.tsv
+- tests/evidence/todo-2-39/closeout.json
+- tests/evidence/todo-2-39/real/final-production/final-summary.json
+- tests/evidence/todo-2-39/real/detailed-witness/backend-matrix.json
+
+R720 -> worker-box T4 remote all-RAM:
+- tests/evidence/topology-campaign-2026-07-20/T4/MANIFEST.txt
+- tests/evidence/topology-campaign-2026-07-20/T4/results.tsv
+- tests/evidence/topology-campaign-2026-07-20/T4/summary.json
+- tests/evidence/topology-campaign-2026-07-20/T4/worker/shard-hash-verification.txt
+
+R720 -> worker-box T5-A striped fitted topology:
+- tests/evidence/topology-campaign-2026-07-20/T5/MANIFEST.txt
+- tests/evidence/topology-campaign-2026-07-20/T5/CAMPAIGN_SUMMARY.txt
+- tests/evidence/topology-campaign-2026-07-20/T5/summary.json
+- tests/evidence/topology-campaign-2026-07-20/T5/results.tsv
+
+R720 -> worker-box T5-B exact contiguous fitted topology:
+- tests/evidence/topology-campaign-2026-07-20/T5B/MANIFEST.txt
+- tests/evidence/topology-campaign-2026-07-20/T5B/CAMPAIGN_SUMMARY.txt
+- tests/evidence/topology-campaign-2026-07-20/T5B/summary.json
+- tests/evidence/topology-campaign-2026-07-20/T5B/results.tsv
+
+Strix local ext4-NVMe capacity-tier campaign:
+- tests/evidence/profiling-qwen397b/00-recon.md
+- tests/evidence/profiling-qwen397b/01-stage-log.md
+- tests/evidence/profiling-qwen397b/campaign/prefill-decode-ground-truth.txt
+- tests/evidence/profiling-qwen397b/campaign/results-c1.jsonl
+- tests/evidence/profiling-qwen397b/campaign/results-c2.jsonl
+- tests/evidence/profiling-qwen397b/campaign/results-c3.jsonl
+- tests/evidence/profiling-qwen397b/campaign/c2-heatmap.json
+- tests/evidence/profiling-qwen397b/smoke/VERDICT.md
+- tests/evidence/profiling-qwen397b/stage4-split-verify-fixed.md
+- tests/evidence/profiling-qwen397b/split/manifest-header.yaml
+- tests/evidence/profiling-qwen397b/swarm-campaign.yaml
+
+Evidence inclusion rule
+-----------------------
+All citations above and in RESULTS_PACKET.md resolve to a tracked blob or a file included in the current worktree change. No external scratch path is an enforced citation. On-box paths mentioned inside historical receipts remain provenance only; missing compact raw receipts are labeled in the packet rather than treated as verified.

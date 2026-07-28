@@ -1,0 +1,5 @@
+ff run: session dir /tmp/ffh-olbizmtf
+ff run: co-residency policy=off node=a-second-box-head: policy=off, legacy behavior (no pin)
+ff run: plan ACCEPTED (ack_status=0 plan_epoch=0) — PROVISIONED
+TOK 220 FNV 47a86ed57762601b
+ff run: session complete — 60 telemetry events, 0 dropped, 0 seq gaps, hello_seen=True

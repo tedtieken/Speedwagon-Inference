@@ -1,0 +1,93 @@
+{
+  "schema": "t26-b2-derive/v1",
+  "cells": {
+    "G": {
+      "legs": {
+        "1": {
+          "n_intercepts": 13256,
+          "rtt_us_p50": 151.0,
+          "rtt_us_p95": 186.0,
+          "rtt_us_mean": 155.1,
+          "per_token_ms": []
+        },
+        "16": {
+          "n_intercepts": 100,
+          "rtt_us_p50": 684.0,
+          "rtt_us_p95": 916.0,
+          "rtt_us_mean": 734.0,
+          "per_token_ms": []
+        },
+        "2": {
+          "n_intercepts": 464,
+          "rtt_us_p50": 221.0,
+          "rtt_us_p95": 286.0,
+          "rtt_us_mean": 232.2,
+          "per_token_ms": []
+        },
+        "4": {
+          "n_intercepts": 256,
+          "rtt_us_p50": 314.0,
+          "rtt_us_p95": 405.0,
+          "rtt_us_mean": 323.1,
+          "per_token_ms": []
+        },
+        "8": {
+          "n_intercepts": 152,
+          "rtt_us_p50": 487.0,
+          "rtt_us_p95": 600.0,
+          "rtt_us_mean": 495.6,
+          "per_token_ms": []
+        }
+      },
+      "marginal_us_per_row_p50fit": 34.78,
+      "minus_N_us_p50": {
+        "1": 104.0,
+        "16": 540.0,
+        "2": 149.0,
+        "4": 241.0,
+        "8": 373.0
+      },
+      "compute_marginal_us_per_row": 28.67
+    },
+    "N": {
+      "legs": {
+        "1": {
+          "n_intercepts": 13256,
+          "rtt_us_p50": 47.0,
+          "rtt_us_p95": 61.0,
+          "rtt_us_mean": 48.9,
+          "per_token_ms": []
+        },
+        "16": {
+          "n_intercepts": 48,
+          "rtt_us_p50": 144.0,
+          "rtt_us_p95": 193.0,
+          "rtt_us_mean": 148.8,
+          "per_token_ms": []
+        },
+        "2": {
+          "n_intercepts": 152,
+          "rtt_us_p50": 72.0,
+          "rtt_us_p95": 117.0,
+          "rtt_us_mean": 78.2,
+          "per_token_ms": []
+        },
+        "4": {
+          "n_intercepts": 100,
+          "rtt_us_p50": 73.0,
+          "rtt_us_p95": 109.0,
+          "rtt_us_mean": 82.3,
+          "per_token_ms": []
+        },
+        "8": {
+          "n_intercepts": 48,
+          "rtt_us_p50": 114.0,
+          "rtt_us_p95": 153.0,
+          "rtt_us_mean": 117.0,
+          "per_token_ms": []
+        }
+      },
+      "marginal_us_per_row_p50fit": 6.11
+    }
+  }
+}

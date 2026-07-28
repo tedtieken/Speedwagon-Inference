@@ -1,0 +1,25 @@
+{
+  "n_generated": 32,
+  "n_predict": 32,
+  "name": "p3-longprefill",
+  "prompt_tokens": 505,
+  "request_params": {
+    "cache_prompt": false,
+    "ignore_eos": true,
+    "n_probs": 5,
+    "post_sampling_probs": false,
+    "return_tokens": true,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_k": 1,
+    "top_p": 1.0
+  },
+  "run_tag": "A",
+  "stop_reason": "limit",
+  "timings_ms": {
+    "client_wall_ms": 3588.9,
+    "predicted_ms": 1048.634,
+    "prompt_ms": 2509.399
+  },
+  "tokens_sha256": "67ca88630cf079237bcab748fa3c3584a635efc0a4301c93ae543313150f0687"
+}

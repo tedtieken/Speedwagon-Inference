@@ -1,0 +1,62 @@
+T5-B EVIDENCE MANIFEST
+======================
+
+Campaign: R720 397B exact contiguous-hotness T5-B
+Date: 2026-07-21
+Verdict: PASS
+Evidence root: tests/evidence/topology-campaign-2026-07-20/T5B/
+
+Topology
+--------
+60 layers x 512 experts; unique contiguous ranks per layer:
+0-15 GPU0; 16-43 GPU1; 44-277 R720 RAM; 278-511 worker-box RAM.
+30,720/30,720 ownership pairs; no gaps or overlaps.
+T5-A striped remains separately under ../T5/.
+
+Hashes
+------
+source revision: b438b4fc946f5eb0be793d8bed155099267df1bb
+llama.cpp pin: 152d337fadb93c2a099653c4072d5512c92c5bfd
+swarm: 575bb3b1d18e8de4d55716cd67a85847f8571ca015fc442021c0a375d8778820
+roster: 2e8f44f8391fcc6d5f619b768e6fe2c9fda114079efe799fab79ba0265227e27
+head-t5b: 2694ee037e566007c5ea9cccc91ba897d1b795539217b307e4b0c0ac20b59828
+ff-head: 335c917da17d3477642771a0767d9cc43a8316ad174d6eb088063516e5300caa
+libffkggml.so: 702e299b1023591259a77b9d860abafe927f0e928ead7dc4fae9ba272d1fbbe3
+shard manifest: 36137dc050f363d9f00be925df616ba3c7317f5948b8f3c7fa0d9df60dd496d7
+
+Primary evidence
+----------------
+CAMPAIGN_SUMMARY.txt: closeout, comparisons, caveats.
+COMMANDS.txt: exact operational ledger.
+summary.json: machine-readable independent validation and comparisons.
+results.tsv: compact measured metrics.
+summarize.py: raw-cell, worker-delta, routing, network, integrity validator.
+swarm.yaml / swarm-a-second-box-t5b.yaml: exact executed topology.
+roster.json: exact rank order and membership for every layer.
+coverage.tsv: pre-run retained-T2 route prediction.
+restamp.log: T5-B C8/head receipt.
+    [correction 2026-07-23] not shipped: log-class receipt — the `.log` extension is gitignored transient run noise (never force-added for T5-B), so the committed-HEAD export never carries it.
+build-provenance.sha256: executed R720 binary/config hashes.
+worker/build-provenance.sha256: remote binary/config hashes.
+run/doctor.json: live n_ubatch=512 Builder preflight.
+run/smoke/: accepted smoke evidence.
+run/pp512-warmup/, run/pp512-r1..r5/: prefill cells.
+run/tg32-warmup/, run/tg32-r1..r5/: decode cells.
+run/baseline/*.stats.json: zero-work local worker baselines.
+run/*.stats.json: final local worker witnesses.
+worker/baseline-worker-box-cpu-cold.stats.json: remote baseline.
+worker/worker-box-cpu-cold.stats.json: final remote witness.
+run/pre-matrix-a-second-box.txt / run/post-matrix-a-second-box.txt: local residency/network receipts.
+worker/pre-matrix-worker-box.txt / worker/post-matrix-worker-box.txt: remote receipts.
+run/post-shutdown-a-second-box.txt / worker/post-shutdown-worker-box.txt: cleanup receipts.
+run/shard-verification-a-second-box.json / worker/shard-verification-worker-box.json: full integrity.
+
+Acceptance
+----------
+13 accepted cells; 10 measured repetitions.
+1,960,800 expected and observed assignments.
+All event/token/wire/drop/session gates passed.
+All lane failure counters zero; all cache_stats null.
+Five pp512 token streams identical; five tg32 token streams identical.
+Both 30,720-file post-run integrity checks passed.
+Workers terminated and resources released.

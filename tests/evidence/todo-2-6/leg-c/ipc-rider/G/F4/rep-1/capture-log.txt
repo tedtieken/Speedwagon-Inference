@@ -1,0 +1,1 @@
+[capture_events] 130 events, hello=True, dropped=0, gaps=0 -> G/F4/rep-1/events.jsonl

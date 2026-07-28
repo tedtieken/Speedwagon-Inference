@@ -1,0 +1,678 @@
+{
+  "lane-cpu": {
+    "assignments": 2400,
+    "backend_kind": "ggml_cpu",
+    "by_layer": {
+      "0": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "1": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "10": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "11": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "12": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "13": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "14": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "15": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "16": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "17": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "18": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "19": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "2": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "20": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "21": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "22": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "23": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "24": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "25": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "26": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "27": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "28": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "29": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "3": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "30": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "31": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "32": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "33": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "34": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "35": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "36": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "37": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "38": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "39": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "4": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "40": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "41": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "42": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "43": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "44": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "45": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "46": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "47": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "48": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "49": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "5": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "50": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "51": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "52": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "53": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "54": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "55": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "56": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "57": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "58": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "59": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "6": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "7": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "8": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      },
+      "9": {
+        "assignments": 40,
+        "k_histogram": {
+          "10": 4
+        },
+        "requests": 4
+      }
+    },
+    "cache_stats": null,
+    "compute_ns": [
+      2398014,
+      2401016,
+      2404053,
+      2405484,
+      2405884,
+      2410930,
+      2419573,
+      2422874,
+      2422991,
+      2423706,
+      2426806,
+      2432217,
+      2432739,
+      2442909,
+      2447809,
+      2448377,
+      2470985,
+      2473405,
+      2475104,
+      2510645,
+      2513107,
+      2521881,
+      2528985,
+      2555583,
+      2566547,
+      2578139,
+      2597185,
+      2612918,
+      2627253,
+      2629288,
+      2631827,
+      2673361,
+      2682776,
+      2683551,
+      2684195,
+      2692710,
+      2704491,
+      2705458,
+      2709316,
+      2715510,
+      2720820,
+      2721490,
+      2722491,
+      2723446,
+      2723524,
+      2723573,
+      2727318,
+      2727524,
+      2727936,
+      2733245,
+      2733442,
+      2735782,
+      2736371,
+      2740706,
+      2741567,
+      2742442,
+      2745374,
+      2752209,
+      2752991,
+      2756307,
+      2760439,
+      2762651,
+      2766445,
+      2766946,
+      2767257,
+      2771083,
+      2772173,
+      2782332,
+      2783736,
+      2787636,
+      2791625,
+      2793983,
+      2819965,
+      2821750,
+      2822172,
+      2826122,
+      2848671,
+      2854043,
+      2860199,
+      2864787,
+      2866137,
+      2876153,
+      2899974,
+      2921804,
+      2929361,
+      2947606,
+      2976592,
+      3091190,
+      3098680,
+      3131768,
+      3142275,
+      3142732,
+      3157713,
+      3158475,
+      3172984,
+      3174007,
+      3202329,
+      3207321,
+      3207797,
+      3208660,
+      3213858,
+      3219087,
+      3227759,
+      3235435,
+      3241276,
+      3255522,
+      3258684,
+      3265283,
+      3288922,
+      3336612,
+      3367542,
+      3397189,
+      3398629,
+      3421257,
+      3424128,
+      3433872,
+      3476244,
+      3498597,
+      3511450,
+      3530919,
+      3531155,
+      3532660,
+      3534322,
+      3534853,
+      3540170,
+      3555475,
+      3562984,
+      3564936,
+      3565265,
+      3571775,
+      3577240,
+      3586220,
+      3595060,
+      3607076,
+      3607783,
+      3609507,
+      3617526,
+      3618539,
+      3635785,
+      3635895,
+      3640279,
+      3645510,
+      3654375,
+      3659243,
+      3661805,
+      3699682,
+      3712852,
+      3741621,
+      3746528,
+      3748453,
+      3749962,
+      3754273,
+      3757887,
+      3760202,
+      3763242,
+      3770357,
+      3778584,
+      3779322,
+      3781196,
+      3795272,
+      3797576,
+      3806915,
+      3824286,
+      3833875,
+      3840785,
+      3843811,
+      3926989,
+      3929362,
+      3932051,
+      3933774,
+      3959642,
+      3972463,
+      3976092,
+      4001833,
+      4010092,
+      4027981,
+      4042050,
+      4044911,
+      4045441,
+      4047464,
+      4053137,
+      4054501,
+      4058808,
+      4060021,
+      4061424,
+      4066412,
+      4069823,
+      4072929,
+      4080980,
+      4081052,
+      4086586,
+      4109166,
+      4110702,
+      4189582,
+      4194596,
+      4227867,
+      4236072,
+      4237058,
+      4266565,
+      4277371,
+      4292088,
+      4444526,
+      4531062,
+      4545275,
+      4562270,
+      4570667,
+      4571795,
+      4580157,
+      4598263,
+      4602804,
+      4609996,
+      4611318,
+      4613138,
+      4645316,
+      4700841,
+      5350070,
+      5726081,
+      5749105,
+      5881547,
+      6885717,
+      6970568,
+      7413874,
+      7689187,
+      8028108,
+      9103054,
+      9253842,
+      9266352,
+      9959920,
+      10371831,
+      10849781,
+      11230156,
+      11475321,
+      13603378,
+      14283367,
+      19112133,
+      19522500,
+      28923054,
+      36897310,
+      45263639,
+      94257541
+    ],
+    "detail_enabled": true,
+    "dispatch_witness": "{\"mirror_count\":240,\"reuse_count\":0,\"ragged_request_count\":0,\"bucket_graph_count\":0,\"last_layer\":59,\"last_reuse\":false,\"last_ragged_tokens\":0,\"last_ragged_assignments\":0,\"last_bucket_graphs\":0,\"peak_host_scratch_bytes\":0,\"peak_device_staging_bytes\":0,\"gather_us\":0,\"graph_us\":0,\"scatter_us\":0,\"last_bucket_histogram\":\"\"}",
+    "failures": 0,
+    "memory_footprint_bytes": 234042163200,
+    "requests": 240,
+    "residency": "{\"requested\":\"prefault\",\"effective\":\"prefault\",\"n_buffers\":1,\"eligible_bytes\":234042163200,\"prefaulted_bytes\":234042163200,\"locked_bytes\":0,\"vmlck_kb\":0,\"errno\":0,\"partial\":false,\"drop_after_load_requested\":false,\"drop_after_load_effective\":false,\"drop_bytes\":0,\"elapsed_us\":7.32518e+07}",
+    "tuple_sha256": "366620a8e35860ea48e71d23cf8101d0f99be6b97fa7bce845ea044dd19163a4"
+  }
+}

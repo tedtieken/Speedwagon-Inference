@@ -1,0 +1,4 @@
+server_wait_rc=0
+2026-07-22T16:31:12,757651212+00:00
+    PID STAT     ELAPSED COMMAND
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess

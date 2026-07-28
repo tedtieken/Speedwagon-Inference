@@ -1,0 +1,21 @@
+2026-07-22T20:07:57,313415356+00:00
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024  5572169728  3723141120    58671104 258486767616 260268343296
+Swap:     8589930496  2819907584  5770022912
+pswpin 51096936
+pswpout 62986813
+pgmajfault 8342923
+    PID    PPID STAT     ELAPSED NLWP   RSS    VSZ CMD
+2896149 2896013 Sl         21:33   53 160400240 269408768 /home/user/spillway397/b9867-cuda/bin/llama-server -m /home/user/overnight-campaign/model/Qwen3.5-397B-A17B-Q4_K_M-00001-of-00007.gguf -ngl 99 --fit off --mmap --rpc expert-box.example:50052 --device CUDA0,CUDA1,RPC0 --tensor-split 1,0,0 -ot ^blk\.(3|41)\.ffn_(gate|up|down)_exps\.weight$=CUDA0 -ot ^blk\.(24|27|36)\.ffn_(gate|up|down)_exps\.weight$=CUDA1 -ot ^blk\.(2|20|21|22|23|25|26|28|29|30|31|32|33|34|35|37|38|39|40|42|45|46|49|50|52|55|56|57)\.ffn_(gate|up|down)_exps\.weight$=CPU -ot ^blk\.(0|1|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|43|44|47|48|51|53|54|58|59)\.ffn_(gate|up|down)_exps\.weight$=RPC0[expert-box.example:50052] -t 16 -tb 16 -b 512 -ub 512 -c 640 -np 1 -lv 4 --host 127.0.0.1 --port 8097
+VmRSS:	160400240 kB
+VmSwap:	       0 kB
+Threads:	53
+Cpus_allowed_list:	0-31
+Mems_allowed_list:	0-1
+Rss:            160400240 kB
+Pss:            160394876 kB
+Pss_Anon:         261568 kB
+Pss_File:       160089512 kB
+Swap:                  0 kB
+0, Tesla V100-PCIE-16GB, 15505, 640, 0, 0
+1, Tesla V100-PCIE-16GB, 12459, 3686, 0, 0

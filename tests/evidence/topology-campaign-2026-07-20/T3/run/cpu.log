@@ -1,0 +1,23 @@
+ff-worker: co-residency policy=off node=a-second-box-cpu: policy=off, legacy behavior (no pin)
+ggml_cpu: load_cfg repack=1 device=CPU (FF_KGGML_REPACK=<unset>)
+ff-kggml: residency {"requested":"prefault","effective":"prefault","n_buffers":1,"eligible_bytes":221242982400,"prefaulted_bytes":221242982400,"locked_bytes":0,"vmlck_kb":0,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":9.88553e+06}
+ggml_cpu: residency mode=prefault drop=False witness={"requested":"prefault","effective":"prefault","n_buffers":1,"eligible_bytes":221242982400,"prefaulted_bytes":221242982400,"locked_bytes":0,"vmlck_kb":0,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":9.88553e+06}
+ff-worker-stats: serving Node 'a-second-box-cpu' (box 'a-second-box-box')
+expert_compute backend error
+Traceback (most recent call last):
+  File "/home/user/qwen397b-run/repo/python/ff_worker/receiver.py", line 262, in _on_reop
+    out = self._recombine(req)
+  File "/home/user/qwen397b-run/repo/python/ff_worker/receiver.py", line 281, in _recombine
+    lanes[0].compute_into(req.activation, req.token_idx, req.expert_id,
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          req.weight, layer, out)
+                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/qwen397b-run/repo/python/ff_worker/lanes.py", line 30, in compute_into
+    self.backend.compute(activation, token_idx, expert_id, weight, layer_idx, out)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/qwen397b-run/repo/python/ff_backends/ggml_cpu/__init__.py", line 1000, in compute
+    raise BackendComputeError(
+        f"{fn} rc={rc}: {self._errbuf.value.decode('utf-8', 'replace')}")
+ff_backends.base.BackendComputeError: ffkggml_compute rc=2: kggml compute: n_assignments=4095 not a positive multiple of n_tokens=512 (non-uniform per-token assignment count)
+ff-worker-stats: wrote /home/user/topo-campaign/T3/run/cpu.stats.json
+ggml_cpu: dispatch_witness={"mirror_count":103387,"reuse_count":0,"last_layer":59,"last_reuse":false}

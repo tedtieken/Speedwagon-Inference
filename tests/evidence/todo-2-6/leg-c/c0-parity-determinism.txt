@@ -1,0 +1,11 @@
+# V-c0 parity + determinism, Vulkan1 (8060S RADV), gate22 Q4_K/Q6_K L10 x64 — 2026-07-12T23:39:57Z
+loaded: 64 pairs layer 10 | cpu dev=CPU | dev dev=Vulkan1 nbytes_resident=130547712
+parity n_tokens=1 k=8 CPU(plain) vs Vulkan1: n=2048 n_nonzero=2048 | ULP p50=217189 p95=3091960 max=1917068982 | rel-err p50=0.0182 p95=0.243 max=9.13
+parity n_tokens=8 k=8 CPU(plain) vs Vulkan1: n=16384 n_nonzero=16384 | ULP p50=201886 p95=2841624 max=1934034288 | rel-err p50=0.017 p95=0.229 max=143
+determinism: 5x repeat on Vulkan1 byte-identical PASS
+
+# fp32 CONTROL (hermetic f32 shards)
+loaded: 3 pairs layer 3 | cpu dev=CPU | dev dev=Vulkan1 nbytes_resident=864
+parity n_tokens=1 k=2 CPU(plain) vs Vulkan1: n=4 n_nonzero=4 | ULP p50=1 p95=2 max=2 | rel-err p50=1.06e-07 p95=1.55e-07 max=1.55e-07
+parity n_tokens=8 k=2 CPU(plain) vs Vulkan1: n=32 n_nonzero=32 | ULP p50=1 p95=16 max=256 | rel-err p50=1.01e-07 p95=1.33e-06 max=1.83e-05
+determinism: 5x repeat on Vulkan1 byte-identical PASS

@@ -1,0 +1,7 @@
+ff-worker: co-residency policy=off node=a-second-box-worker: policy=off, legacy behavior (no pin)
+ggml_cpu: load_cfg repack=1 device=CPU (FF_KGGML_REPACK=<unset>)
+ff-kggml: residency {"requested":"legacy","effective":"legacy","n_buffers":1,"eligible_bytes":234042163200,"prefaulted_bytes":0,"locked_bytes":0,"vmlck_kb":0,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":106.904}
+ggml_cpu: residency mode=legacy drop=False witness={"requested":"legacy","effective":"legacy","n_buffers":1,"eligible_bytes":234042163200,"prefaulted_bytes":0,"locked_bytes":0,"vmlck_kb":0,"errno":0,"partial":false,"drop_after_load_requested":false,"drop_after_load_effective":false,"drop_bytes":0,"elapsed_us":106.904}
+ff-worker-stats: serving Node 'a-second-box-worker' (box 'a-second-box-box')
+ff-worker-stats: wrote /home/user/topo-campaign/T2/ours-fixed/ours.stats.json
+ggml_cpu: dispatch_witness={"mirror_count":19920,"reuse_count":0,"last_layer":59,"last_reuse":false}

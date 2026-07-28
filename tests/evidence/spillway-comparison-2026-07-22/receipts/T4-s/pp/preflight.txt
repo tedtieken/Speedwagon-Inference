@@ -1,0 +1,24 @@
+2026-07-22T14:49:58,087658575+00:00
+a-second-box
+Linux 7.0.0-22-generic x86_64 GNU/Linux
+cell=T4-s exact all routed experts RPC CPU; worker wire/no-cache
+group=pp ctx=640 n_predict=1 repetitions=3 excluded_warmups=1 rpc=expert-box.example:50052
+rule=^blk\.[0-9]+\.ffn_(gate|up|down)_exps\.weight$=RPC0[expert-box.example:50052]
+source_commit=152d337fadb93c2a099653c4072d5512c92c5bfd
+10d9f853283bd6aa4ec4ec4b1eed88ab74020baeda842cffcbdc880d4c38e200  /home/user/spillway397/b9867-cuda/bin/llama-server
+d601ce0ddd3aab7e11a0b3cf88e77d5f75ba999e7f9665b8083df5e41a52bc9b  /home/user/qwen397b-run/prompts/pp512.txt
+236fb264625a561ebcff037704bca1af3162e8bf5db2b80c12a52466e3af47ac  /home/user/spillway397/evidence/T4-s/tensor-ownership.json
+34f4d48b3e8f5ec8f5787ea87b785641bb793a910fea523bf928bbdf9cd9f711  /home/user/spillway397/evidence/model-provenance.json
+               total        used        free      shared  buff/cache   available
+Mem:     265840513024  4814815232  2808098816    13803520 260114305024 261025697792
+Swap:     8589930496  2824626176  5765304320
+pswpin 51091574
+pswpout 62986715
+pgmajfault 8338835
+0, Tesla V100-PCIE-16GB, 5, 16140, 0, 0
+1, Tesla V100-PCIE-16GB, 5, 16140, 0, 0
+expert-box.example dev eno1 src expert-box.example uid 1000 
+    cache 
+	Speed: 1000Mb/s
+	Duplex: Full
+	Link detected: yes

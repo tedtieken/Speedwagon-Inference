@@ -1,0 +1,43 @@
+[project]
+name = "speedwagon-inference"
+version = "0.1.0"
+description = "Speedwagon v0 — distributed MoE inference (head CLI, ff_swarm library, worker/backends skeletons)."
+requires-python = ">=3.12"
+# Runtime deps: pyyaml (hld H4) + the ff-worker Receiver/backend stack (T7,
+# D-019 (runtime dependency promotion), amending D-010): pyzmq (REOP sockets), torch (CPU wheel, expert
+# compute), gguf + numpy (shard dequantize-at-load, promoted dev→runtime as the
+# consumer D-010 anticipated). torch resolves against the CPU wheel index below.
+dependencies = ["pyyaml>=6.0", "pyzmq>=26", "torch", "gguf", "numpy"]
+
+[project.scripts]
+ff = "ff.cli:main"
+ff-worker = "ff_worker.cli:main"
+
+[dependency-groups]
+# gguf + numpy moved to runtime deps above — D-019 (runtime dependency promotion); dev is pytest only.
+dev = ["pytest>=8"]
+
+[tool.uv.sources]
+# Install gguf from the pinned fork tree so GGUF I/O byte-matches b9867 exactly
+# (setup/toolchain.md; ff_split_v0_v8 §8.1). Requires scripts/checkout_fork.sh
+# to have run — true in CI (ci.sh stage 1 precedes stage 6). See hld D3.
+gguf = { path = "../cpp/ff_llama.cpp/gguf-py", editable = true }
+# torch from the CPU-only wheel index (no CUDA payload) — D-021 (torch CPU wheel index).
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+# One distribution, five flat import packages. Four runtime (D-010) plus the
+# test-infrastructure package ff_fixtures (D-010 amendment 2026-07-04, hld D2).
+packages = ["ff", "ff_swarm", "ff_worker", "ff_backends", "ff_fixtures"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
